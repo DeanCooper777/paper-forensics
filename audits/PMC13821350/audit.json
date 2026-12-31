@@ -1,0 +1,137 @@
+{
+  "schema_version": "1.0",
+  "id": "PMC13821350",
+  "target": "10.1001/jamanetworkopen.2026.44110",
+  "title": "World Health Organization Emergency Care Toolkit Implementation in Ethiopian Hospitals",
+  "model": "claude",
+  "summary": "Stepped-wedge trial in 10 Ethiopian hospitals. Table 3 supports three nominally significant results among 14 primary tests: oxygen at 3 months, and bay placement and mental status documentation at 6 months. None is significant at both time points, so the abstract's 'sustained effects' goes too far. The main Conclusions are more cautious than the abstract. Five 6-month odds ratios differ between text and Table 3; all are nonsignificant. The authors disclose late registration, an exploratory, underpowered mortality analysis, and possible confounding by COVID-19 and conflict.",
+  "outcome": "overstated",
+  "flags": [
+    {
+      "kind": "table-mismatch",
+      "severity": "moderate",
+      "claim": "Five of the seven 6-month primary odds ratios differ between the Results text and Table 3, and the paper does not say which set is the primary analysis.",
+      "source": "Results, 'Oxygen Administration' paragraph, vs Table 3 (6 mo rows)",
+      "detail": {
+        "integrity": "weak",
+        "impact": "low",
+        "recomputed": {
+          "statistic": "6-month OR, text vs Table 3",
+          "reported": "Text: oxygen 1.54 (0.92-2.58; P = .01), airway 1.68 (0.67-4.18), fluids/blood 1.38 (0.80-2.39), glucose 2.13 (0.85-5.34), triage 1.14 (0.69-1.88). Table 3: 1.69 (0.93-3.11; P = .09), 3.03 (0.73-12.66), 1.08 (0.49-2.37), 2.5 (0.87-7.47), 0.26 (0.03-1.96).",
+          "recomputed": "Each set is internally consistent, so these appear to be two sets of estimates. The exception is the text oxygen P: 1.54 (0.92-2.58) gives P = 0.10, not .01.",
+          "method": "Wald P from log OR and CI width. The named sensitivity analyses (oxygen and glucose) could explain those two values, but the text does not label them as such. A further comparison is described for indicators with more than 10% missing denominators, without naming them. All ten estimates are nonsignificant by their CIs, so the list of significant findings does not change. The triage estimate changes direction.",
+          "recipe": "from math import log\nfrom scipy.stats import norm\n# 6-month OR, CI, P: Results text, then Table 3\nd = {'oxygen': ((1.54,.92,2.58,.01),(1.69,.93,3.11,.09)), 'airway': ((1.68,.67,4.18,.27),(3.03,.73,12.66,.13)),\n     'fluids': ((1.38,.80,2.39,.24),(1.08,.49,2.37,.85)), 'glucose': ((2.13,.85,5.34,.11),(2.5,.87,7.47,.09)),\n     'triage': ((1.14,.69,1.88,.60),(.26,.03,1.96,.19))}\nf = lambda o,l,h: 2*norm.sf(abs(log(o)/(log(h/l)/(2*norm.ppf(.975)))))\nfor k,(a,b) in d.items():\n    pa,pb = f(*a[:3]), f(*b[:3])\n    assert a[0] != b[0] and a[1] < 1 < a[2] and b[1] < 1 < b[2] and abs(pb-b[3]) < .02\n    assert (abs(pa-a[3]) < .02) == (k != 'oxygen')\n    print(k, 'text', a[0], 'P', round(pa,3), '| table', b[0], 'P', round(pb,3))\n"
+        }
+      }
+    },
+    {
+      "kind": "overstatement",
+      "severity": "moderate",
+      "claim": "The abstract concludes with 'sustained effects at 6 months', but no primary outcome is significant at both 3 and 6 months.",
+      "source": "Abstract, Conclusions; Table 3; Discussion, 'Process Outcomes as Primary Indicators of Success'",
+      "detail": {
+        "integrity": "moderate",
+        "impact": "moderate",
+        "recomputed": {
+          "statistic": "Outcomes with CI excluding 1 at 3 mo and at 6 mo",
+          "reported": "'sustained effects at 6 months'",
+          "recomputed": "3 months: oxygen only (1.88, 1.17-3.01). 6 months: resuscitation bay (4.81, 1.26-18.39) and AVPU (9.01, 1.32-61.73) only; their 3-month ORs were 0.93 and 1.21. Overlap: none.",
+          "method": "Read from Table 3. 'Present at 6 months' is a fair reading of 'sustained' for bay placement and AVPU. The authors report that the oxygen effect 'attenuated by 6 months'. The main Conclusions do not repeat 'sustained'.",
+          "recipe": "s3 = {'oxygen'}; s6 = {'resuscitation bay', 'AVPU'}  # Table 3 CIs excluding 1\nci = {('AVPU',3):(.27,5.42),('AVPU',6):(1.32,61.73),('glucose',3):(.52,1.2),('glucose',6):(.87,7.47),('resuscitation bay',3):(.42,2.08),('resuscitation bay',6):(1.26,18.39),('triage',3):(.09,4.53),('triage',6):(.03,1.96),('oxygen',3):(1.17,3.01),('oxygen',6):(.93,3.11),('airway',3):(.67,9.40),('airway',6):(.73,12.66),('fluids',3):(.57,1.21),('fluids',6):(.49,2.37)}\ng = lambda m: {k for (k,x),(l,h) in ci.items() if x == m and (l > 1 or h < 1)}\nassert g(3) == s3 and g(6) == s6 and not (s3 & s6)\nprint('significant at both time points: none')\n"
+        }
+      }
+    },
+    {
+      "kind": "effect-not-robust",
+      "severity": "moderate",
+      "claim": "The three significant results come from 10 clusters. The protocol planned GLMM because 'the sample size is small'; the paper used GEE without noting the change or any small-sample correction. It also does not discuss multiplicity across 14 primary tests.",
+      "source": "Statistical Analysis; Table 3; Limitations; protocol 'Data analysis' (Supplement 1)",
+      "detail": {
+        "integrity": "moderate",
+        "impact": "moderate",
+        "recomputed": {
+          "statistic": "P values for the three significant results",
+          "reported": "oxygen 3 mo .01; resuscitation bay 6 mo .02; AVPU 6 mo .03",
+          "recomputed": "Bonferroni threshold for 14 tests is .0036 and none meets it; none passes Benjamini-Hochberg at 5%. With a t reference on 9 df the P values are about .028, .047 and .052; on 8 df about .031, .051 and .055.",
+          "method": "The corrections shown are the auditor's illustrations. Under the t reference, oxygen stays below .05 on 9 or 8 df, bay placement only on 9 df, and AVPU on neither. Wald z is taken from the printed CI. The paper's statement that no multiplicity adjustment was made concerns mortality.",
+          "recipe": "from math import log\nfrom itertools import product\nfrom scipy.stats import norm, t\n# Table 3 rows with CI excluding 1\nd = {'oxygen 3 mo': (1.88,1.17,3.01), 'resuscitation bay 6 mo': (4.81,1.26,18.39), 'AVPU 6 mo': (9.01,1.32,61.73)}\nf = lambda o,l,h: log(o)/(log(h/l)/(2*norm.ppf(.975)))\nfor k,v in d.items():\n    zmax = max(f(*(x+e for x,e in zip(v,s))) for s in product((-.005,.005), repeat=3))\n    z = f(*v)\n    assert 2*norm.sf(zmax) > .05/14\n    print(k, 'normal P', round(2*norm.sf(z),3), 't9 P', round(2*t.sf(z,9),3), 't8 P', round(2*t.sf(z,8),3))\np = sorted([.80,.03,.31,.09,.86,.02,.68,.19,.01,.09,.17,.13,.32,.85])\nassert not any(x <= .05*(i+1)/14 for i,x in enumerate(p))\n"
+        }
+      }
+    },
+    {
+      "kind": "assumption-contradicted",
+      "severity": "low",
+      "claim": "The paper says all eligible hospitals were included with none excluded; the protocol says 12 met the census criterion and 10 were kept after a site visit. An updated census could explain this, and randomization came afterwards, so internal validity is unaffected.",
+      "source": "Methods, 'Study Design'; Figure ('10 Hospitals included (0 excluded)'); Supplement 1, 'Study setting' and 'Study design'",
+      "detail": {
+        "integrity": "moderate",
+        "impact": "low"
+      }
+    },
+    {
+      "kind": "table-mismatch",
+      "severity": "low",
+      "claim": "Isolated number slips: visit counts by period, and the oxygen 3-month lower confidence limit.",
+      "source": "Results, first paragraph; Figure; Abstract and Results text vs Table 3",
+      "detail": {
+        "integrity": "sound",
+        "impact": "low",
+        "recomputed": {
+          "statistic": "Visits by period; oxygen 3-month CI",
+          "reported": "Text: 11 954 + 46 858 + 18 937. Figure: 11 954 + 45 858 + 18 935. Total 76 749. Oxygen 3 mo lower limit 1.12 (abstract, text) and 1.17 (Table 3).",
+          "recomputed": "Text sums to 77 749 and the Figure to 76 747; 45 858 with 18 937 gives 76 749. OR 1.88 with upper limit 3.01 fits 1.17, not 1.12.",
+          "method": "Addition, and log-scale symmetry of the CI. These look like typing errors and change no conclusion.",
+          "recipe": "from math import sqrt\nassert 11954 + 46858 + 18937 == 77749   # Results text\nassert 11954 + 45858 + 18935 == 76747   # Figure\nassert 11954 + 45858 + 18937 == 76749   # stated total\nassert abs(sqrt(1.17*3.01) - 1.88) < .005 and sqrt(1.125*3.015) < 1.875\nprint('45 858 and 18 937 restore 76 749; 1.17 is the limit that fits OR 1.88')\n"
+        }
+      }
+    }
+  ],
+  "assumptions": [
+    {
+      "category": "causal-design",
+      "premise": "The 6-month effects are separated from calendar time by concurrent control hospitals.",
+      "citation_status": "implied",
+      "verdict": "unverified",
+      "load_bearing": true,
+      "evidence_summary": "In the eFigure the last two hospitals leave the pre-implementation phase after July 2021. Six months after the start of crossover, only the first pair of hospitals (crossover December 2020) still had concurrent untreated hospitals. The model adjusts for period as a categorical covariate, but the 6-month estimates rest heavily on that model.",
+      "source": "Supplement 2, eFigure (read from the image); Figure; Statistical Analysis"
+    },
+    {
+      "category": "population-generalizability",
+      "premise": "The 10 hospitals are all eligible primary hospitals in Oromia.",
+      "citation_status": "asserted-uncited",
+      "verdict": "contradicted",
+      "load_bearing": false,
+      "evidence_summary": "Protocol: 12 hospitals had a census above 5000, and ten were kept after a site visit for 'location and security concerns'. Paper: all hospitals above 5000 visits '(n = 10)' were included. An updated census could explain the difference. Randomization came after selection, so internal validity is unaffected.",
+      "source": "Supplement 1, 'Study setting' and 'Study design'; Methods, 'Study Design'"
+    }
+  ],
+  "needs_review": [
+    {
+      "reason": "Which visits form each Table 4 column? Condition rows sum to 12 680 and 19 594, above the overall 11 954 and 18 937 (deaths 48 and 62 vs 47 and 59). The Figure dates the 11 954 to October-November 2020, yet Table 2 has 25 939 GCS assessments 'Before intervention'. Condition rows may use each hospital's own before and after periods while the overall row uses calendar periods; overlapping diagnoses are another possibility. Which visits did the adjusted mortality model include?"
+    }
+  ],
+  "method": [
+    {
+      "name": "ci_p_recalculation",
+      "detail": "Recomputed Wald P for all 14 Table 3 rows, the five differing text estimates and the mortality OR. All agree within rounding except the text P for oxygen at 6 months."
+    },
+    {
+      "name": "table_arithmetic",
+      "detail": "Table 2 totals and percentages reconcile. All Table 4 percentages and absolute differences reconcile."
+    },
+    {
+      "name": "protocol_comparison",
+      "detail": "Compared with Supplement 1. Changes the paper does not identify as changes: 14 months planned and 20 run (the paper cites feasibility and operational constraints); GLMM planned and GEE used; five sentinel conditions planned and six reported, with diabetic ketoacidosis added (the paper says the conditions were chosen before implementation); two months of post-rollout data planned, 3- and 6-month assessments reported; 12 hospitals meeting the census criterion and 10 used. The protocol cites a Table 2 of process indicators that is not in the supplement, so the primary outcomes and time points could not be checked against it."
+    },
+    {
+      "name": "disclosures_credited",
+      "detail": "Late registration is stated ('retrospectively registered') with reasons: the pace of government-led implementation, regional instability and COVID-19. Also disclosed: mortality underpowered and exploratory, deaths after transfer not captured, COVID-19 and conflict as possible confounders, hospital-level variation, harms not systematically monitored."
+    },
+    {
+      "name": "not_checked",
+      "detail": "No patient-level data were used; the data sharing statement offers them on request. The GEE models were not refitted. Process-outcome denominators, the sensitivity analysis results and the intracluster correlation are not reported. The registry entry was not opened, and no published PDF of the article was in the files."
+    }
+  ],
+  "created_at": 1798675200.0
+}
