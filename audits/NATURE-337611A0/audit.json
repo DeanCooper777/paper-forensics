@@ -4,13 +4,23 @@
  "target": "10.1038/337611a0",
  "title": "Radiocarbon dating of the Shroud of Turin",
  "model": "claude",
- "outcome": "sound",
- "summary": "The numbers I could check hold together, and they support a medieval date for the piece of linen that was sampled. 'Sound' covers that piece only. The paper's wording is wider: 'conclusive evidence that the linen of the Shroud of Turin is mediaeval'. All the samples came from one site, which the paper states, and one site is weak evidence for a whole cloth. The three laboratories differ on the Shroud by more than their quoted errors explain (chi-squared 6.35, p = 0.042). The paper reports this and widens its error; the cause is unknown. The largest gap is about 1.3% in carbon-14, while making linen from AD 30 look this young would take about 17% extra. An effect that was the same in every sample would not show up as scatter, so this comparison does not exclude one. The 'at least 95%' label depends on an estimated 5 degrees of freedom. With 2, the range is about AD 1220-1405, still medieval. The text was read in a web reprint, not the Nature original.",
+ "outcome": "overstated",
+ "summary": "The medieval date for the piece of linen that was sampled is well supported, and the numbers I could check hold together. The headline claim is wider: 'conclusive evidence that the linen of the Shroud of Turin is mediaeval'. All the samples came from one site, which the paper states, and one site is weak evidence for a whole cloth. The paper does not discuss that limit. This verdict concerns the wording, not the laboratories' work, and it does not point to any other date. The three laboratories differ on the Shroud by more than their quoted errors explain (chi-squared 6.35, p = 0.042). The paper reports this and widens its error; the cause is unknown. The largest gap is about 1.3% in carbon-14, while making linen from AD 30 look this young would take about 17% extra. An effect that was the same in every sample would not show up as scatter, so this comparison does not exclude one. The 'at least 95%' label depends on an estimated 5 degrees of freedom. With 2, the range is about AD 1220-1405 on the modern calibration curve, still medieval. The text was read in a web reprint, not the Nature original.",
  "flags": [
+  {
+   "kind": "overstatement",
+   "severity": "moderate",
+   "claim": "The paper says its results 'provide conclusive evidence that the linen of the Shroud of Turin is mediaeval'. All the samples were cut from one strip at one place. In the paper's favour, it says so, reports that the strip came from 'a single site on the main body of the shroud away from any patches or charred areas', and records that two textile experts were present. Dating one piece of an object is common practice, and nothing in these data shows that the strip is atypical. But the measurements cannot show that it represents the whole cloth, and the paper does not discuss this limit, so 'conclusive' fits the sampled linen better than the whole cloth. The medieval date for the sampled linen stands, and this flag does not suggest any other date.",
+   "source": "10.1038/337611a0 :: Abstract; Removal of samples from the shroud; Conclusions (read in the shroud.com reprint)",
+   "detail": {
+    "integrity": "moderate",
+    "impact": "moderate"
+   }
+  },
   {
    "kind": "effect-not-robust",
    "severity": "low",
-   "claim": "The range AD 1260-1390 is given 'with at least 95% confidence'. That rests on a t multiplier with 5 degrees of freedom, which the authors say was 'estimated at 5' from an analysis of variance and lies 'between 2 and 9'. The error itself comes from the scatter of only three laboratory means. Taken alone, those give 2 degrees of freedom, a multiplier of 4.3 instead of 2.6, and about AD 1220-1405. The choice is stated, but how well it covers the true age depends on how large the extra laboratory scatter really is, which three means cannot pin down. This affects how firmly the exact limits are held, not the medieval result for the sampled piece.",
+   "claim": "The range AD 1260-1390 is given 'with at least 95% confidence'. That rests on a t multiplier with 5 degrees of freedom, which the authors say was 'estimated at 5' from an analysis of variance and lies 'between 2 and 9'. The error itself comes from the scatter of only three laboratory means. Taken alone, those give 2 degrees of freedom, a multiplier of 4.3 instead of 2.6, and about AD 1220-1405 on the modern IntCal20 curve (the paper used an earlier curve). The choice is stated, but how well it covers the true age depends on how large the extra laboratory scatter really is, which three means cannot pin down. This affects how firmly the exact limits are held, not the medieval result for the sampled piece.",
    "source": "10.1038/337611a0 :: Results (degrees of freedom); Table 3; Conclusions (read in the shroud.com reprint)",
    "detail": {
     "integrity": "sound",
@@ -60,6 +70,9 @@
   },
   {
    "reason": "Sample details differ from Di Lazzaro et al. 2020. The 1989 text gives a strip of about 10 x 70 mm and three samples of about 50 mg; the 2020 paper shows 78 x 22 mm before trimming and says Arizona received two pieces and dated only part of the larger. The 1989 text does not mention the undated piece. I could not check either account against the original records, and it does not change the calculations."
+  },
+  {
+   "reason": "How one sampling site came to be used is not explained. The paper says seven laboratories recommended a protocol at a meeting in Turin in 1986, that the Archbishop of Turin later selected three of them, and that sampling procedures were discussed with those three in January 1988 and approved by the Archbishop. It does not say whether more than one site was considered. The 1986 protocol was not available to us."
   }
  ],
  "method": [
