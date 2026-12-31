@@ -114,7 +114,7 @@
   "method": [
     {
       "name": "ci_p_recalculation",
-      "detail": "Recomputed Wald P for all 14 Table 3 rows, the five differing text estimates and the mortality OR. All agree within rounding except the text P for oxygen at 6 months."
+      "detail": "Recomputed Wald P for all 14 Table 3 rows, the five differing text estimates and the mortality OR. All agree to within 0.02, assuming a Wald test, except the text P for oxygen at 6 months (.01 printed, about .10 recomputed)."
     },
     {
       "name": "table_arithmetic",
