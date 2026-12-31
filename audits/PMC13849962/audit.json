@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.0",
+  "id": "PMC13849962",
+  "target": "10.1186/s12879-026-14450-9",
+  "title": "Determinants of tuberculosis treatment outcomes among TB/HIV co-infected patients in Gambella refugee camps, Western Ethiopia: a case–control study",
+  "model": "claude",
+  "summary": "Crude ORs for CD4 count, ART adherence and TB drug resistance, the main conclusion's factors, match or closely match the counts. The abstract reports about 12 times higher odds of poor outcomes in daily labourers, but the printed counts give a crude OR of 0.17. Swapped table columns with two count slips would explain this and leave the reported direction right, but the paper does not confirm it. The authors disclose wide intervals, possible selection and information bias, and that these are associations, not causal effects.",
+  "outcome": "overstated",
+  "flags": [
+    {
+      "kind": "table-mismatch",
+      "claim": "The occupation odds ratios contradict the printed counts. Daily labourers are 16 cases and 37 controls against 30 and 12 for housewives, which gives a crude OR of 0.17 for a poor outcome. Table 5 prints COR 15.41 (5.2-45.9) and AOR 12.27, and the Discussion says daily labourers 'had approximately 12 times higher odds of poor treatment outcomes compared with housewives'. Unemployed and student are also on the opposite side of 1. All three printed CORs equal the inverse of the count-based ORs if the case column held 6 daily labourers and 68 unemployed instead of 16 and 58. The 6 and 68 are inferred, not printed; they keep the column total at 153. The adjusted model has one outcome, and its education, CD4, adherence and drug resistance directions match their counts, so reversed outcome coding cannot explain occupation alone. The simplest explanation is that the case and control columns for occupation were swapped in the tables, with two count slips; the reported direction would then be right. Inverted odds ratios cannot be excluded. Only the authors can confirm which.",
+      "severity": "moderate",
+      "source": "Table 1 and Table 5 (occupation rows); Abstract Results; Discussion paragraph 3",
+      "detail": {
+        "integrity": "moderate",
+        "impact": "moderate",
+        "recomputed": {
+          "statistic": "Crude OR, daily labourer vs housewife",
+          "reported": "COR 15.41 (95% CI 5.2-45.9)",
+          "recomputed": "0.173 from the printed counts (inverse 5.78); inverse 15.42 with 6 cases instead of 16",
+          "ci": "0.07-0.42",
+          "method": "2x2 odds ratio with Woolf interval; counts of 6 and 68 are inferred, not printed",
+          "recipe": "from math import exp,log,sqrt\ndef cr(a,b,c,d):\n    o=a*d/(b*c); s=sqrt(1/a+1/b+1/c+1/d); return o,o*exp(-1.96*s),o*exp(1.96*s)\no,l,u=cr(16,37,30,12)\nassert abs(o-0.173)<0.001 and u<1\no,l,u=cr(6,37,30,12)\nassert abs(1/o-15.41)<0.011 and abs(1/u-5.2)<0.06 and abs(1/l-45.9)<0.06\no,l,u=cr(68,63,30,12)\nassert abs(1/o-2.32)<0.005 and abs(1/u-1.09)<0.006 and abs(1/l-4.91)<0.006\nassert 6+49+68+30==16+49+58+30==153\nprint('printed counts 0.17; printed COR matches the inverse with 6 and 68')\n"
+        }
+      }
+    },
+    {
+      "kind": "table-mismatch",
+      "claim": "Three other crude ORs in Table 5 do not match their stated reference group. Male vs female is printed as 1.99 but the counts give 0.51, and extra-pulmonary vs pulmonary TB is printed as 0.64 but the counts give 1.58; both printed values are close to the inverse. 'Married' is printed as 1.30 (0.81-2.1), which is single vs married; married vs divorced/widowed is 1.75. A mislabelled reference group would explain each one. None is significant after adjustment or used in the conclusions.",
+      "severity": "low",
+      "source": "Table 5 (sex, type of TB, marital status)",
+      "detail": {
+        "integrity": "moderate",
+        "impact": "low",
+        "recomputed": {
+          "statistic": "Crude ORs against the stated reference",
+          "reported": "Male 1.99; extra-pulmonary TB 0.64; married 1.30",
+          "recomputed": "0.51 (inverse 1.96); 1.58 (inverse 0.64); 1.75 (single vs married 1.30)",
+          "method": "2x2 odds ratios from the printed counts",
+          "recipe": "from math import exp,log,sqrt\ndef cr(a,b,c,d):\n    o=a*d/(b*c); s=sqrt(1/a+1/b+1/c+1/d); return o,o*exp(-1.96*s),o*exp(1.96*s)\nm=cr(83,107,70,46)[0]; e=cr(32,22,121,131)[0]; w=cr(60,65,10,19)[0]; s=cr(83,69,60,65)[0]\nassert m<1 and abs(1/m-1.96)<0.01\nassert e>1 and round(1/e,2)==0.64\nassert abs(w-1.75)<0.01 and abs(s-1.30)<0.005\nprint(m,e,w,s)\n"
+        }
+      }
+    },
+    {
+      "kind": "stat-error",
+      "claim": "Two upper confidence limits do not fit their estimates. The crude OR for no formal education, 13.0 (3.24-22.2), has a recomputed upper limit of 52.2, so 22.2 may be a typing slip (52.2). The daily labourer AOR, 12.27 (3.63-21.06), implies an upper limit of about 41.5; the abstract and Table 5 (21.1) both carry the lower figure. The other AOR intervals are consistent with their estimates. The printed limits make these two estimates look more precise than they are. Significance is unaffected.",
+      "severity": "moderate",
+      "source": "Table 5; Abstract Results",
+      "detail": {
+        "integrity": "moderate",
+        "impact": "moderate",
+        "recomputed": {
+          "statistic": "Upper 95% limits",
+          "reported": "22.2 (no formal education COR); 21.06 (daily labourer AOR)",
+          "recomputed": "52.2; about 41.5",
+          "method": "Woolf interval from counts; log-scale symmetry for the AOR, allowing for rounding",
+          "recipe": "from math import exp,log,sqrt\ndef cr(a,b,c,d):\n    o=a*d/(b*c); s=sqrt(1/a+1/b+1/c+1/d); return o,o*exp(-1.96*s),o*exp(1.96*s)\no,l,u=cr(26,4,7,14)\nassert abs(l-3.24)<0.01 and abs(u-52.2)<0.1\na=12.265**2/3.635; b=12.275**2/3.625\nassert 41<a<b<42\nprint(u,a,b)\n"
+        }
+      }
+    },
+    {
+      "kind": "assumption-unverified",
+      "claim": "Table 5 does not show every variable that meets the stated rule. Methods say variables with p < 0.25 in bivariable analysis were included, but treatment delay (crude p < 0.001), TB diagnosis method (p = 0.003), TB drug stock-out, ART drug stock-out and substance use (p = 0.14, 0.13 and 0.24) meet that threshold and do not appear in Table 5. Delay was more common in controls (81.7%) than cases (60.1%), an unexpected direction that is reported but not discussed. Methods also exclude variables with VIF > 10, but no VIF results are given. That exclusion or a shortened table could explain the gap.",
+      "severity": "low",
+      "source": "Methods, Data processing and analysis; Table 2; Table 3; Table 5",
+      "detail": {
+        "integrity": "moderate",
+        "impact": "low",
+        "recomputed": {
+          "statistic": "Crude OR and p, treatment delay yes vs no",
+          "reported": "92/153 cases, 125/153 controls; no OR given",
+          "recomputed": "OR 0.34, p < 0.001",
+          "ci": "0.20-0.57",
+          "method": "2x2 odds ratio, Wald p; chi-square for diagnosis method",
+          "recipe": "from math import exp,log,sqrt\ndef cr(a,b,c,d):\n    o=a*d/(b*c); s=sqrt(1/a+1/b+1/c+1/d); return o,o*exp(-1.96*s),o*exp(1.96*s)\nfrom scipy.stats import norm,chi2_contingency\ndef p(a,b,c,d): return 2*norm.sf(abs(log(a*d/(b*c)))/sqrt(1/a+1/b+1/c+1/d))\nassert abs(cr(92,125,61,28)[0]-0.34)<0.005 and p(92,125,61,28)<0.001\nassert chi2_contingency([[76,45,25,6],[49,75,22,8]])[1]<0.01\nfor t in [(41,30,112,123),(93,80,60,73),(51,61,102,92)]: assert p(*t)<0.25\nprint('all below 0.25')\n"
+        }
+      }
+    },
+    {
+      "kind": "table-mismatch",
+      "claim": "Several descriptive figures do not reconcile. Follow-up visits sum to 144 cases and 162 controls instead of 153 each. Pulmonary and extra-pulmonary TB totals are printed as 257 and 49 but the rows sum to 252 and 54. Barrier types sum to 121 and 126 against 120 and 124 reporting any barrier (multiple answers could explain that), and stigma in controls is printed as 31.4%, which is 48/153, a different denominator from the 124 controls reporting a barrier (38.7%). TB drug stock-out is 29 (18.8%) of cases in the text and 41 (26.8%) in Table 3; 'no interruption' in controls is 88.2% in the text and 80.4% in the table. Diagnosis method and ART timing each sum to 152 and 154. These look like editing slips and do not affect the Table 5 rows for adherence, CD4 or drug resistance.",
+      "severity": "low",
+      "source": "Table 3; Table 4; Healthcare system factors text",
+      "detail": {
+        "integrity": "moderate",
+        "impact": "low",
+        "recomputed": {
+          "statistic": "Row and column sums",
+          "reported": "153 per group; TB type totals 257 and 49; stigma in controls 31.4%",
+          "recomputed": "Visits 144 and 162; TB type 252 and 54; stigma 48/153 = 31.4%, 48/124 = 38.7%",
+          "method": "Addition of printed counts",
+          "recipe": "assert (42+56+39+7,48+63+43+8)==(144,162)\nassert (121+131,32+22)==(252,54)\nassert (32+41+28+20,48+35+18+25)==(121,126)\nassert round(100*48/153,1)==31.4 and round(100*48/124,1)==38.7\nprint('sums confirmed')\n"
+        }
+      }
+    }
+  ],
+  "assumptions": [
+    {
+      "category": "causal-design",
+      "premise": "ART adherence and CD4 count can be read as determinants of the TB outcome.",
+      "citation_status": "implied",
+      "verdict": "unverified",
+      "load_bearing": true,
+      "evidence_summary": "Poor outcome includes loss to follow-up, which may overlap with poor adherence, and the records do not establish which came first. The authors say 'these relationships should be interpreted as associations rather than causal effects' and call for prospective studies on temporal order.",
+      "source": "Operational Definitions; Discussion"
+    }
+  ],
+  "needs_review": [
+    {
+      "reason": "Occupation direction. The authors would need to confirm the case and control counts by occupation (16 or 6 daily labourers, 58 or 68 unemployed), which column is which, and how the outcome and reference group were coded. The adjusted OR of 12.27 may have the same problem but cannot be checked."
+    },
+    {
+      "reason": "The abstract conclusion lists educational status; the main conclusion does not. The education crude OR (13.0) reproduces, but it rests on 4 controls and 7 cases in the smallest cells. The authors disclose 'small numbers in some exposure categories' and wide intervals."
+    }
+  ],
+  "method": [
+    {
+      "name": "crude_or_recalculation",
+      "detail": "All 14 non-reference crude ORs in Table 5 recomputed from the printed counts with Woolf intervals. Eight reproduce within 3%, five are on the opposite side of 1, and married matches a different comparison."
+    },
+    {
+      "name": "ci_log_symmetry",
+      "detail": "All 14 adjusted ORs compared with their printed limits and p-values. Only the daily labourer interval is clearly inconsistent. Drug resistance implies p of about 0.005 against 0.008 printed, which was not flagged."
+    },
+    {
+      "name": "table_totals",
+      "detail": "Counts, totals and percentages in Tables 1 to 4 summed and compared with the text. Table 1 reconciles internally."
+    },
+    {
+      "name": "source_comparison",
+      "detail": "Tables read from the JATS XML; PDF page 7 (Table 5) was viewed as an image and matches the XML. Figure 1 was viewed; its approximate camp allocations add to 152 cases and 154 controls."
+    },
+    {
+      "name": "not_checked",
+      "detail": "Adjusted ORs, model fit, VIF and the sampling were not checked because they need individual data, which the paper says is available on request. The cited references were not checked."
+    }
+  ],
+  "created_at": 1798738441.0
+}
