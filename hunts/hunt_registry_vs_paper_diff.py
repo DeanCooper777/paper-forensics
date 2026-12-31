@@ -17,9 +17,11 @@ import json
 import re
 import sys
 import time
+import unicodedata
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+from itertools import combinations
 from pathlib import Path
 from typing import Any
 
@@ -71,9 +73,47 @@ def _pmid_to_pmcid(pmids: list[str]) -> dict[str, str]:
         return {}
 
 
-def _extract_ctgov_safety_totals(rs: dict[str, Any]) -> dict[str, Any]:
+_COUNT_KEYS = ("seriousNumAtRisk", "seriousNumAffected", "otherNumAtRisk", "otherNumAffected", "deathsNumAffected")
+
+
+def _drop_pooled_groups(groups: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Remove event groups whose every count is the sum of two or more other groups."""
+
+    def counts(g: dict[str, Any]) -> tuple[int, ...]:
+        return tuple(int(g.get(k) or 0) for k in _COUNT_KEYS)
+
+    kept = list(groups)
+    if len(kept) > 12:  # subset search is exponential; the caller reports these as unresolved
+        return kept
+    for g in sorted(groups, key=lambda x: int(x.get("seriousNumAtRisk") or 0), reverse=True):
+        others = [o for o in kept if o is not g and int(o.get("seriousNumAtRisk") or 0) > 0]
+        target = counts(g)
+        if any(
+            tuple(map(sum, zip(*(counts(o) for o in combo)))) == target
+            for size in range(2, len(others) + 1)
+            for combo in combinations(others, size)
+        ):
+            kept = [o for o in kept if o is not g]
+    return kept
+
+
+def _extract_ctgov_safety_totals(rs: dict[str, Any], enrollment: int | None = None) -> dict[str, Any]:
+    """Total the posted safety counts without counting a participant twice.
+
+    Event groups can overlap: pooled lots, later periods, extensions. If they add
+    up to more people than were enrolled, pooled groups are removed. If they still
+    do, `totals_reliable` is False and the sums must not be used as trial totals.
+    """
     ae = rs.get("adverseEventsModule", {}) or {}
-    groups = ae.get("eventGroups", []) or []
+    all_groups = ae.get("eventGroups", []) or []
+
+    def at_risk(gs: list[dict[str, Any]]) -> int:
+        return max(sum(int(g.get(k) or 0) for g in gs) for k in ("seriousNumAtRisk", "otherNumAtRisk"))
+
+    groups = all_groups
+    if enrollment and at_risk(groups) > enrollment:
+        groups = _drop_pooled_groups(groups)
+    totals_reliable = bool(enrollment) and at_risk(groups) <= int(enrollment or 0)
     total_deaths = 0
     total_sae_aff = 0
     total_sae_risk = 0
@@ -110,8 +150,56 @@ def _extract_ctgov_safety_totals(rs: dict[str, Any]) -> dict[str, Any]:
         "total_other_affected": total_other_aff,
         "total_other_at_risk": total_other_risk,
         "frequency_threshold": ae.get("frequencyThreshold"),
+        "totals_reliable": totals_reliable,
+        "pooled_groups_removed": len(all_groups) - len(groups),
         "arms": arm_rows,
     }
+
+
+def _is_primary_report(full_text: str, nct: str, arms: list[dict[str, Any]]) -> bool:
+    """True if the paper cites the trial's NCT ID and at least two of its arm sizes.
+
+    Registries also link reviews and methods papers, whose safety text says nothing
+    about this trial. Single-arm trials need their one arm size.
+    """
+    if nct not in full_text:
+        return False
+    text = re.sub(r"(?<=\d)[,\s](?=\d{3}\b)", "", unicodedata.normalize("NFKC", full_text))
+    sizes = {a["sae_at_risk"] for a in arms if a["sae_at_risk"] > 0}
+    found = sum(bool(re.search(rf"(?<![\d.]){n}(?!\.?\d)", text)) for n in sizes)
+    return found >= min(2, max(1, len(sizes)))
+
+
+_RE_SAE = re.compile(r"\b(?:serious adverse events?|saes?)\b", re.I)
+_RE_RELATED = re.compile(r"\brelated\b", re.I)
+_RE_NOT_RELATED = re.compile(
+    r"\b(?:no|none|not|neither|nor|never|zero|0|without|unrelated)\b|\bn[o']t\b", re.I
+)
+_RE_EXCEPTION = re.compile(r"\b(?:except|excluding|apart from|aside from|other than|aforementioned)\b", re.I)
+_RE_NO_RELATED_SAE = re.compile(
+    r"\bno (?:serious adverse events?|saes?) (?:were|was) (?:considered|deemed|judged|assessed)"
+    r"|\bnone (?:of the (?:serious adverse events?|saes?) )?(?:were|was) (?:considered|deemed|judged|assessed) "
+    r"(?:to be |as )?(?:vaccine[- ]?)?related"
+    r"|\bno (?:vaccine|treatment)[- ]related (?:serious adverse events?|saes?)\b",
+    re.I,
+)
+
+
+def _claims_no_related_sae(sentences: list[str]) -> bool:
+    """True only if the text says no SAE was vaccine-related and never says one was."""
+    denies = False
+    for s in sentences:
+        if not _RE_SAE.search(s):
+            continue
+        if _RE_NO_RELATED_SAE.search(s) and not _RE_EXCEPTION.search(s):
+            denies = True
+        elif (
+            _RE_RELATED.search(s)
+            and not _RE_NOT_RELATED.search(s)
+            and re.search(r"\b(?:[1-9]\d*|one|two|three|four|five|six|seven|eight|nine|ten)\b", s, re.I)
+        ):
+            return False
+    return denies
 
 
 def _extract_paper_safety_snippets(full_text: str) -> dict[str, Any]:
@@ -140,10 +228,7 @@ def _extract_paper_safety_snippets(full_text: str) -> dict[str, Any]:
         re.search(r"\b(no deaths|zero deaths|0 deaths|no fatal|no participants died|no subjects died|no infants died)\b", s, re.I)
         for s in death_sents
     )
-    claims_no_related_sae = any(
-        re.search(r"\b(no (?:serious adverse events?|saes?) (?:were|was) considered|none (?:of the saes?|were|was) considered (?:to be )?(?:vaccine[- ]?)?related|no vaccine[- ]related (?:serious adverse events?|saes?))\b", s, re.I)
-        for s in (sae_sents + unrelated_sents)
-    )
+    claims_no_related_sae = _claims_no_related_sae(sents)
 
     return {
         "claims_no_deaths": claims_no_deaths,
@@ -157,6 +242,7 @@ def _extract_paper_safety_snippets(full_text: str) -> dict[str, Any]:
 def run_diff() -> dict[str, Any]:
     t0 = time.perf_counter()
     candidates: dict[str, dict[str, Any]] = {}
+    overlapping: list[str] = []
 
     for slot, q in TARGET_QUERIES:
         params = {
@@ -178,8 +264,13 @@ def run_diff() -> dict[str, Any]:
             nct = (ps.get("identificationModule", {}) or {}).get("nctId", "")
             if not nct or nct in candidates:
                 continue
-            totals = _extract_ctgov_safety_totals(rs)
+            enrolled = ((ps.get("designModule", {}) or {}).get("enrollmentInfo", {}) or {}).get("count")
+            totals = _extract_ctgov_safety_totals(rs, enrolled)
             if totals["total_sae_at_risk"] < 400:
+                continue
+            if not totals["totals_reliable"]:
+                if nct not in overlapping:
+                    overlapping.append(nct)
                 continue
             refs = (ps.get("referencesModule", {}) or {}).get("references", []) or []
             pmids = [str(r["pmid"]) for r in refs if r.get("pmid") and r.get("type") in {"RESULT", "DERIVED"}]
@@ -192,7 +283,7 @@ def run_diff() -> dict[str, Any]:
                 "slot": slot,
                 "sponsor": (ps.get("sponsorCollaboratorsModule", {}) or {}).get("leadSponsor", {}).get("name", ""),
                 "title": (ps.get("identificationModule", {}) or {}).get("briefTitle", "")[:120],
-                "pmids": pmids[:3],
+                "pmids": pmids[:10],
                 "ctgov_safety": totals,
             }
         time.sleep(0.2)
@@ -213,16 +304,20 @@ def run_diff() -> dict[str, Any]:
     notable_flags: list[dict[str, Any]] = []
 
     for c in ranked[:45]:
-        pmcid = next((pmid_map[p] for p in c["pmids"] if p in pmid_map), None)
-        if not pmcid:
-            continue
-        pid = pmcid.replace("PMC", "")
-        ef_url = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?" + urllib.parse.urlencode(
-            {"db": "pmc", "id": pid, "retmode": "xml"}
-        )
-        try:
-            root = ET.fromstring(_http_get(ef_url).decode("utf-8", errors="replace"))
-        except Exception:
+        pmcid, root = "", None
+        for cand in dict.fromkeys(pmid_map[p] for p in c["pmids"] if p in pmid_map):
+            ef_url = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?" + urllib.parse.urlencode(
+                {"db": "pmc", "id": cand.replace("PMC", ""), "retmode": "xml"}
+            )
+            time.sleep(0.32)
+            try:
+                cand_root = ET.fromstring(_http_get(ef_url).decode("utf-8", errors="replace"))
+            except Exception:
+                continue
+            if _is_primary_report(_txt(cand_root), c["nct"], c["ctgov_safety"]["arms"]):
+                pmcid, root = cand, cand_root
+                break
+        if root is None:
             continue
 
         paper_title = _txt(next((e for e in root.iter() if _local(e.tag) == "article-title"), None))
@@ -273,11 +368,11 @@ def run_diff() -> dict[str, Any]:
         comparisons.append(rec)
         if flags:
             notable_flags.append(rec)
-        time.sleep(0.32)
 
     out = {
         "elapsed_seconds": round(time.perf_counter() - t0, 2),
         "large_trials_with_pmids": len(ranked),
+        "trials_skipped_overlapping_event_groups": overlapping,
         "trials_matched_to_open_access_pmc": len(comparisons),
         "trials_with_discrepancy_or_downgrade_flags": len(notable_flags),
         "flagged_comparisons": notable_flags,
