@@ -44,11 +44,11 @@
     {
       "kind": "conclusion-unsupported",
       "claim": "The ANOVA found no genotype or interaction effect on EAT-26 score, as the authors report. It does not test disease risk, but it does not support the genetic conclusion, although Section 3.6 calls the results 'internally consistent' with it.",
-      "severity": "moderate",
+      "severity": "low",
       "source": "Section 3.7: 'neither genotype (p = 0.6988) nor the sex x genotype interaction (p = 0.7793) reached significance'; 'neither genotype (p = 0.992) nor the interaction term (p = 0.972)'; Section 3.6",
       "detail": {
         "integrity": "moderate",
-        "impact": "moderate"
+        "impact": "low"
       }
     },
     {
@@ -70,16 +70,16 @@
     },
     {
       "kind": "stat-error",
-      "claim": "Number slips. In Table 4 values labelled 'Mean +/- SD' behave as standard errors. The anorexia summaries give t = 1.71 (p = 0.090), not 2.166. The binge-eating summaries give t = 2.00 (p = 0.047), but the printed t = 1.722 is p = 0.087 two-sided. One-sided testing would explain both '< 0.05' labels but not t = 2.166. The Abstract's anorexia t = 3.713 belongs to the above-cutoff total-score row. The genotype chi-squares are p = 0.005 and 0.004, not < 0.001, and the HCRTR1 allele test is p = 0.053, not < 0.05. The Abstract gives p = 0.001 for the TT odds ratio of 4.86 (0.01 in the text and on recomputation) and labels 4.11 'AT + TT', though 4.11 is TT vs AA and AT + TT is 3.25.",
+      "claim": "Number slips. In Table 4 values labelled 'Mean +/- SD' behave as standard errors. The anorexia summaries give t = 1.71 (p = 0.090), not 2.166. The binge-eating summaries give t = 2.00 (p = 0.047), but the printed t = 1.722 is p = 0.087 two-sided. One-sided testing would explain both '< 0.05' labels but not t = 2.166. The Abstract's anorexia t = 3.713 belongs to the above-cutoff total-score row. The genotype chi-squares are p = 0.005 and 0.004, not < 0.001, and the HCRTR1 allele test is p = 0.053, not < 0.05. The Abstract gives p = 0.001 for the TT odds ratio of 4.86 (0.01 in the text and on recomputation) and labels 4.11 'AT + TT', though 4.11 is TT vs AA and AT + TT is 3.25. Some odds ratios carry the wrong direction or label. Section 3.6 gives TC vs CC as 'male vs. female' OR = 0.77, but the counts give 1.30 that way; 0.77 is female vs male. Supplementary Table S1 labels 5.5 'male vs female' for TT vs others, although the text gives 0.18 in that direction, and it gives the NPSR1 recessive odds ratio as '>4' where the counts give 3.00. The Abstract attaches 4.86 to 'carrying T allele'; that is the TT vs CC figure, and T carriage gives 1.16.",
       "severity": "low",
-      "source": "Table 4; Table 5; Sections 3.4-3.6; Abstract",
+      "source": "Table 4; Table 5; Sections 3.4-3.6; Abstract; Supplementary Table S1",
       "detail": {
         "integrity": "moderate",
         "impact": "low",
         "recomputed": {
           "statistic": "t and p recomputed from Tables 4 and 5",
-          "reported": "anorexia t 2.166; binge t 1.722 (<0.05); genotypes <0.001; HCRTR1 allele <0.05; TT OR p 0.001 (Abstract)",
-          "recomputed": "anorexia t 1.71 (p 0.090); binge t 2.00 (p 0.047), printed t gives p 0.087; genotypes 0.005 and 0.004; allele 0.053; TT OR p 0.010",
+          "reported": "anorexia t 2.166; binge t 1.722 (<0.05); genotypes <0.001; HCRTR1 allele <0.05; TT OR p 0.001 (Abstract); HCRTR1 TC vs CC male vs female 0.77",
+          "recomputed": "anorexia t 1.71 (p 0.090); binge t 2.00 (p 0.047), printed t gives p 0.087; genotypes 0.005 and 0.004; allele 0.053; TT OR p 0.010; TC vs CC male vs female 1.30",
           "method": "t with +/- as SE, df 198; chi-square tails; Wald test",
           "recipe": "from math import hypot,log,sqrt\nfrom scipy.stats import t,chi2,norm\na=(15.35-12.6)/hypot(.864,1.361); b=2/hypot(.621,.782)\nassert abs(a-1.71)<.01 and abs(2*t.sf(a,198)-.090)<.001 and t.sf(a,198)<.05\nassert abs(b-2.00)<.01 and abs(2*t.sf(b,198)-.047)<.001\nassert abs(2*t.sf(1.722,198)-.087)<.001 and t.sf(1.722,198)<.05\nassert abs(6.5/hypot(1.3,1.9)-2.82)<.01\nassert .005<chi2.sf(10.53,2)<.0053 and .004<chi2.sf(10.92,2)<.0045 and chi2.sf(3.75,1)>.05\nz=log(16*34/(28*4))/sqrt(1/16+1/28+1/4+1/34)\nassert abs(2*norm.sf(z)-.010)<.0005\nprint(a,b,2*norm.sf(z))\n"
         }
@@ -108,7 +108,7 @@
     },
     {
       "name": "reconciled",
-      "detail": "Table 5 percentages, allele frequencies and chi-square statistics; every Section 3.6 odds ratio; Table 3 chi-squares except body image; the five printed FDR q-values, which equal 0.0001 x 6/rank (the p-values are printed only as < 0.0001); Table 2 chi-squares except occupation (57.8 printed, 65.8 from the counts); total-score, above-cutoff and bulimia t statistics."
+      "detail": "Table 5 percentages, allele frequencies and chi-square statistics; the other Section 3.6 odds ratios (the TC vs CC direction is flagged); Table 3 chi-squares except body image; the five printed FDR q-values, which equal 0.0001 x 6/rank (the p-values are printed only as < 0.0001); Table 2 chi-squares except occupation (57.8 printed, 65.8 from the counts); total-score, above-cutoff and bulimia t statistics."
     },
     {
       "name": "not_checked",
