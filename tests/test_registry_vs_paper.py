@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+import xml.etree.ElementTree as ET
+
 from hunts.hunt_registry_vs_paper_diff import (
     _extract_ctgov_safety_totals,
     _extract_paper_safety_snippets,
     _is_primary_report,
+    _is_review,
 )
 
 
@@ -90,3 +93,11 @@ def test_primary_report_needs_trial_id_and_arm_sizes() -> None:
     assert not _is_primary_report("Methods paper citing NCT03537508.", "NCT03537508", arms)
     assert not _is_primary_report("Another trial of 1727 and 867.", "NCT03537508", arms)
     assert not _is_primary_report("NCT03537508: 11727 and 867.5 units.", "NCT03537508", arms)
+
+
+def test_reviews_are_not_trial_reports() -> None:
+    def article(kind: str) -> ET.Element:
+        return ET.fromstring(f'<pmc-articleset><article article-type="{kind}"/></pmc-articleset>')
+
+    assert _is_review(article("systematic-review")) and _is_review(article("review-article"))
+    assert not _is_review(article("research-article"))

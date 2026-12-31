@@ -156,6 +156,12 @@ def _extract_ctgov_safety_totals(rs: dict[str, Any], enrollment: int | None = No
     }
 
 
+def _is_review(root: ET.Element) -> bool:
+    """True if JATS types the article as a review; a review can cite a trial's ID and arm sizes too."""
+    article = next((e for e in root.iter() if _local(e.tag) == "article"), None)
+    return article is not None and "review" in article.attrib.get("article-type", "")
+
+
 def _is_primary_report(full_text: str, nct: str, arms: list[dict[str, Any]]) -> bool:
     """True if the paper cites the trial's NCT ID and at least two of its arm sizes.
 
@@ -313,6 +319,8 @@ def run_diff() -> dict[str, Any]:
             try:
                 cand_root = ET.fromstring(_http_get(ef_url).decode("utf-8", errors="replace"))
             except Exception:
+                continue
+            if _is_review(cand_root):
                 continue
             if _is_primary_report(_txt(cand_root), c["nct"], c["ctgov_safety"]["arms"]):
                 pmcid, root = cand, cand_root
