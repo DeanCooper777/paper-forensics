@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "target": "10.5847/wjem.j.issn.1920-8642.2013.02.004",
+  "title": "Emergency department rectal temperatures in over 10 years: A retrospective observational study",
+  "summary": "Later fever after afebrile triage occurred in 5,093/27,130 (18.8%). The time gap leaves fever status at triage uncertain. Several counts and rates conflict across sections.",
+  "outcome": "inconclusive",
+  "flags": [
+    {
+      "kind": "table-mismatch",
+      "claim": "Table 4 supports 18.8% of all patients. The abstract gives 18.1%. Neither rate describes the inferred initially afebrile subset.",
+      "severity": "moderate",
+      "source": "Abstract p. 107, Results pp. 108–109, Tables 2 and 4, limitations and conclusion pp. 110–111",
+      "detail": {
+        "integrity": "conflicted",
+        "impact": "moderate",
+        "recomputed": {
+          "statistic": "Initially afebrile and later febrile",
+          "reported": "18.1% in abstract and limitations, 18.8% in Table 4 and conclusion",
+          "recomputed": "18.8% overall. Assuming complete paired classifications, 6,668 febrile at either reading minus 5,093 later only implies 1,575 initially febrile. Thus 5,093/25,555 = 19.9% among initially afebrile patients.",
+          "recipe": "assert sum([4714, 160, 219]) == 5093\nassert round(509300 / 27130, 1) == 18.8\nassert round(509300 / (27130 - (6668 - 5093)), 1) == 19.9\n"
+        }
+      }
+    },
+    {
+      "kind": "table-mismatch",
+      "claim": "The stated percentage for antipyretics before rectal measurement agrees with Table 2 only.",
+      "severity": "moderate",
+      "source": "Results and Table 2, p. 109",
+      "detail": {
+        "integrity": "conflicted",
+        "impact": "moderate",
+        "recomputed": {
+          "statistic": "Antipyretics before rectal temperature",
+          "reported": "2,829 (7.6%) in prose vs 2,070 (7.6%) in Table 2",
+          "recomputed": "10.4% vs 7.6% using 27,130. Source records would be needed to resolve the count.",
+          "recipe": "assert [round(100*k/27130, 1) for k in (2829, 2070)] == [10.4, 7.6]\n"
+        }
+      }
+    },
+    {
+      "kind": "table-mismatch",
+      "claim": "The three initial routes in Table 3 sum to 54 more observations than the cohort. The prose counts reconcile.",
+      "severity": "moderate",
+      "source": "Results and Table 3, p. 109",
+      "detail": {
+        "integrity": "conflicted",
+        "impact": "moderate",
+        "recomputed": {
+          "statistic": "Initial temperature route totals",
+          "reported": "Oral, axillary, temporal counts differ across sections",
+          "recomputed": "27,184 in Table 3 vs 27,130 in Results",
+          "recipe": "assert sum([25558,638,988]) - sum([25513,634,983]) == 54\n"
+        }
+      }
+    },
+    {
+      "kind": "overstatement",
+      "severity": "moderate",
+      "claim": "The abstract gives a higher subgroup ICU/OR rate than Results (12.5% vs 8.1%). Results assigns 12.5% to antipyretic use before rectal measurement (636/5,093).",
+      "source": "Abstract p. 107, Table 1 p. 109, Results p. 110",
+      "detail": {
+        "integrity": "conflicted",
+        "impact": "moderate"
+      }
+    }
+  ],
+  "needs_review": [
+    {
+      "reason": "Confirm the subgroup ICU/OR numerator and comparison group. The full cohort includes the subgroup. The reported P values cannot be verified from this comparison alone."
+    },
+    {
+      "reason": "Table 4 reports a mean 107.2 minutes between measurements in the discordant subgroup. Temperature could change over time. As the authors acknowledge, rectal testing was selective. These observations cannot isolate measurement-site effects or estimate triage sensitivity across all ED patients."
+    }
+  ],
+  "method": [
+    {
+      "name": "Published aggregate reconciliation",
+      "detail": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4129836/ . Compare abstract, Results and Tables 1–4. Run recipes/reconcile.py for arithmetic including the 1.3 °F difference of displayed means and percentages for rises of at least 2, 4 and 6 °F. No patient records or independent replication of significance tests."
+    },
+    {
+      "name": "PDF screening",
+      "detail": "Used pypdf text with engine.detectors.stats_battery.statcheck_text, extract_ci_records_from_text and design_tricks.audit_design_tricks. No automated hits. Findings come from manual source comparison and executable arithmetic."
+    }
+  ]
+}
