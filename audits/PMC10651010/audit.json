@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "id": "PMC10651010",
+  "target": "10.1371/journal.pone.0293119",
+  "title": "The chronology of Gezer from the end of the late bronze age to iron age II: A meeting point for radiocarbon, archaeology egyptology and the Bible",
+  "model": "claude",
+  "summary": "The dates and tables reconcile. All 35 calibrated ranges in Table 3 were reproduced with IntCal20 (outer limits within 1 year), the same ages are in the published OxCal code, and all 17 rows of Table 4 match S1 Table. A 9th century BC start for Stratum 8 is excluded at 95.4% in every model the authors report, with or without the two outliers. Historical links are mostly worded as chronological compatibility, not proof. Two low-severity points remain: 'firmly rule out' for Hazael and Stratum 7 is stronger than the authors' own offset test, and a few labels and values differ between text, table and figures. The full stratigraphic phase model was not reproduced.",
+  "outcome": "sound",
+  "flags": [
+    {
+      "kind": "overstatement",
+      "claim": "The Discussion says the link between the Stratum 7 destruction and Hazael 'is firmly ruled out' because the end boundary excludes ca. 830 BC 'even at 95.4% hpd (970–857 BC)', and the Conclusion says 'we can firmly rule out' it. That is true of Models A, B and C. In the authors' own test with a 19±5 year offset, the End 7 range in S1 Table is 925–827 BC at 95.4%, which includes 830 BC. The Discussion reports what this offset does to the Merneptah comparison but not to this one. In the authors' favour, they call the offset 'likely an over-estimate', 830 BC lies at the extreme edge of that range, and the 68.3% range (915–868 BC) still excludes it. 'Unlikely' is well supported; 'firmly' does not hold at 95.4% under the offset the authors tested.",
+      "severity": "low",
+      "source": "PMC10651010 :: Discussion, Stratum 7 paragraph; Conclusion; S1 Table, End 7, 'Model B with 19±5 yr offset'; S2 Fig",
+      "detail": {
+        "integrity": "moderate",
+        "impact": "low",
+        "recomputed": {
+          "statistic": "Whether the End 7 95.4% range contains 830 BC, by model",
+          "reported": "Firmly ruled out; Model B 970–857 BC",
+          "recomputed": "Excluded in Models A, B and C; included in Model B with offset (925–827 BC)",
+          "method": "Interval containment using the authors' published output",
+          "recipe": "# S1 Table, End 7, 95.4% range (BC); outer limits\nend7 = {'A': (977, 848), 'B': (970, 857), 'C': (969, 838), 'B with 19+/-5 yr offset': (925, 827)}\nhazael = 830  # Discussion: \"highest historical date for the campaign (ca. 830 BC)\"\nfor k, (hi, lo) in end7.items():\n    print(k, hi, lo, 'contains 830 BC:', hi >= hazael >= lo)\nassert [k for k, (hi, lo) in end7.items() if hi >= hazael >= lo] == ['B with 19+/-5 yr offset']\n"
+        }
+      }
+    },
+    {
+      "kind": "table-mismatch",
+      "claim": "Small labelling differences. (1) Table 3 marks six same-seed pairs with asterisks, but the text says 'five pairs' and Fig 9 colours five blue. The sixth, GrM-10990 and OZV272 (Stratum 11), passes the chi-square test, yet the OxCal code enters the two separately, although Methods say same-seed results that pass are averaged. A stray pair of asterisks is the simplest explanation; if they are one seed, the stated rule was not applied. (2) The text gives outlier probabilities of 44% and 66% for Beta-436538 and Beta-436540, while Fig 10 Model A shows 45 and 69, a size of difference that separate model runs could produce. (3) Fig 11 labels a transition '11 to 10A' where Table 4 has '11 to 10B'. None changes a conclusion; the effect of combining the sixth pair was not modelled.",
+      "severity": "low",
+      "source": "PMC10651010 :: Table 3; Results, 14C data before modelling; Methods, Bayesian modelling; Figs 9, 10 and 11 (read from images); S1 Appendix",
+      "detail": {
+        "integrity": "moderate",
+        "impact": "low",
+        "recomputed": {
+          "statistic": "Chi-square test for GrM-10990 and OZV272",
+          "reported": "Asterisked as the same seed; not combined in the model",
+          "recomputed": "Chi-square 3.42, df 1, P=0.064 (5% critical value 3.84); combined age 2892.5 BP",
+          "method": "Two-sample chi-square on 14C ages",
+          "recipe": "from scipy.stats import chi2\n# Table 3, both marked * : GrM-10990 2873+/-18, OZV272 2930+/-25\na, s, b, t = 2873, 18, 2930, 25\nq = (b-a)**2/(s*s+t*t); p = chi2.sf(q, 1)\nm = (a/s**2+b/t**2)/(1/s**2+1/t**2)\nprint('chi2', round(q, 2), 'P', round(p, 3), 'combined age', round(m, 1))\nassert q < chi2.ppf(.95, 1) and abs(q-3.42) < .01\n"
+        }
+      }
+    }
+  ],
+  "assumptions": [
+    {
+      "category": "statistical-model",
+      "premise": "Most strata follow one another without a gap, so adjacent phases share a single boundary.",
+      "citation_status": "asserted-uncited",
+      "verdict": "unverified",
+      "load_bearing": true,
+      "evidence_summary": "Disclosed in Methods, with an extra boundary between Strata 9 and 8. The dates fit a continuous sequence, but 'confirms that Gezer was continuously occupied' partly restates this input: Stratum 12A has no dates and Stratum 9 has one.",
+      "source": "Methods, Bayesian modelling; Discussion, second paragraph"
+    },
+    {
+      "category": "assay-measurement",
+      "premise": "Regional and growing-season offsets from IntCal20 are small enough to omit from the preferred model.",
+      "citation_status": "implied",
+      "verdict": "unverified",
+      "load_bearing": true,
+      "evidence_summary": "The authors cite offset studies and publish a 19±5 year test. Citation support was not checked here. With the offset, a 9th century BC start for Stratum 8 is still excluded at 95.4% (1009–927 BC), but the offset affects the Merneptah and Hazael comparisons.",
+      "source": "Results, Potential effect of radiocarbon offsets; S2 Fig; S1 Table"
+    }
+  ],
+  "needs_review": [
+    {
+      "reason": "In preferred Model B, with the two outliers excluded, the Stratum 8 phase rests on three measurements of two olive pits from one locus (71037, floor of Room 2). This can be worked out from Table 3, Fig 10 and the S1 code, but the running text does not spell it out. The three measurements agree (pooled 2800±15 BP; chi-square 0.72, df 2, P=0.70). This limits precision; it does not reopen a 9th century BC start.",
+      "disclosures": [
+        "the limited number of Stratum 8 measurements",
+        "leeway of 10–20 years for the Stratum 8 to 7 transition"
+      ]
+    },
+    {
+      "reason": "The text says dates from multiple laboratories 'show good agreement'. The same-seed pairs do, but the four measurements from Stratum 7 destruction debris (locus 81002) do not share one age: chi-square 13.85, df 3, P=0.003, with two Groningen dates near 2761 BP and the ANSTO pair averaging 2829 BP. These are different seeds in debris, so a real age spread is a sufficient explanation, and the phase model allows for it. No laboratory effect is shown.",
+      "disclosures": [
+        "No internal order was assumed between dates inside the same phase."
+      ]
+    },
+    {
+      "reason": "Two Stratum 12B dates (GrM-13317, 3092±15 BP, humic fraction; GrM-13321, 3090±15 BP) are about a century of 14C years older than the other six, which agree with each other. The authors suggest 'measurement statistics' or slightly earlier material. The gap from GrM-13319 in the same deposit (chi-square 16.8, df 1) makes chance alone unlikely; earlier material or the humic fraction are other possibilities. Fig 10 Model A gives them outlier probabilities of 31% and 30%. This mainly bears on the start of Stratum 12, which the authors say they cannot yet fix.",
+      "disclosures": [
+        "we cannot yet reliably ascertain when this occupation horizon began"
+      ]
+    }
+  ],
+  "leads": [
+    {
+      "target": "10.5325/jeasmedarcherstu.12.4.0437",
+      "lead_type": "published-discussion",
+      "description": "A 2024 item titled 'The Gezer Discrepancy' in the Journal of Eastern Mediterranean Archaeology and Heritage Studies 12(4). Only its title was seen; its content was not read or used.",
+      "why": "It may discuss this chronology.",
+      "strength": 2,
+      "status": "open"
+    }
+  ],
+  "method": [
+    {
+      "name": "Calibration",
+      "detail": "All 35 ages in Table 3 were recalibrated with IntCal20 in a separate numpy script. Outer limits of every 68.3% and 95.4% range agreed within 1 year; a few ranges split differently by a year or two inside those limits."
+    },
+    {
+      "name": "Cross-checks",
+      "detail": "Sample count (35) and laboratory counts (15, 9 and 9) match. Ages and errors match the S1 Appendix code for all 35 dates. All 17 Table 4 rows match the outer limits in S1 Table. Fig 9 to 11, S1 Fig and S2 Fig were read as images."
+    },
+    {
+      "name": "Same-seed and same-context tests",
+      "detail": "All five pairs combined in the model pass the chi-square test (P=0.16 to 0.88). Same-context groups were also tested."
+    },
+    {
+      "name": "Outlier sensitivity",
+      "detail": "The authors publish models with the two Stratum 8 outliers down-weighted (A) and excluded (B), plus an agreement-index model (C). Start 8 is 1077–951, 1023–942 and 1022–935 BC at 95.4%, so a 9th century BC start is excluded; at 68.3% only Model A extends into the 11th century BC."
+    },
+    {
+      "name": "Historical wording",
+      "detail": "Checked against the printed ranges. Merneptah: 'compatible', with weakening under an offset disclosed. Philistine 2 pottery: 'may have reached Gezer around the mid-12th century BC', conditional on its link to Stratum 11. Solomon or Siamun and Stratum 10A: 'seems improbable'. Sheshonq I and Stratum 8: 'may have', with the mismatch to 925 BC disclosed. The authors say 'The aim is by no means to ‘prove’' such links."
+    },
+    {
+      "name": "Not checked",
+      "detail": "The full stratigraphic phase model was not reproduced and OxCal was not run, so modelled ranges, outlier probabilities and convergence are taken from the paper. The comparison-site and Egyptian models, stratigraphic and pottery assignments, laboratory work and cited sources were not verified."
+    }
+  ]
+}
