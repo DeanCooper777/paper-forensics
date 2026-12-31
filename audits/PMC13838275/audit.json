@@ -4,17 +4,17 @@
   "target": "10.1371/journal.pone.0364182",
   "title": "Effectiveness of Home-Based Life-Saving Skills education delivered by women's groups on maternal health service use, birth preparedness and danger signs knowledge among pregnant women in Southwest Ethiopia: A cluster-randomized controlled trial",
   "model": "claude",
-  "summary": "The education did not significantly improve institutional delivery, the primary outcome, and the Abstract and Conclusion say so correctly. The knowledge gains are less certain: the printed adjusted effects are closely matched only when 210 women in a first pregnancy are left out, and with all 772 women they are not significant in our fits. The Discussion credits the intervention with non-significant service gains, and nine upper confidence limits are too small, though no significance verdict changes. The authors call the trial underpowered and disclose non-registration.",
+  "summary": "The education did not significantly improve institutional delivery, the primary outcome, and the Abstract and Conclusion say so correctly. The knowledge gains are less certain. In our refits of the authors' shared data, the printed adjusted effects are closely matched only when 210 women in a first pregnancy are left out, and with all 772 women they are not significant; why is an inference. The Discussion credits the intervention with non-significant service gains, and nine upper confidence limits are too small, though no significance verdict changes. The authors call the trial underpowered and disclose non-registration.",
   "outcome": "overstated",
   "flags": [
     {
       "kind": "effect-not-robust",
-      "claim": "With the listed covariates and all 772 women, the adjusted knowledge effects are not significant in our fits. The printed values are closely matched only when the 210 women in a first pregnancy are left out. The authors' code was not available, so this is an inference. The article does not report a smaller sample. Tables 5 and 6 are headed n = 387 and n = 385. All women: overall danger signs 3.90 (0.83-18.2), p=0.084; BPCR knowledge 5.50 (0.78-39.0), p=0.088. Without first pregnancies: 6.57 (1.38-31.3), p=0.018, against the printed 6.8 (1.43-32.5), p=0.016; and 7.15 (1.04-49.3), p=0.046, against 7.0 (1.0-47.4), p=0.047. The likely innocent explanation is a parity-type covariate that is missing for first pregnancies, so that the software drops those women. Danger-sign knowledge is still supported by a simple comparison of cluster-level changes in all women: +23.0 points (1.2 to 44.8), p=0.040. BPCR knowledge is not: +30.6 (-8.3 to 69.5), p=0.116.",
-      "severity": "high",
+      "claim": "With the listed covariates and all 772 women, the adjusted knowledge effects are not significant in our fits. The printed values are closely matched only when the 210 women in a first pregnancy are left out. The authors' code was not available, so this is an inference. The article does not report a smaller sample. Tables 5 and 6 are headed n = 387 and n = 385. All women: overall danger signs 3.90 (0.83-18.2), p=0.084; BPCR knowledge 5.50 (0.78-39.0), p=0.088. Without first pregnancies: 6.57 (1.38-31.3), p=0.018, against the printed 6.8 (1.43-32.5), p=0.016; and 7.15 (1.04-49.3), p=0.046, against 7.0 (1.0-47.4), p=0.047. One possible explanation is a covariate that is blank for first pregnancies, so that the software drops those women. The article's covariate list names gravidity, which is known for first pregnancies, so this would also need a coding step the article does not describe. Our fits used the authors' shared data and cannot be checked from the article alone. Danger-sign knowledge is still supported by a simple comparison of cluster-level changes in all women: +23.0 points (1.2 to 44.8), p=0.040. BPCR knowledge is not: +30.6 (-8.3 to 69.5), p=0.116.",
+      "severity": "moderate",
       "source": "PMC13838275 :: Abstract; Table 5 and Table 6 (adjusted AOR columns, 'n = 387', 'n = 385'); Table 2 note",
       "detail": {
         "integrity": "weak",
-        "impact": "high",
+        "impact": "moderate",
         "recomputed": {
           "statistic": "Intervention x time odds ratio, adjusted",
           "reported": "Danger signs 6.8 (1.43-32.5), p=0.016; BPCR knowledge 7.0 (1.0-47.4), p=0.047",
@@ -94,7 +94,7 @@
     },
     {
       "kind": "table-mismatch",
-      "claim": "Small slips in other cells. Postpartum headache prints 122 (39.9) and 144 (30.6), but the authors' shared dataset has 122/360 = 33.9% and 114/373 = 30.6%. The control change of 16.1 and the DiD of 4 follow from the misprinted 39.9; with 33.9 they would be 10.1 and 10.4. Two convulsion rows differ from the authors' shared dataset. Postpartum prints 50, 70, 39 and 100 (control baseline and endline, intervention baseline and endline); the dataset has 56, 69, 13 and 83. Delivery endline prints 83 and 111; the dataset has 73 and 100. The adjusted institutional-delivery p-value is 0.112 in Table 3 and 0.122 in Table 8. None affects a conclusion.",
+      "claim": "Small slips in other cells. Postpartum headache prints 122 (39.9) and 144 (30.6), but the authors' shared dataset has 122/360 = 33.9% and 114/373 = 30.6%. The control change of 16.1 and the DiD of 4 follow from the misprinted 39.9; with 33.9 they would be 10.1 and 10.4. Two convulsion rows differ from the authors' shared dataset. Postpartum prints 50, 70, 39 and 100 (control baseline and endline, intervention baseline and endline); the dataset has 56, 69, 13 and 83. Delivery endline prints 83 and 111; the dataset has 73 and 100. The adjusted institutional-delivery p-value is 0.112 in Table 3 and 0.122 in Table 8. The printed 144 (30.6) cannot be right for this trial arm: 144 of all 385 women is 37.4%. None affects a conclusion.",
       "severity": "low",
       "source": "PMC13838275 :: Table 6 (postpartum headache and convulsion, delivery convulsion); Tables 3 and 8",
       "detail": {
