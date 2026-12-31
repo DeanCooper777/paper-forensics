@@ -1,0 +1,120 @@
+{
+ "schema_version": "1.0",
+ "id": "PMC7597180",
+ "target": "10.3390/e22090926",
+ "title": "Statistical and Proactive Analysis of an Inter-Laboratory Comparison: The Radiocarbon Dating of the Shroud of Turin",
+ "model": "claude",
+ "outcome": "overstated",
+ "summary": "The paper's basic point holds: the three laboratories' 1988 results for the Shroud differ by more than their quoted errors explain, and one site is weak evidence for a whole cloth. It is careful about what follows. It says the trend 'does not show that the Shroud is mediaeval or is not mediaeval' and makes no claim of a first-century date. Two statements go further than the evidence. It says a laboratory effect 'is to be excluded' and names a trend along the strip as the source of the differences, but each laboratory had its own section, so position and laboratory cannot be separated. It also says the 1989 paper 'did not consider differences in means', although that paper tested this and reported the excess scatter. A smaller point is that the lowest p-value, 0.0043, comes from comparing age divided by error, not age. The paper does not say how large a dating error the trend could imply. The largest gap between laboratories is 104 radiocarbon years, but an effect that was the same in every sample would not show up as a gap or a trend, so these data do not exclude one.",
+ "flags": [
+  {
+   "kind": "overstatement",
+   "severity": "moderate",
+   "claim": "The paper says a laboratory effect 'is to be excluded' because the controls showed no significant differences, and that its analyses 'identify the systematic spatial gradient of the ages as the source of the heterogeneity'. Figure 2 shows Oxford, Zurich and Arizona 1 as three neighbouring sections, so a trend along the strip and a difference between laboratories look the same. Placing each laboratory at a single point already gives about -45 years/cm. Positions inside each section are unknown and were assumed; the paper discloses this. The controls make a constant laboratory offset less likely but do not exclude it, and they cannot test an effect specific to this cloth, such as the uneven cleaning the paper itself proposes. The earlier analysis (Riani et al. 2013, two authors in common) called the 'confounding between location and laboratory' an 'unfortunate aspect of the current data'. This paper partly acknowledges it, saying samples for one laboratory should not all come from one end, 'as actually happened with the Arizona laboratory', and asks for randomised allocation in future. A real trend remains possible.",
+   "source": "10.3390/e22090926 :: Sections 3 and 3.1; Section 6.1; Conclusions (c); Figure 2",
+   "detail": {
+    "integrity": "moderate",
+    "impact": "moderate",
+    "recomputed": {
+     "statistic": "Slope along the strip and what it rests on",
+     "reported": "About 50 years/cm, negative; laboratory effect 'to be excluded'",
+     "recomputed": "-45 years/cm with each laboratory at one point. Over 17,280 within-section orders: -53 to -27, always negative, significant in 85%. Oxford-Arizona gap: Shroud 104 +/- 43, controls 12 (95% -45 to 69); difference p = 0.08",
+     "method": "Linear regression on distance along the strip. Section widths from sample masses; equal strips within sections, Arizona 1 only. This is simpler than the paper's 387,072 two-direction layouts",
+     "recipe": "import numpy as np\n# ages: Table 1; masses 52, 52.8, 39.6 mg: Section 2; 300 mg over 73 mm and order: Figure 2\ny=np.array([795,730,745,733,722,635,639,679,591,690,606,701.])\nw=np.array([52,52.8,39.6])/(300/73)/10\nx=np.repeat(np.r_[0,np.cumsum(w)[:2]]+w/2,[3,5,4])\nb=np.polyfit(x,y,1)[0]\nprint(round(b,1),'years/cm with one position per laboratory')\nassert -46<b<-44"
+    }
+   }
+  },
+  {
+   "kind": "assumption-contradicted",
+   "severity": "moderate",
+   "claim": "The paper says the 1989 analysis 'solely performed a test ... on the homogeneity of the standard errors' and 'did not consider differences in means'. The 1989 text describes a chi-squared test of 'whether the scatter among the three laboratory means was consistent with their quoted errors', and says the quoted errors are unlikely to 'fully reflect the overall scatter' for the Shroud. That is a test of differences in means, and its result led the authors to widen the error. The earlier analysis by two of the same authors says the difference in means 'was detected by Damon et al. (1989)'. Section 3.2 also partly corrects the statement, noting that the 1989 paper's chi-squared 'indicated that the errors might have been underestimated'. What goes beyond the 1989 paper is the trend analysis, not the finding that the means differ.",
+   "source": "10.3390/e22090926 :: Sections 3.1 and 3.2; compare 10.1038/337611a0 :: Results and Table 2 (read in a web reprint); 10.1007/s11222-012-9329-5 :: Section 6",
+   "detail": {
+    "integrity": "moderate",
+    "impact": "moderate",
+    "recomputed": {
+     "statistic": "What the 1989 Table 2 test compares",
+     "reported": "Homogeneity of the standard errors",
+     "recomputed": "Chi-squared on the three laboratory means = 6.35, p = 0.042, matching the 6.4 printed in 1989",
+     "method": "Ward and Wilson chi-squared, 2 d.f.",
+     "recipe": "import numpy as np\nfrom scipy.stats import chi2\n# Arizona, Oxford, Zurich means and errors: Section 2\nm=np.array([646,750,676.]);w=1/np.array([31,30,24.])**2\nq=(w*(m-(w*m).sum()/w.sum())**2).sum()\nprint(round(q,2),round(chi2.sf(q,2),3))\nassert 6.3<q<6.4"
+    }
+   }
+  },
+  {
+   "kind": "stat-error",
+   "severity": "low",
+   "claim": "Table 2 gives p = 0.0043 for a difference in means with the original weights. The method is set out in the 2013 paper it draws on (Riani et al., two authors in common): 'we perform an analysis of variance using responses zij = yij /vij', that is, each age divided by its error. This compares ratios, so laboratories with different errors look different even when their ages agree: twelve identical ages of 700 with these errors give p = 0.0013. Inverse-variance weights, the usual method, give 0.089. That paper explained that the result 'is caused by the too-small vij for Arizona' and says the authors 'have focused on an unweighted analysis'. The 2020 paper keeps the number, noting it is 'one order of magnitude different', without that explanation. The finding that the means differ does not depend on it: the unweighted test (0.040) and the 1989 test (0.042) remain.",
+   "source": "10.3390/e22090926 :: Table 2, 'Original Weights'; Section 3.1. Method: 10.1007/s11222-012-9329-5 :: Appendix, item 2 and Table 2",
+   "detail": {
+    "integrity": "moderate",
+    "impact": "low",
+    "recomputed": {
+     "statistic": "ANOVA p-value for difference in means, original weights",
+     "reported": "0.0043",
+     "recomputed": "0.0043 from age/error ratios (0.0013 if all twelve ages were 700); 0.089 from inverse-variance weights",
+     "method": "One-way ANOVA, 2 and 9 d.f., on Table 1",
+     "recipe": "import numpy as np\nfrom scipy import stats as S\n# Table 1: Arizona, Oxford, Zurich\ny=[np.array(a,float) for a in([591,690,606,701],[795,730,745],[733,722,635,639,679])]\ne=[np.array(a,float) for a in([30,35,41,33],[65,45,55],[61,56,57,45,51])]\nratio=S.f_oneway(*[a/s for a,s in zip(y,e)]).pvalue\nw=[1/s**2 for s in e];W=np.array([a.sum() for a in w]);m=np.array([(a*b).sum()/a.sum() for a,b in zip(w,y)])\nB=(W*(m-(W*m).sum()/W.sum())**2).sum();R=sum((a*(b-c)**2).sum() for a,b,c in zip(w,y,m))\nwls=S.f.sf(B/2/(R/9),2,9)\nsame=S.f_oneway(*[700/s for s in e]).pvalue\nprint(round(same,4),'if all ages were 700');assert abs(same-.0013)<5e-5\nprint(round(S.f_oneway(*y).pvalue,4),round(ratio,4),round(wls,3))\nassert abs(ratio-.0043)<5e-5 and .088<wls<.091"
+    }
+   }
+  }
+ ],
+ "assumptions": [
+  {
+   "category": "statistical-model",
+   "premise": "The unknown positions of the 12 dated pieces can be handled by trying all plausible layouts.",
+   "citation_status": "implied",
+   "verdict": "unverified",
+   "load_bearing": true,
+   "evidence_summary": "The paper says 'it is not explained how the laboratories subdivided the single samples' and lists 387,072 cases. The slope is negative in every layout tried in 2013. Its significance depends on whether Arizona's second piece was dated. The 2020 text says it is 'not significant when Arizona is assumed to have dated both samples'; the 2013 paper shows that holds when 591 or 606 came from the second piece, but not when 690 or 701 did. That paper favoured the first-piece-only layouts because the others produced outliers, and reports that Arizona later confirmed this.",
+   "source": "10.3390/e22090926 :: Sections 3 and 3.1; 10.1007/s11222-012-9329-5 :: Sections 3-6"
+  },
+  {
+   "category": "assay-measurement",
+   "premise": "Contamination left after cleaning could explain the pattern.",
+   "citation_status": "implied",
+   "verdict": "unverified",
+   "load_bearing": false,
+   "evidence_summary": "Offered as a possibility, citing a 2020 study not read here ('possibly due to', 'could explain'), with no estimate of the amount. The Arizona-Oxford gap alone would need about 13% modern pre-bomb carbon in one sample and none in the other. The paper also notes that all three laboratories received 'reasonably clean samples'.",
+   "source": "10.3390/e22090926 :: Sections 6 and 6.1"
+  },
+  {
+   "category": "population-generalizability",
+   "premise": "The sampled corner is not representative of the cloth and may include a repair.",
+   "citation_status": "implied",
+   "verdict": "contested",
+   "load_bearing": true,
+   "evidence_summary": "The paper cites chemical and infrared studies for this (not read here) and also reports that a textile expert 'did not find discontinuities or mending visible to the naked eye'. In 2013 two of the same authors wrote that there is 'no evidence of any patching in this part of the TS'; views can change as evidence is added. Later work (Freer-Waters and Jull 2026) reports two Arizona fragments consistent with the main cloth and no signs of repair, but cannot speak for every piece.",
+   "source": "10.3390/e22090926 :: Sections 2 and 6.1; 10.1007/s11222-012-9329-5 :: Section 6; 10.1038/s40494-026-02530-7 :: Discussion"
+  }
+ ],
+ "needs_review": [
+  {
+   "reason": "The paper says repeating 'the ANOVA analysis described above' on the controls shows no evidence of a difference in means. The 2013 table gives modified-weights p-values of 0.020, 0.00021 and 0.00027 for the three controls, and the 2013 text calls these significant. The likely reading is that the 2020 sentence refers to the unweighted test (0.85, 0.71, 0.38). Inverse-variance weights also show no difference, with or without a larger Arizona error, so the substance of the sentence is supported."
+  },
+  {
+   "reason": "Section 6 says Zurich 'treated all subsamples' by acid-alkali-acid cleaning. In the 1989 paper one of Zurich's five Shroud results (733 +/- 61) is coded 'ultrasonic only'. Table 1 also calls the errors 68% limits scaled by 1.1 from a t distribution; they are the 1989 paper's unscaled 1-sd errors. The layout counts for Arizona (96) and Zurich (168) are the reverse of those in the 2013 paper; the product is the same. None of these changes a result."
+  },
+  {
+   "reason": "The paper contrasts Arizona's 'eight independent determinations' with 'four as reported in [8]'. The 1989 text says each printed result is an average of replicate measurements, and each pair in Table 3 combines exactly to a 1989 value and error. The added detail is useful, but it is not a conflict in the data."
+  }
+ ],
+ "method": [
+  {
+   "name": "Source",
+   "detail": "Read the full text, all three tables and both figures, and the 2013 methods paper (10.1007/s11222-012-9329-5) from the copy on an author's website. The 1989 paper was read in full in a web reprint, not the Nature original. The 'response to referees' that Section 3.2 mentions was not in the files."
+  },
+  {
+   "name": "Recalculation",
+   "detail": "Reproduced all three p-values for the means (0.0400, 0.0043, 0.0497); the last uses age/error ratios with Arizona's errors multiplied by 1.77, as the 2013 paper describes. Also reproduced the Arizona pairs in Table 3. Unweighted ANOVA on each of the three controls gives p = 0.85, 0.71 and 0.38, in line with the paper. Several approximations to Box's variance test give 0.75-0.79 unweighted, consistent with the printed 0.787."
+  },
+  {
+   "name": "Trend along the strip",
+   "detail": "Rebuilt a one-direction version with 17,280 orders. The negative direction and significance reproduce; the median slope is -40 years/cm. Figure 2 shows the order Riserva, Arizona 2, Oxford, Zurich, Arizona 1, with Arizona 1 farthest from the Riserva."
+  },
+  {
+   "name": "Not checked",
+   "detail": "The 387,072-layout analysis was read but not rerun. The 711 pages of raw records and the cited chemical studies were not checked. Whether the differences come from the cloth, the cleaning or the laboratories cannot be settled from these data. No view is taken on belief or authenticity."
+  }
+ ]
+}
