@@ -1,0 +1,141 @@
+{
+ "schema_version": "1.0",
+ "id": "PMC12136314",
+ "target": "10.1371/journal.pone.0323185",
+ "title": "Dating ancient manuscripts using radiocarbon and AI-based writing style analysis",
+ "model": "claude",
+ "summary": "The radiocarbon part holds up: all 26 calibrations reconcile with IntCal20, and 9 of 26 accepted ranges are wholly older than the earlier palaeographic estimates, none wholly younger. The paper says openly that palaeography was used to choose between two-peaked ranges; that choice almost always favoured the younger peak, so it does not inflate the 'older' finding. The claims for the AI model are stated more strongly than its tests allow. The 79% agreement is scored by any overlap with windows set by the authors, and one constant answer (100-1 BCE) would score 85%. The 13 'unseen' test images come from training manuscripts, and an indicative rerun, which did not reproduce the published pipeline, gave larger errors when whole manuscripts were left out, though still better than guessing the mean date. The claim to have 'established' two fragments as contemporary with their authors goes beyond the evidence.",
+ "outcome": "overstated",
+ "flags": [
+  {
+   "kind": "effect-not-robust",
+   "claim": "The 79% agreement for 135 manuscripts does not show dating accuracy. A prediction counted as 'realistic' if it overlapped, 'even if the overlap is minimal', a window set by two of the authors. Shuffling the predictions among manuscripts still gives 58%. Giving every manuscript the same answer, 100-1 BCE, gives 85%. Choosing a 99-year window on half the manuscripts and scoring it on the rest still gives about 83%. A constant 200-101 BCE scores only 19%, so the scored readings do not simply repeat the commonest training dates, and Enoch does beat shuffling. The text argues from a 5% chance rate, but its p-value of 4.44e-12 is a test against 50%.",
+   "severity": "high",
+   "source": "Abstract ('aligning with 79% in palaeographic post-hoc evaluation'); Section 4 and Table 2; S7 Appendix S7.4 and Table S11. Disclosed: the main text says the evaluators were 'among the article's authors', and S7 gives the overlap rule and says 'the wider the range of years of prediction plots are, the more manuscripts show an overlap'. The authors say the evaluation was made 'independently' (author response to reviewers), but S7.4 says the windows 'took into account the general tendency in the 14C results' to date 50-75 years earlier. Only the plot reading by the two AI experts is described as blind.",
+   "detail": {
+    "integrity": "weak",
+    "impact": "high",
+    "recomputed": {
+     "statistic": "Overlap rate against chance and constant-answer baselines",
+     "reported": "107/135 (79.26%); 5% prior hit rate; p = 4.44e-12",
+     "recomputed": "Shuffled 78.1/135 (57.8%); constant 100-1 BCE 115/135 (85.2%); split-half chosen window about 83%; constant 200-101 BCE 25/135 (18.5%); p = 4.44e-12 only for a null of 50%",
+     "method": "Any-overlap rule applied to the published Table S11, all pairings, 20,000 permutations. The constant range was picked with the table in view, so it shows how easy the target is, not a rival model.",
+     "recipe": "import numpy as np\nfrom scipy.stats import binomtest\n# Table S11 (S7 Appendix), 135 rows: Enoch reading min,max ; authors' palaeographic min,max ; 1 = judged \"realistic\"\nR = np.array([[-50,-1,-50,-1,1],[-140,-1,-50,-1,1],[-200,-100,-175,-125,1],[-40,10,-25,25,1],[-190,-100,-150,-100,1],[-40,130,-50,-1,1],[-310,-100,-75,-25,0],[-40,10,-50,-1,1],[-10,120,-25,25,1],[-40,20,-50,-1,1],[-30,20,-75,-25,1],[30,120,-200,-150,0],[-30,10,-50,-1,1],[-190,-60,-50,-1,0],[-40,10,-150,-100,0],[-80,120,-1,50,1],[30,120,-1,50,1],[-40,10,-100,-50,0],[-190,-150,-175,-125,1],[-210,-150,-175,-125,1],[-200,-50,-50,-1,1],[-140,70,25,75,1],[30,120,-75,-25,0],[-40,90,-25,25,1],[-190,20,-100,-50,1],[-50,120,25,75,1],[-30,-10,-75,-25,1],[-40,10,1,50,1],[-190,-100,-100,-50,1],[-50,30,-75,-25,1],[-30,20,-50,-1,1],[-30,90,-50,-1,1],[-30,10,-50,-1,1],[-50,10,-50,-1,1],[-190,-150,-50,-1,0],[-40,-10,-75,-25,1],[-10,120,25,75,1],[10,120,25,75,1],[-30,60,-100,-50,0],[-200,-150,-175,-125,1],[-300,-240,-250,-150,1],[-200,-110,-175,-125,1],[-40,80,-50,-1,1],[-190,-1,-125,-75,1],[-40,70,-50,-1,1],[-50,120,-50,-1,1],[-50,70,-50,-1,1],[-150,-1,-150,-100,1],[-40,80,-50,-1,1],[-190,-80,-100,-50,1],[-190,-110,-100,-50,0],[-170,-60,-50,-1,0],[-100,30,-75,-25,1],[-30,70,-50,-1,1],[-30,20,-50,-1,1],[-190,-110,-75,-25,0],[-40,30,-50,-1,1],[-40,20,-50,-1,1],[-40,10,-75,-25,1],[-50,20,-50,-1,1],[-190,-100,-100,-50,1],[-170,20,-50,-1,1],[-40,20,-75,-25,1],[-50,10,-75,-25,1],[-170,-40,-75,-25,1],[-30,60,-75,-25,1],[-30,110,-75,-25,1],[-160,80,-50,-1,1],[-40,-1,-75,-25,1],[-30,110,-50,-1,1],[-70,-60,-125,-25,1],[-40,40,-50,-1,1],[-300,-240,-100,-50,0],[-30,20,-50,-1,1],[-190,-100,-125,-75,0],[-30,70,-75,-25,1],[-200,-110,-125,-75,1],[-200,-110,-100,-1,0],[-40,60,-50,-1,1],[-30,10,-75,-25,0],[-30,20,-50,-1,1],[-40,80,-50,-1,1],[-190,-110,-150,-100,1],[-190,-50,-100,-50,1],[-30,120,-50,-1,1],[-160,120,-50,-1,1],[-30,20,-75,-25,1],[-30,20,-50,-1,1],[-40,20,-50,-1,1],[-40,70,-25,25,1],[-10,120,-50,-1,1],[-30,10,-100,-50,0],[-40,-10,-150,-100,0],[-160,20,-50,-1,1],[-30,20,-50,-1,1],[-30,20,-50,-1,1],[-30,120,-50,-1,1],[-30,120,-50,-1,1],[30,120,-75,-25,0],[-40,70,-75,-25,1],[-30,20,-50,-1,1],[-30,20,-75,-25,1],[-190,-110,-50,-1,0],[-30,80,-50,-1,1],[-200,-110,-100,-50,0],[-50,10,-50,-1,1],[-30,10,-125,-75,0],[-30,20,-50,-1,1],[-40,30,-150,-100,0],[-50,20,-125,-75,0],[-200,-110,-150,-100,1],[-200,-100,-125,-75,1],[-200,-120,-125,-75,1],[-200,-50,-75,-25,1],[-200,-120,-150,-100,1],[-50,10,-125,-75,0],[-40,120,50,100,1],[-40,120,134,134,0],[-200,-150,-25,25,0],[-160,120,-50,-1,1],[10,120,25,75,1],[30,120,-1,50,1],[30,120,-1,50,1],[-30,20,25,75,0],[-80,20,-50,-1,1],[-40,120,-1,50,1],[-40,120,-50,-1,1],[-40,-1,-25,25,1],[-90,120,-25,25,1],[-50,30,-1,50,1],[-200,-100,25,75,0],[-30,20,-50,-1,1],[-50,120,25,75,1],[-200,-110,-175,-125,1],[-40,120,75,125,1]])\nn = len(R); real = int(R[:,4].sum()); assert (n, real) == (135, 107)\nM = (R[:,None,0] <= R[None,:,3]) & (R[:,None,1] >= R[None,:,2])   # row prediction vs column palaeography: any overlap\nobs = int(np.trace(M)); assert obs == 109          # 107 + 2 of the 4 \"indecisive\" rows\nexp = M.mean()*n; assert abs(exp-78.1) < 0.1       # expected overlap if predictions are shuffled among manuscripts\nrng = np.random.default_rng(0)\nS = [M[np.arange(n), rng.permutation(n)].sum() for _ in range(20000)]\nassert max(S) < obs                                # so Enoch IS better than shuffled\nc = int(((R[:,2] <= 0) & (R[:,3] >= -100)).sum()); assert c == 115   # same answer, 100-1 BCE, for every manuscript\nc90 = int(((R[:,2] <= -10) & (R[:,3] >= -100)).sum()); assert c90 == 109   # 90-year constant range (Enoch's median width)\nc200 = int(((R[:,2] <= -101) & (R[:,3] >= -200)).sum()); assert c200 == 25  # constant 200-101 BCE\nst = np.arange(-310, 202); H = (st[:,None] <= R[:,3]) & (st[:,None]+99 >= R[:,2]); sc = []\nfor _ in range(3000):                              # choose the best 99-year window on one half, score it on the other\n    p = rng.permutation(n); t, e = p[:67], p[67:]; k = H[:,t].sum(1); sc.append(H[np.ix_(k == k.max(), e)].mean())\nhalf = float(np.mean(sc)); assert 0.82 < half < 0.85\np50 = binomtest(107, 135, 0.5).pvalue; assert abs(p50/4.44e-12 - 1) < 0.01  # printed p-value is a test against 50%\nprint(f\"overlap {obs}/135; shuffled {exp:.1f}/135 = {exp/n:.1%}; constant 100-1 BCE {c}/135 = {c/n:.1%}; 100-10 BCE {c90}/135; 200-101 BCE {c200}/135 = {c200/n:.1%}; split-half window {half:.1%}; p vs 0.5 = {p50:.3g}\")\n"
+    }
+   }
+  },
+  {
+   "kind": "effect-not-robust",
+   "claim": "The 13 'unseen test' images all come from manuscripts that also supplied training images, so the 85.14% overlap does not test dating of a new manuscript. The paper does not say clearly whether its leave-one-out test removed an image or a whole manuscript. We reran a version of the model both ways. Across reasonable settings, scoring mean date against range midpoint, error was 39-46 years with one image left out, 50-58 with the manuscript left out, and 67-70 for always guessing the mean date. The published pipeline was not reproduced, so this shows direction, not Enoch's true error.",
+   "severity": "moderate",
+   "source": "Section 3 ('passed as unseen test data'; 'the validation samples (rows) are in no way present in the training data'); S5.1; S5.9.1; S9 Tables S15 and S19 ('13 images that are split from training manuscripts'); deposit 10.5281/zenodo.13319794, LOO.py (removes one image at a time and plots the stability of predictions for other images) and main.py (ungrouped KFold). Nearest passages: 'leaving out one different data point for each model' (S5.9.1); 'via manuscript-image splitting for train-test sets' (Section 2.2); 'each sample that is under evaluation does not occur in the training data' (Table 1). Table S19 and S7 (Fig S24: 'six images in training and two in testing') disclose the shared manuscripts.",
+   "detail": {
+    "integrity": "moderate",
+    "impact": "high",
+    "recomputed": {
+     "statistic": "Mean absolute error by left-out unit",
+     "reported": "MAE 27.9-30.7 years; 85.14% overlap on 13 test images",
+     "recomputed": "13/13 test images share a training manuscript; rerun MAE 39-46 (image out), 50-58 (manuscript out), 67-70 (mean-date baseline); setting shown in the recipe 43, 54, 67",
+     "method": "Auditor's numpy PCA(20) and Bayesian ridge on the released features, 62 images, 24 manuscripts, against range midpoints. Seven feature, cleaning and augmentation variants, each with and without minor peaks. The authors' data balancing was omitted. The recipe recomputes the errors from the rerun's estimates; repeating the rerun itself requires the public deposit.",
+     "recipe": "import numpy as np\n# (a) split: Table S15 training images vs Table S19 \"13 images that are split from training manuscripts\"\ntrain = {\"4Q27\":6, \"4Q161\":2, \"4Q267\":2, \"4Q375\":2, \"5/6Hev1b\":1, \"11Q5\":9}\ntest  = {\"4Q27\":2, \"4Q161\":2, \"4Q267\":2, \"4Q375\":1, \"5/6Hev1b\":1, \"11Q5\":5}\nassert sum(test.values()) == 13 and all(train[k] > 0 for k in test)   # every test image has a training sibling\n# (b) accepted 2-sigma range (Table S7, incl. minor peaks) and the auditor's OWN rerun estimates (years, negative = BCE):\n#     mean predicted date with one IMAGE left out, and with the whole MANUSCRIPT left out. Rerun needs the public deposit.\nD = {\"4Q23\":(-230,-55,-165,-164), \"4Q47\":(-210,-100,-130,-126), \"4Q70\":(-320,-200,-202,-149), \"4Q161\":(-90,60,-57,-60), \"4Q176\":(-210,-60,-163,-164), \"4Q201\":(-165,-1,-117,-132), \"4Q255_4Q433a\":(-170,-50,-104,-103), \"4Q504\":(-230,-150,-162,-151), \"4Q521\":(-230,-100,-155,-153), \"4Q541\":(-210,-55,-96,-96), \"11Q5\":(-35,120,1,-69), \"Mas1k\":(-50,65,-68,-110), \"5_6Hev1b\":(10,205,-131,-131), \"Xhev_Se2\":(-45,75,-62,-62), \"4Q2\":(-155,10,-110,-110), \"4Q3\":(-200,-50,-71,-71), \"4Q27\":(-200,-50,-136,-157), \"4Q30\":(-260,-165,-139,-136), \"4Q114\":(-230,-160,-166,-166), \"4Q206\":(-235,-120,-130,-121), \"4Q259\":(-210,-55,-137,-126), \"4Q267\":(-210,-55,-129,-128), \"4Q375\":(-205,-50,-96,-82), \"4Q416\":(-205,-50,-153,-158)}\nv = np.array(list(D.values()), float); assert len(v) == 24\nmid = v[:,:2].mean(1)\nbase = np.array([np.delete(mid, i).mean() for i in range(24)])\nmae = lambda p: float(np.abs(p-mid).mean())\nimg, ms, b = mae(v[:,2]), mae(v[:,3]), mae(base)\nassert abs(img-43.4) < 0.5 and abs(ms-54.2) < 0.5 and abs(b-67.2) < 0.1\nprint(f\"13/13 test images share a training manuscript; rerun MAE image-out {img:.0f}, manuscript-out {ms:.0f}, mean-date baseline {b:.0f} y\")\n"
+    }
+   }
+  },
+  {
+   "kind": "effect-not-robust",
+   "claim": "Six of the 135 'non-dated' manuscripts are among the 24 14C-dated training manuscripts (4Q27, 4Q161, 4Q267, 4Q375, 5/6Hev1b, 11Q5). For two of them, 4Q27 and 4Q375, the blind reading of Enoch's plot (30 BCE-20 CE) lies wholly outside the accepted 14C range (200-50 and 205-50 BCE), yet both count as 'realistic' because they match the palaeographic window. Excluding the six gives 101/129 (78%), so the headline rate barely changes.",
+   "severity": "low",
+   "source": "Abstract ('135 non-dated scrolls'); S9 Tables S15, S16; S7 Table S11; S5 Table S7. Tables S15 and S16 list the six, and S7.3 discloses that 4Q27 has images in both training and testing. S7.4 discloses that the readers 'focus on additional peaks outside' 200-100 BCE to avoid 'a self-fulfilling prophecy', which probably explains the misses.",
+   "detail": {
+    "integrity": "moderate",
+    "impact": "moderate",
+    "recomputed": {
+     "statistic": "Overlap of blind Enoch reading with accepted 14C range",
+     "reported": "Both scored realistic",
+     "recomputed": "4Q27: -30..20 vs -200..-50; 4Q375: -30..20 vs -205..-50; no overlap in 2 of 6",
+     "method": "Direct comparison of published tables",
+     "recipe": "# accepted 14C ranges (Table S7, widest reading incl. minor peaks) vs blind Enoch readings (Table S11) and authors' palaeographic windows\nD = {\"4Q27\":((-200,-50),(-30,20),(-75,-25)), \"4Q161\":((-90,60),(-40,80),(-50,-1)), \"4Q267\":((-210,-55),(-170,20),(-50,-1)),\n     \"4Q375\":((-205,-50),(-30,20),(-50,-1)), \"5/6Hev1b\":((10,205),(-40,120),(50,100)), \"11Q5\":((-35,120),(10,120),(25,75))}\nov = lambda a,b: a[0] <= b[1] and a[1] >= b[0]\nmiss = [k for k,(c,e,p) in D.items() if not ov(c,e)]\nassert miss == [\"4Q27\", \"4Q375\"]\nassert 107-6 == 101 and 135-6 == 129 and round(100*101/129) == 78   # all six were scored realistic\nassert all(ov(D[k][1], D[k][2]) for k in miss)     # yet both overlap the palaeographic window and are scored \"realistic\"\nprint(\"Enoch reading misses the accepted 14C range entirely:\", miss, \"of 6 14C-dated manuscripts in the 135\")\n"
+    }
+   }
+  },
+  {
+   "kind": "effect-not-robust",
+   "claim": "The pooled error hides a large difference by period. Read from Fig S26, Enoch's midpoint is about 15 years from the 14C midpoint for 18 older manuscripts but about 78 years off for the six whose ranges reach the first century CE, on average 60 years too old. One manuscript, 5/6Hev1b, is off by about 161 years. The mean-date baseline for these six is 141, so Enoch still does better. The grouping was chosen after seeing the figure. The stated average overlap (88.8%) is close to the share of Enoch's range inside the 14C range; the reverse share is about 41-45%.",
+   "severity": "low",
+   "source": "Section 3; S8 Figs S26, S27. The text discloses that for 5/6Hev1b, Mas1k and XHev/Se2 'the style-based estimate is earlier and more uncertain'.",
+   "detail": {
+    "integrity": "moderate",
+    "impact": "moderate",
+    "recomputed": {
+     "statistic": "Midpoint MAE by period",
+     "reported": "MAE 27.9-30.7 years overall; overlap 88.8%",
+     "recomputed": "18 earlier manuscripts 15 years; 6 later manuscripts 78 years (mean error -60; mean-date baseline 141)",
+     "method": "Bars digitised from the embedded figure, calibrated on the OxCal ranges in Table S21 to within 0.4 years. The paper does not define its MAE, so the groups, not the pooled value, are the point.",
+     "recipe": "import numpy as np\n# Fig S26: 14C accepted range without minor peaks (OxCal ranges, Table S21) and Enoch bar, read from the figure (+/-1 y)\nD = {\"4Q23\":(-210,-97,-191,-171), \"4Q47\":(-209,-104,-197,-164), \"4Q70\":(-317,-203,-281,-212), \"4Q161\":(-54,27,-112,16), \"4Q176\":(-209,-102,-203,-145), \"4Q201\":(-162,-41,-140,-49), \"4Q255_4Q433a\":(-167,-51,-168,-58), \"4Q504\":(-211,-151,-190,-173), \"4Q521\":(-211,-104,-192,-174), \"4Q541\":(-209,-95,-198,-169), \"11Q5\":(7,120,109,127), \"Mas1k\":(-46,62,-119,12), \"5_6Hev1b\":(10,204,-193,84), \"Xhev_Se2\":(-45,75,-160,4), \"4Q2\":(-121,10,-180,-59), \"4Q3\":(-199,-89,-187,-120), \"4Q27\":(-198,-50,-190,-115), \"4Q30\":(-233,-169,-225,-194), \"4Q114\":(-211,-160,-194,-175), \"4Q206\":(-232,-150,-193,-172), \"4Q259\":(-206,-100,-183,-139), \"4Q267\":(-209,-98,-191,-153), \"4Q375\":(-201,-88,-182,-117), \"4Q416\":(-202,-91,-194,-161)}\nv = np.array(list(D.values()), float); assert len(v) == 24\nerr = v[:,2:].mean(1) - v[:,:2].mean(1)\nlate = v[:,1] > 5                         # ranges reaching into the first century CE or later\nassert late.sum() == 6\na, l, e, bias = abs(err).mean(), abs(err[late]).mean(), abs(err[~late]).mean(), err[late].mean()\nm = v[:,:2].mean(1); bl = abs(np.array([np.delete(m, i).mean() for i in range(24)]) - m)[late].mean(); assert abs(bl-141) < 0.5\nhev = abs(err[list(D).index(\"5_6Hev1b\")]); assert abs(hev-161) < 1\nov = np.maximum(0, np.minimum(v[:,1], v[:,3]) - np.maximum(v[:,0], v[:,2]))\nf_ai, f_c = (ov/(v[:,3]-v[:,2])).mean(), (ov/(v[:,1]-v[:,0])).mean()\nassert abs(a-30.7) < 0.5 and abs(l-78) < 1 and abs(e-15) < 0.7 and abs(f_ai-.86) < .01 and abs(f_c-.445) < .01\nprint(f\"midpoint MAE all {a:.1f}, six late {l:.0f} (mean error {bias:.0f}), other 18 {e:.0f}; mean-date baseline for the six {bl:.0f}; 5/6Hev1b alone {hev:.0f}; overlap {f_ai:.0%} of Enoch range, {f_c:.0%} of 14C range\")\n"
+    }
+   }
+  },
+  {
+   "kind": "overstatement",
+   "claim": "The conclusion that 4Q114 and 4Q109 are now 'establish[ed]' as the first known biblical fragments from the time of their presumed authors is stronger than the evidence. For 4Q114 the 14C result is two-peaked: the rejected older range (49.5%) is slightly more probable than the accepted 230-160 BCE (45.9%), the choice rests on palaeography, and the main text gives neither percentage. About 5% of the accepted range's probability falls at 170 BCE or later (about 9% if the tail after 160 is counted), against a presumed composition in the 160s. 4Q109 has no 14C date; its Enoch reading, 300-240 BCE, precedes the authorship date the paper cites, the end of the third century BCE. The authors judged the same reading 'too old' for 4Q373, though 4Q373 is on their poor-quality image list and 4Q109 is not.",
+   "severity": "moderate",
+   "source": "Section 6 ('now establish these to be the first known fragments of a biblical book from the time of their presumed authors'); Section 2.1; S2 Table S1; S4.1.2; S7 Tables S11 and S13. The main text says accepted ranges are not the complete calibrated ranges. Rejecting the older peak is reasonable on the authors' stated ground, comparison with dated fourth-century scripts. The percentages and the reason for rejecting the older peak are given in S2-S4.",
+   "detail": {
+    "integrity": "moderate",
+    "impact": "high",
+    "recomputed": {
+     "statistic": "4Q114 peak probabilities",
+     "reported": "Accepted 2-sigma range 230-160 BCE",
+     "recomputed": "Older range 49.5% vs accepted 45.9%; about 5% of the accepted range at 170 BCE or later (9% with the later tail)",
+     "method": "Published OxCal percentages; auditor IntCal20 calibration",
+     "recipe": "# 4Q114: 2168 +/- 15 BP. Percentages from Table S1 / S3 plot: older range 355-285 BCE, accepted range 230-160 BCE\nolder, accepted = 49.5, 45.9\nassert older > accepted\n# auditor's IntCal20 calibration (1-year grid), share of total probability: 230-160 BCE; 170-160 BCE; all after 160 BCE\npeak, late, tail = 0.4696, 0.0243, 0.0221\nshare = late/peak; assert abs(share-0.052) < 0.002\nshare_tail = (late+tail)/(peak+tail); assert abs(share_tail-0.094) < 0.002\n# 4Q109: Enoch 300-240 BCE (Table S11); book placed at \"the end of the third century BCE\" (Sect 6). 4Q373 got the same reading.\nr109, r373, pal373 = (-300,-240), (-300,-240), (-100,-50)\nassert r109 == r373 and r373[1] < pal373[0]\nprint(f\"rejected peak {older}% vs accepted {accepted}%; {share:.0%} of the accepted range is at 170 BCE or later ({share_tail:.0%} counting the tail after 160)\")\n"
+    }
+   }
+  }
+ ],
+ "assumptions": [
+  {
+   "category": "assay-measurement",
+   "premise": "For two-peaked calibrations the older range can be rejected because the script does not resemble dated fourth-century BCE documents.",
+   "citation_status": "implied",
+   "verdict": "unverified",
+   "load_bearing": true,
+   "evidence_summary": "Disclosed in Section 2.2, S4.1-S4.2 and S5.6.2. It is a judgement from script comparison, applied before training. It works against, not for, the finding that dates are older. 4Q52, where no choice could be made, was left out of the main training set. The labels are nevertheless not independent of palaeography.",
+   "source": "S4.2; S5.6.2"
+  }
+ ],
+ "needs_review": [
+  {
+   "reason": "The published MAE cannot be pinned to a definition. Midpoint errors read from the figures are 36.5 years with minor peaks (Fig S27) and 30.7 without (Fig S26), whereas the text gives 30.7 with and 27.9 without. No MAE code or per-manuscript values were found in the code deposit; a different definition of the central date may explain this."
+  },
+  {
+   "reason": "Enoch's predictions are said to be often older than traditional estimates. For the 135 manuscripts, Table S11 lists only the authors' own revised windows, not traditional estimates. Against those windows Enoch's midpoint is younger in 82 and older in 51. Because the windows were already moved earlier and the readers avoided 200-100 BCE, this neither confirms nor refutes the claim."
+  },
+  {
+   "reason": "Table S21 marks seven AMS runs 'statistic failure' and leaves them out (4Q47 one, 4Q23 two, 4Q27 two, 4Q30 one, 4Q201 one). No criterion is stated, and all seven are younger than the retained means, so leaving them out makes the dates older. Averaging every run moves 4Q27 from 2115 to about 2055 BP and 4Q23 from 2152 to about 2095 BP, but the runs then disagree (chi-square p about 0.02 and 0.006), which is a fair reason not to average them. The 4Q47 run agrees with the others (p about 0.43). S2.3 says 10 runs were rejected 'for technical reasons'; these seven plus the three GrA runs rejected for 5/6Hev1b also make 10. Six of the seven have consecutive lab numbers (GrM-14170 to 14172 and 11181 to 11183), which would fit a batch or instrument problem, but the paper does not say so. The authors could settle this by stating the criterion."
+  }
+ ],
+ "method": [
+  {
+   "name": "sources_read",
+   "detail": "Article, supplements S1-S12 where relevant (S5 and S7-S9 closely), author response, Figs 1, S26 and S27, and the released code (read, not executed). S11 run data (Table S21) were checked for the five samples with \"statistic failure\" runs only. S10 and the chemistry in S2 were not audited."
+  },
+  {
+   "name": "radiocarbon",
+   "detail": "All 26 dates in Table S1 recalibrated with IntCal20 in numpy; ranges and probabilities agree to about 5 years and 1-2 points, apart from small splits or merges expected from OxCal's 5-year grid. Sample flow reconciles: 30 tested, 3 rejected, 27 valid, 1 unattributable (4Q185), 26 used, minus Mur19 and 4Q52 = 24."
+  },
+  {
+   "name": "model_rerun",
+   "detail": "Independent numpy implementation on the released feature files (10.5281/zenodo.13319794). It did not reproduce the published MAE. Data balancing was omitted. Errors compare the mean predicted date with the midpoint of the accepted range. A rerun depends on that public deposit, whose terms restrict redistribution; no code or feature values are included here, only results."
+  },
+  {
+   "name": "expert_evaluation",
+   "detail": "All 135 rows of Table S11 parsed; counts in Table 2 reconcile (107, 13, 11, 4) and the 7% margin is right."
+  },
+  {
+   "name": "not_checked",
+   "detail": "Image preparation, feature extraction, the 85.14% figure (no per-image values found in S9) and the prediction plots in the separate data deposit."
+  }
+ ],
+ "created_at": 1798745760.0
+}
