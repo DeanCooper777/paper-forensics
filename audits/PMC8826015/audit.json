@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "id": "PMC8826015",
+  "target": "10.1093/ofid/ofab605",
+  "title": "Immunogenicity, Safety, and Tolerability of V114, a 15-Valent Pneumococcal Conjugate Vaccine, in Immunocompetent Adults Aged 18-49 Years With or Without Risk Factors for Pneumococcal Disease (PNEU-DAY) (PMC8826015, NCT03547167)",
+  "model": "claude",
+  "summary": "The paper's checked counts, percentages and exact confidence intervals reproduce, and its safety and immunogenicity results largely match NCT03547167. One text statement differs from the paper's own supplement: the lowest shared-serotype OPA GMT ratio at Day 30 is 0.55 (serotype 4), not 0.75 (serotype 7F). One wording point about serotype 6A is left for review. Neither point changes the main descriptive conclusions.",
+  "outcome": "sound",
+  "flags": [
+    {
+      "kind": "table-mismatch",
+      "claim": "The Results text gives the Day 30 OPA GMT ratio range for the 13 shared serotypes as 0.75 (serotype 7F) to 1.85 (serotype 18C). Supplementary Figure 1a lists 0.55 (95% CI 0.47-0.64) for serotype 4, below that range.",
+      "severity": "low",
+      "source": "Results, 'Following PCV Vaccination': 'OPA GMT ratios (V114/PCV13) for the 13 shared serotypes varied between serotypes, ranging from 0.75 for serotype 7F to 1.85 for serotype 18C.' vs Supplementary Figure 1a, serotype 4 row: '1423.1', '2593.0', '0.55 (0.47, 0.64)'",
+      "detail": {
+        "integrity": "moderate",
+        "impact": "low",
+        "recomputed": {
+          "statistic": "Lowest Day 30 OPA GMT ratio (V114/PCV13), shared serotypes",
+          "reported": "0.75 (serotype 7F) in the text",
+          "recomputed": "0.55 (serotype 4)",
+          "ci": "0.47-0.64 (as printed in Supplementary Figure 1a)",
+          "method": "Ratio of model-estimated GMTs in Supplementary Figure 1a; observed GMTs (1416.0/2576.1) also give 0.55",
+          "recipe": "# Supplementary Figure 1a, OPA GMTs at Day 30: serotype -> (V114, PCV13, printed ratio)\nr = {\"4\": (1423.1, 2593.0, 0.55), \"7F\": (5688.4, 7625.5, 0.75), \"18C\": (5700.5, 3082.7, 1.85)}\nfor s, (a, b, p) in r.items():\n    assert abs(a / b - p) <= 0.0051, s\n# Results text gives the shared-serotype range as 0.75 (7F) to 1.85 (18C)\nassert r[\"4\"][0] / r[\"4\"][1] < 0.75\n# Observed GMTs, Supplementary Table 5 and registry primary outcome\nassert round(1416.0 / 2576.1, 2) == 0.55\nprint(\"serotype 4 OPA GMT ratio 0.55 is below the stated minimum of 0.75\")\n"
+        }
+      }
+    }
+  ],
+  "needs_review": [
+    {
+      "reason": "The abstract says 'PPSV23 was immunogenic for all 15 serotypes contained in V114 in both vaccination groups'. Methods does not list 6A among the PPSV23 serotypes, and 6A OPA responses changed little from Month 6 to Month 7 (fold rise 1.0 and 1.1; fourfold rise 3.9% and 5.9%, V114 and PCV13 groups; Supplementary Table 5). Serotype 6B, which PPSV23 does contain, also changed little (1.1 and 1.2). 6A titers stayed well above Day 1, so the statement may refer to the full vaccine sequence; the closing paragraph says PPSV23 'maintains immune responses for shared serotypes'. The Discussion notes limited boosting for some shared serotypes but does not name 6A."
+    }
+  ],
+  "method": [
+    {
+      "name": "Safety tables",
+      "detail": "All count/percentage pairs in Tables 2 and 3 and every printed Clopper-Pearson interval were recomputed. All match; upper limits in zero-count cells match a one-sided 95% limit."
+    },
+    {
+      "name": "Baseline and supplementary tables",
+      "detail": "Table 1 percentages and totals, Supplementary Tables 3 and 4 percentages and duration sums, and all 180 fourfold-rise percentages and intervals in Supplementary Tables 5 and 7 were recomputed. All match. The recipe covers the Table 1 totals; the other checks here were run separately."
+    },
+    {
+      "name": "Deaths and participant flow",
+      "detail": "Figure 1 was viewed and matches the registry flow for randomization, both vaccinations, completion and every discontinuation reason, including 4 deaths (V114) and 2 (PCV13). Table 2 lists 3 V114 deaths and covers Day 1 to Month 6 only; Table 3 covers PPSV23 recipients only and lists 0. No source read states when the fourth V114 death occurred. The article text does not mention this death separately."
+    },
+    {
+      "name": "Registry comparison",
+      "detail": "Compared arm sizes, solicited events, SAEs, related SAEs and 480 posted immunogenicity values with the paper and its supplement. Three posted registry entries do not fit their own confidence intervals, while the paper's values do: PCV13 myalgia, a primary outcome, 25.5 (paper 26.5, 100/378); V114 7F IgG GMC at Month 7, 3.46 (paper 3.64); and the PCV13 9V OPA fourfold-rise lower limit, 49.0 (paper 49.9). These concern the registry record, not the paper. One further mismatch (serotype 1 OPA fold rise, Month 6 to 7) is a formatting difference: the supplement prints '32' where the registry has 3.2. Per-protocol counts in Supplementary Table 7 exceed Figure 1 by one in three cells, possibly because Figure 1 counts follow the OPA results."
+    },
+    {
+      "name": "Outcomes and dates",
+      "detail": "Primary and secondary outcomes match the registry and protocol 017-03, which states 'no formal hypothesis testing will be performed'; there is no noninferiority margin. The paper's July 2020 end date and the registry's 2020-01-20 completion date are compatible with the protocol, which for reporting ends the study when 'the Sponsor receives the last serology assay result'."
+    },
+    {
+      "name": "Disclosures",
+      "detail": "Merck funding, sponsor role, employee authors and other interests are disclosed. Not checked against outside databases."
+    },
+    {
+      "name": "Not checked",
+      "detail": "Figures 2-5 and Supplementary Figures 3-4 were not digitized. Supplementary Figure 1b and Supplementary Table 6 were not checked in full. Continuous-outcome intervals and cLDA models cannot be recomputed without participant data. Registry history and the separate statistical analysis plan were not reviewed."
+    }
+  ],
+  "created_at": 1798735228.9864955
+}
