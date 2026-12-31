@@ -4,30 +4,28 @@
   "target": "10.1093/jpids/piz010",
   "title": "Immunogenicity and Safety of a Measles-Mumps-Rubella Vaccine Administered as a First Dose to Children Aged 12 to 15 Months: A Phase III, Randomized, Noninferiority, Lot-to-Lot Consistency Study (PMC7192400, NCT01702428)",
   "model": "claude",
-  "summary": "The paper, its supplement and the registry agree on flow, baseline, primary outcomes, deaths and SAE totals. All prespecified lot-consistency and noninferiority margins are met on the reported intervals. Enrolment of 5016 versus 5003 is explained in both sources: 13 children received a subject number but no study vaccine. One small fever difference and two wording points are listed for review; none affects the conclusions.",
+  "summary": "The paper, its supplement and the registry agree on flow, baseline, primary outcomes, deaths and SAE totals. All prespecified lot-consistency and noninferiority margins are met on the reported intervals. Enrolment of 5016 versus 5003 is explained in both sources: 13 children received a subject number but no study vaccine. One small fever difference is flagged and two wording points are listed for review; none affects the conclusions.",
   "outcome": "sound",
-  "flags": [],
-  "needs_review": [
+  "flags": [
     {
-      "reason": "Fever, days 0-42, MMR-RIT: the paper gives 34.7%; registry counts give 1244/3566 = 34.9%. The MMR II arm agrees (412/1243 = 33.1%). The gap is 5 to 8 children. The sources do not explain the gap. The supplement gives no day 0-42 fever count.",
-      "candidate_flag": {
-        "kind": "table-mismatch",
-        "claim": "Any fever on days 0-42 in the pooled MMR-RIT group is 34.7% in the paper and 34.9% (1244/3566) from registry counts.",
-        "severity": "low",
-        "source": "Paper, Results, Reactogenicity and Safety: 'The incidence of fever during D0 to D42 was 34.7% in the MMR-RIT group and 33.1% in the MMR II group'. Registry, secondary outcome 'Number of Subjects Reporting Any Fever': 404, 422, 418; pooled 1244 of 3566.",
-        "detail": {
-          "integrity": "sound",
-          "impact": "low",
-          "recomputed": {
-            "statistic": "Percentage with any fever, days 0-42, pooled MMR-RIT",
-            "reported": "34.7%",
-            "recomputed": "34.9% (1244/3566)",
-            "method": "Registry count divided by registry denominator",
-            "recipe": "x, n = 404 + 422 + 418, 1190 + 1176 + 1200  # registry, fever D0-42, lots 1-3\nassert (x, n) == (1244, 3566)\nassert round(100 * x / n, 1) == 34.9  # paper text prints 34.7\nassert round(100 * 412 / 1243, 1) == 33.1  # MMR II arm agrees\nfits = [k for k in range(1200, 1290) if round(100 * k / n, 1) == 34.7]\nassert fits == [1236, 1237, 1238, 1239]\nprint(\"registry 34.9% vs paper 34.7%; gap\", x - fits[-1], \"to\", x - fits[0], \"children\")\n"
-          }
+      "kind": "table-mismatch",
+      "severity": "low",
+      "claim": "The text gives fever during days 0-42 as 34.7% in the MMR-RIT group. The registry counts give 1,244 of 3,566, which is 34.9%, a gap of about 5 to 8 children. The MMR II figure agrees (412 of 1,243, 33.1%). A different population or fever definition could explain it, but the sources do not say. No conclusion is affected.",
+      "source": "Results, Safety ('The incidence of fever during D0 to D42 was 34.7% in the MMR-RIT group and 33.1% in the MMR II group'); NCT01702428, any fever, days 0-42",
+      "detail": {
+        "integrity": "moderate",
+        "impact": "low",
+        "recomputed": {
+          "statistic": "Any fever, days 0-42, MMR-RIT",
+          "reported": "34.7%",
+          "recomputed": "1244/3566 = 34.9%",
+          "method": "Sum of the three lot counts in the registry",
+          "recipe": "# Registry NCT01702428, any fever days 0-42, three MMR-RIT lots\nn = 404 + 422 + 418\nN = 1190 + 1176 + 1200\nassert (n, N) == (1244, 3566)\np = 100 * n / N\nassert round(p, 1) == 34.9 and round(p, 1) != 34.7\nassert abs(100 * 412 / 1243 - 33.1) < 0.06\nprint(f\"MMR-RIT fever {p:.2f}% against 34.7% printed\")\n"
         }
       }
-    },
+    }
+  ],
+  "needs_review": [
     {
       "reason": "Varicella vaccine manufacturer: Methods says 'varicella vaccine (VV [Varivax, GSK])', while the trademark statement says 'M-M-R II and Varivax are trademarks of Merck & Co, Inc.' Likely a wording slip; the registry also names Varivax, so the product given is not in doubt."
     },
