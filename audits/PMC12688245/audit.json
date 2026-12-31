@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "id": "PMC12688245",
+  "target": "10.1080/21645515.2025.2588874",
+  "title": "A Phase 3 study to assess the safety and immunogenicity of a quadrivalent meningococcal conjugate vaccine (MenACYW-TT) co-administered with routine pediatric vaccines in healthy infants in the USA and Puerto Rico (PMC12688245, NCT03537508)",
+  "model": "claude",
+  "summary": "Both co-primary noninferiority results, all routine-vaccine noninferiority comparisons, and the SAE, AESI, related-SAE and death counts reconcile across article, supplement and registry. Two supplementary entries do not: an anti-polio 3 row in Table S13 and one group size in Figure S2. Neither affects a reported conclusion.",
+  "outcome": "sound",
+  "flags": [
+    {
+      "kind": "table-mismatch",
+      "severity": "low",
+      "claim": "Table S13 gives anti-polio 3 titers >=1:8 as 296/297 and 124/125; Table S6 and the registry give 289/289 and 122/122.",
+      "source": "Supplementary Table S13, row 'Anti-polio 3 | >=8 (1/dil) | 296/297 | 99.7 (98.1; 100) | 124/125 | 99.2 (95.6; 100)'; Supplementary Table S6, Polio Type 3, '289/289' and '122/122'; NCT03537508 secondary outcome, Groups 1b and 2b, 'Anti-polio 3' 100% (N=289, 122).",
+      "detail": {
+        "integrity": "sound",
+        "impact": "low",
+        "recomputed": {
+          "statistic": "Anti-polio 3 responders 30 days after the 15-month vaccinations, Groups 1b and 2b",
+          "reported": "296/297 (99.7%) and 124/125 (99.2%)",
+          "recomputed": "289/289 (100%) and 122/122 (100%) per Table S6 and registry",
+          "method": "Cross-table comparison. The S13 values equal the PRP >=0.15 row directly below, consistent with a row-copy slip. The Table 2 noninferiority result matches the S6 counts and is unaffected.",
+          "recipe": "# Supp Table S13 vs Supp Table S6 and registry (anti-polio 3, titer >=1:8, 30 days after 15-month vaccinations)\ns13_polio3 = (296, 297, 124, 125)\ns13_prp_015 = (296, 297, 124, 125)  # next row of S13\ns6_and_registry = (289, 289, 122, 122)\ns13_gmt_M = (289, 122)  # anti-polio 3 GMT row of S13\nassert s13_polio3 != s6_and_registry\nassert s13_polio3 == s13_prp_015\nassert (s6_and_registry[1], s6_and_registry[3]) == s13_gmt_M\nprint('VERIFIED: S13 anti-polio 3 row differs from S6/registry and equals the PRP >=0.15 row')\n"
+        }
+      }
+    },
+    {
+      "kind": "table-mismatch",
+      "severity": "low",
+      "claim": "Figure S2 lists 425 Group 2b participants in SafAS5, more than the 293 randomized to that group.",
+      "source": "Supplementary Figure S2, Group 2b: 'Randomized, N=293'; V06: 'Blood collected, N=201 ... Included in SafAS5, N=425'. Group 2a V07: 'Included in SafAS5, N=425'.",
+      "detail": {
+        "integrity": "sound",
+        "impact": "low",
+        "recomputed": {
+          "statistic": "SafAS5 size, Group 2b",
+          "reported": "425",
+          "recomputed": "At most 293 (number randomized)",
+          "method": "Subset bound. The value equals the Group 2a entry, consistent with a copy slip. Table 3 uses the overall SafAS (1727 and 867), which reconciles.",
+          "recipe": "# Supp Figure S2, Group 2b and Group 2a boxes\nrandomized_2b, dose4_2b, blood_v06_2b = 293, 231, 201\nsafas5_2b, safas5_2a = 425, 425\nassert safas5_2b > randomized_2b > dose4_2b > blood_v06_2b\nassert safas5_2b == safas5_2a\nprint('VERIFIED: Group 2b SafAS5 N=425 exceeds 293 randomized and equals the Group 2a value')\n"
+        }
+      }
+    }
+  ],
+  "needs_review": [
+    {
+      "reason": "The conclusion says there was 'no evidence of any interference'. The Results disclose lower PRP, PT and PRN GMCs in Group 1b than Group 2b 30 days after the 15-month vaccinations, when only Group 1b also received a meningococcal vaccine. The Discussion does not address this. The likely explanation is that interference was judged by the prespecified response-rate criteria at that visit, all of which were met; the GMC comparison was descriptive.",
+      "disclosures": [
+        "Discussion: 'there was no evidence of any interference in immune responses with any of the routine pediatric vaccines that were concomitantly administered with MenACYW-TT'",
+        "Results: 'GMCs for anti-PRP, anti-PT, and anti-PRN were higher in the MenACWY-CRM group than in the MenACYW-TT group (Supplementary Table S13; Groups 1b and 2b)'",
+        "Supplementary Table S13 footnote: 'Group 2b received only routine pediatric vaccinations at 15 months of age'"
+      ],
+      "candidate_flag": {
+        "kind": "overstatement",
+        "severity": "low",
+        "claim": "'No evidence of any interference' is broader than the reported GMC results for PRP, PT and PRN at one visit.",
+        "source": "Discussion, final paragraph; Supplementary Table S13: PRP 25.8 (22.5; 29.6) vs 46.7 (36.5; 59.8); PT 149 (135; 165) vs 206 (175; 244); PRN 150 (132; 170) vs 240 (197; 291)."
+      }
+    }
+  ],
+  "method": [
+    {
+      "name": "related_sae_check",
+      "detail": "The paper reports two participants with investigator-related SAEs (Safety text; Table S19): febrile convulsion, MenACYW-TT, assessed unrelated by the sponsor; and post-vaccination fever, MenACWY-CRM, assessed related by both. The registry lists both event terms but the source used has no relatedness count."
+    },
+    {
+      "name": "sae_aesi_death_check",
+      "detail": "SAE participants 99/1727 and 38/867 and events 140 and 53 match the registry. AESIs 13 participants/17 events and 5/6 match registry seizure-type SAE terms. One death (Group 1a, cardiac arrest 6 days after dose one, assessed unrelated) matches Table 3, Table S19 and registry."
+    },
+    {
+      "name": "counts_and_ci",
+      "detail": "Machine-scanned n/M pairs with printed CIs in the article and supplement tables against Clopper-Pearson intervals. The only non-matching printed value was a truncated limit, '(94.; 97.7)' for varicella in Table S6 (registry 94.7). Table 1 percentages and subgroup sums and Table S20 were also checked."
+    },
+    {
+      "name": "noninferiority",
+      "detail": "All 8 co-primary and 19 routine-vaccine rate differences reproduced with the stated Wilson score method. 31 GMC ratios agree with the printed GMCs within rounding; their CIs were not independently recomputed. Margins match the statistical analysis plan."
+    },
+    {
+      "name": "registry_comparison",
+      "detail": "Enrolment (2627), arms, discontinuations, completers, primary outcomes and timing, and posted secondary results agree. Two AE discontinuations in Group 1 in the registry versus one in Table 3 reflects whole-study versus 30-day windows."
+    },
+    {
+      "name": "disclosures",
+      "detail": "Sanofi employment, possible shareholding, consultancy and funded editorial support are stated. Per-protocol sets were smaller than planned (PPAS1 928 and 460 versus 1155 and 577; 47% of randomised participants not included versus a planned maximum of 34.1%). The article prints these numbers but does not discuss the difference. Noninferiority was still met."
+    },
+    {
+      "name": "not_checked",
+      "detail": "No patient-level data. FAS noninferiority results are 'data not shown'. Reverse cumulative distribution curves and Figure 5 bar heights were not digitized. Table 2 and Table 3 values were spot-checked against the published PDF text; other layout was not compared. Protocol amendments were not compared version by version."
+    }
+  ],
+  "created_at": 1798675200.0
+}
