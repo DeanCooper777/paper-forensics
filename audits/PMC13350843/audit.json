@@ -27,11 +27,11 @@
   {
    "kind": "conclusion-unsupported",
    "claim": "Near the end of the discussion the paper says its reappraisal suggests 'the possibility that the yarn was produced in India'. The new data do not support this, and the authors disclose that they could not confidently place any new sequence in the South Asian lineages. The idea rests on their 2015 study, where about 38.7% of human reads were assigned to Indian lineages, and on the possible origin of the word 'Sindon'. Human DNA on a cloth can show contact with people, not where the yarn was spun. In 2015 those lineages came from 8 sequences, and read counts after PCR copying do not count people. The 2015 paper called recent contamination 'extremely likely'; the new paper does not repeat that. It also says the 2015 result came from hypervariable segment I, but 7 of the 8 sequences came from a different gene. In the authors' favour, the idea is worded as a possibility and is absent from the abstract and the Conclusions.",
-   "severity": "moderate",
+   "severity": "low",
    "source": "10.1038/s41598-026-60684-7 :: Introduction (p. 2); Reappraisal (p. 11, second-last sentence); compare 10.1038/srep14484, Table 2 and Discussion",
    "detail": {
     "integrity": "moderate",
-    "impact": "moderate",
+    "impact": "low",
     "recomputed": {
      "statistic": "Locus of the 2015 sequences assigned to M39, M56, R7 and R8",
      "reported": "Hypervariable segment I",
@@ -53,7 +53,7 @@
   },
   {
    "kind": "overstatement",
-   "claim": "Red coral is given as 33.3% of animal DNA, and the abstract calls it 'abundant'. The figure pools seven samples. Of 12,063 coral contigs (assembled DNA fragments), 12,025 (99.7%) come from one vacuum-dust sample, C3_ha. Without it, coral is about 0.2%, and three samples have none. Other headline species are also concentrated: 97.8% of cat contigs are in one sample, and 91.2% of chicken contigs come from the reliquary threads, not the Shroud. The percentages also leave out human DNA. Best innocent reading: Figure 5 and Dataset S8 show every sample, and the text notes that coral and carrot stand out in specific samples. For carrot, it says nearly all contigs came from sample C10. For coral, neither the text nor the abstract says one sample supplies almost all of it.",
+   "claim": "Red coral is given as 33.3% of animal DNA, and the abstract calls it 'abundant'. The figure pools seven samples. Of 12,063 coral contigs (assembled DNA fragments), 12,025 (99.7%) come from one vacuum-dust sample, C3_ha. Without it, coral is about 0.2%, and three samples have none. (The 0.2% uses the 39 listed animal taxa, 35,059 contigs in all; the figure's own total is 36,187.) Other headline species are also concentrated: 97.8% of cat contigs are in one sample, and 91.2% of chicken contigs come from the reliquary threads, not the Shroud. The percentages also leave out human DNA. Best innocent reading: Figure 5 and Dataset S8 show every sample, and the text notes that coral and carrot stand out in specific samples. For carrot, it says nearly all contigs came from sample C10. For coral, neither the text nor the abstract says one sample supplies almost all of it.",
    "severity": "moderate",
    "source": "10.1038/s41598-026-60684-7 :: Abstract (p. 1); Plant and animal taxa (p. 6); Figure 5; Table S1; Dataset S8",
    "detail": {
