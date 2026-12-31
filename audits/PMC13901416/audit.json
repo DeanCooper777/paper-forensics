@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.0",
+  "id": "PMC13901416",
+  "target": "10.3390/biology15242333",
+  "title": "Sex-Specific Associations of SNVs rs324981 NPSR1 and rs10914456 HCRTR1 with Eating Disorders in Pakistani Adults: A Case-Control Study",
+  "model": "claude",
+  "summary": "The data do not support the claimed sex-specific genetic risk of eating disorders: the genotype odds ratios compare female with male cases, not cases with controls, and the only case-control models adjust for the score that defines a case. The psychosocial and total EAT-26 sex differences largely reproduce. The authors call the study 'exploratory in nature', state that its cross-sectional design 'precludes causal inference', and acknowledge the modest sample and need for replication.",
+  "outcome": "unsupported",
+  "flags": [
+    {
+      "kind": "conclusion-unsupported",
+      "claim": "The genotype odds ratios presented as sex-specific eating-disorder risk compare female cases with male cases, and no control genotype counts are printed. The 'within females' result (AA vs AT+TT, OR 3.25) is the same male-versus-female table inverted. For autosomal variants a sex difference among cases can hint at an interaction if allele frequencies are equal by sex in the source population, but it cannot show which sex carries risk or that a genotype raises risk versus controls. Figure 1 includes controls but shows EAT-26 scores, not genotype frequencies. For context, all controls were SCOFF-positive (>= 2) clinic patients scoring below 20 on EAT-26, so they are not a group without eating-disorder symptoms.",
+      "severity": "high",
+      "source": "Table 5 title: 'between male and female cases'; Section 3.6: 'female cases had substantially higher odds of being TT than male cases'; Simple Summary: 'conferred a significantly higher risk'; Sections 2.1.2 and 2.2.4; Figure 1",
+      "detail": {
+        "integrity": "weak",
+        "impact": "high",
+        "recomputed": {
+          "statistic": "Odds ratios rebuilt from Table 5 case counts",
+          "reported": "4.86 (1.46-16.17); 3.25 (1.59-6.66), the latter printed for both 'males' and 'within females'",
+          "recomputed": "4.86 (1.46-16.20) female vs male cases; 3.25 (1.58-6.67) in both readings",
+          "method": "Wald log OR on cases only",
+          "recipe": "import math\ndef o(a,b,c,d):\n    r=a*d/(b*c); e=math.sqrt(1/a+1/b+1/c+1/d); return r,r*math.exp(-1.96*e),r*math.exp(1.96*e)\nx=o(16,28,4,34); m=o(38,38,16,52); f=o(52,16,38,38)\nassert abs(x[0]-4.86)<.01 and abs(m[0]-3.25)<.001 and abs(f[0]-m[0])<1e-9\nprint(x,m,f)\n"
+        }
+      }
+    },
+    {
+      "kind": "stat-error",
+      "claim": "Case status is defined by EAT-26 >= 20, and the case-status regression adjusts for EAT-26 score. As described, the covariate determines the outcome, so an ordinary logistic model has no finite EAT-26 estimate, yet ORs of 1.08 and 1.05 are printed. A different case variable or a penalised fit could explain them, but none is described. These are the paper's only case-control genetic estimates. Separately, five of six printed intervals do not fit their ORs. Correcting the first digit of four upper limits (1.72, 0.92, 1.14, 1.09) also reproduces the printed p-values within rounding, so those are probably typos. The fifth, HCRTR1 in females (2.6, 1.20-3.68), implies an upper limit near 5.6.",
+      "severity": "high",
+      "source": "Section 2.2.4: 'participants scoring >= 20 were classified as likely having an eating disorder'; Section 3.2: 'classified into (controls = 24, cases = 76) based upon Eat-26 scores'; Section 3.9: 'after adjusting for age, BMI, and Eat-26 score'",
+      "detail": {
+        "integrity": "weak",
+        "impact": "high",
+        "recomputed": {
+          "statistic": "Logistic slope for EAT-26 when outcome = (EAT-26 >= 20)",
+          "reported": "OR 1.08 (female), 1.05 (male) per unit; upper CI limits 7.72, 3.92, 3.14, 5.09, 3.68",
+          "recomputed": "log-likelihood keeps rising toward 0 as the slope grows; no finite maximum; implied upper CI limits 1.72, 0.92, 1.14, 1.09, 5.63",
+          "method": "Complete-separation demonstration on scores 0-59; OR^2/lower limit for the intervals",
+          "recipe": "import math\ndef ll(b):\n    t=0\n    for x in range(60):\n        e=b*(x-19.5); t+=-math.log1p(math.exp(-abs(e)))\n    return t\nv=[ll(b) for b in (math.log(1.08),.5,2,10,40)]\nassert all(b>a for a,b in zip(v,v[1:])) and v[-1]>-1e-6\nfor o,l,h,w in [(.85,.42,7.72,1.72),(.45,.22,3.92,.92),(1.08,1.02,3.14,1.14),(1.05,1.01,5.09,1.09),(2.6,1.2,3.68,5.63)]:\n    assert abs(o*o/l-w)<.01 and abs(o*o/l-h)>1\nprint(v)\n"
+        }
+      }
+    },
+    {
+      "kind": "conclusion-unsupported",
+      "claim": "The ANOVA found no genotype or interaction effect on EAT-26 score, as the authors report. It does not test disease risk, but it does not support the genetic conclusion, although Section 3.6 calls the results 'internally consistent' with it.",
+      "severity": "moderate",
+      "source": "Section 3.7: 'neither genotype (p = 0.6988) nor the sex x genotype interaction (p = 0.7793) reached significance'; 'neither genotype (p = 0.992) nor the interaction term (p = 0.972)'; Section 3.6",
+      "detail": {
+        "integrity": "moderate",
+        "impact": "moderate"
+      }
+    },
+    {
+      "kind": "table-mismatch",
+      "claim": "Methods gives 76 female and 68 male cases; Results, the Abstract and Table 5 give 68 female and 76 male. Rows that fit the Methods split: Table 4's pooled case and control means, Table 2's BMI rows for cases (76 female, 68 male) and occupation rows for controls (24 female, 32 male). Rows that fit the Results split: Table 2's BMI rows for controls (32 female, 24 male) and occupation rows for cases (68 female, 76 male). Other rows follow the Results split, and neither split reproduces Table 4's overall means by sex. This may be a labelling slip; the authors should confirm the Table 5 column labels, on which the direction of the genotype comparisons depends.",
+      "severity": "moderate",
+      "source": "Sections 2.1.2 and 2.2.4: '76 females and 68 males were classified as probable eating disorder cases'; Section 3.2: '(controls = 24, cases = 76)' for males, '(controls = 32, cases = 68)' for females; Tables 2, 4 and 5",
+      "detail": {
+        "integrity": "moderate",
+        "impact": "high",
+        "recomputed": {
+          "statistic": "Pooled EAT-26 means under each split",
+          "reported": "cases 32.18; controls 13.10",
+          "recomputed": "Methods split 32.17 and 13.10; Results split 31.74 and 13.02",
+          "method": "Weighted means of Table 4 subgroup means; column sums of Table 2 BMI rows",
+          "recipe": "p=lambda a,b,m,n:(a*m+b*n)/(m+n)\nassert abs(p(28.05,35.86,68,76)-32.18)<.02 and abs(p(13.37,12.75,32,24)-13.10)<.01\nassert abs(p(28.05,35.86,76,68)-32.18)>.4 and abs(p(13.37,12.75,24,32)-13.10)>.08\nassert sum((10,24,14,22,6))==76 and sum((2,20,35,9,2))==68\nprint('Methods split fits Table 4 and the BMI case rows')\n"
+        }
+      }
+    },
+    {
+      "kind": "stat-error",
+      "claim": "Number slips. In Table 4 values labelled 'Mean +/- SD' behave as standard errors. The anorexia summaries give t = 1.71 (p = 0.090), not 2.166. The binge-eating summaries give t = 2.00 (p = 0.047), but the printed t = 1.722 is p = 0.087 two-sided. One-sided testing would explain both '< 0.05' labels but not t = 2.166. The Abstract's anorexia t = 3.713 belongs to the above-cutoff total-score row. The genotype chi-squares are p = 0.005 and 0.004, not < 0.001, and the HCRTR1 allele test is p = 0.053, not < 0.05. The Abstract gives p = 0.001 for the TT odds ratio of 4.86 (0.01 in the text and on recomputation) and labels 4.11 'AT + TT', though 4.11 is TT vs AA and AT + TT is 3.25.",
+      "severity": "low",
+      "source": "Table 4; Table 5; Sections 3.4-3.6; Abstract",
+      "detail": {
+        "integrity": "moderate",
+        "impact": "low",
+        "recomputed": {
+          "statistic": "t and p recomputed from Tables 4 and 5",
+          "reported": "anorexia t 2.166; binge t 1.722 (<0.05); genotypes <0.001; HCRTR1 allele <0.05; TT OR p 0.001 (Abstract)",
+          "recomputed": "anorexia t 1.71 (p 0.090); binge t 2.00 (p 0.047), printed t gives p 0.087; genotypes 0.005 and 0.004; allele 0.053; TT OR p 0.010",
+          "method": "t with +/- as SE, df 198; chi-square tails; Wald test",
+          "recipe": "from math import hypot,log,sqrt\nfrom scipy.stats import t,chi2,norm\na=(15.35-12.6)/hypot(.864,1.361); b=2/hypot(.621,.782)\nassert abs(a-1.71)<.01 and abs(2*t.sf(a,198)-.090)<.001 and t.sf(a,198)<.05\nassert abs(b-2.00)<.01 and abs(2*t.sf(b,198)-.047)<.001\nassert abs(2*t.sf(1.722,198)-.087)<.001 and t.sf(1.722,198)<.05\nassert abs(6.5/hypot(1.3,1.9)-2.82)<.01\nassert .005<chi2.sf(10.53,2)<.0053 and .004<chi2.sf(10.92,2)<.0045 and chi2.sf(3.75,1)>.05\nz=log(16*34/(28*4))/sqrt(1/16+1/28+1/4+1/34)\nassert abs(2*norm.sf(z)-.010)<.0005\nprint(a,b,2*norm.sf(z))\n"
+        }
+      }
+    }
+  ],
+  "needs_review": [
+    {
+      "reason": "Control genotype counts are not printed, so the reported equilibrium tests cannot be verified."
+    },
+    {
+      "reason": "F(3,54) implies about 62 observations in an ordinary 4 x 2 ANOVA, but Table 5 lists 82 homozygous cases; the model needs clarifying."
+    },
+    {
+      "reason": "Minor slips that do not drive the conclusions: all four group mean ages in Table 2 (28.92-30.52) exceed the overall mean of 28.65; occupation totals 202; the age comparison t = 2.16 is labelled p > 0.05 but is p = 0.032 at df 198; male-case income sums to 70; the body-image row prints chi2 = 0.54 for identical 14/86 splits; female K-pop responses sum to 90; peer pressure affected 30% of males in Table 3 but 22% in the text."
+    }
+  ],
+  "method": [
+    {
+      "name": "sources",
+      "detail": "Read the article text, all five tables in the XML, the Tables 2, 4 and 5 text in the PDF, Figure 1, and supplementary Table S1 (read in memory from the zip)."
+    },
+    {
+      "name": "recomputed",
+      "detail": "Table 5 genotype and allele chi-squares and all Section 3.6 odds ratios; Section 3.9 interval symmetry; Table 4 t statistics and pooled means; Table 1-3 totals and most chi-squares."
+    },
+    {
+      "name": "reconciled",
+      "detail": "Table 5 percentages, allele frequencies and chi-square statistics; every Section 3.6 odds ratio; Table 3 chi-squares except body image; the five printed FDR q-values, which equal 0.0001 x 6/rank (the p-values are printed only as < 0.0001); Table 2 chi-squares except occupation (57.8 printed, 65.8 from the counts); total-score, above-cutoff and bulimia t statistics."
+    },
+    {
+      "name": "not_checked",
+      "detail": "No individual data or control genotype counts are available, so the regressions, HWE in controls, ANOVA, CFA, Cronbach alpha and power figures were not reproduced. Cited references, primer specificity and gel images were not checked."
+    }
+  ]
+}
