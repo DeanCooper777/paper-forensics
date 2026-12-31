@@ -26,7 +26,7 @@
     },
     {
       "kind": "table-mismatch",
-      "claim": "Sensitivity analysis estimates differ between text and Figure 2. Best case: text RR 0.78 (0.64-0.95), P=0.015; figure 0.81 (0.66-1.01), P=0.056, with the figure's risk difference still significant (-0.10, -0.18 to 0.00, P=0.032). Worst case: text 0.78 (0.64-0.94), P=0.008; figure 0.80 (0.65-0.99), P=0.039. Sensitivity analysis 2 has an upper limit of 0.81 in the text and 0.91 in the figure; 0.81 looks like a typo. The abstract says the effect 'remained robust in five sensitivity analysis models', not that all were significant. Direction and size support the authors' description; the discrepancy is between the printed estimates.",
+      "claim": "Sensitivity analysis estimates differ between text and Figure 2. Best case: text RR 0.78 (0.64-0.95), P=0.015; figure 0.81 (0.66-1.01), P=0.056, with the figure's risk difference given as -0.10 (-0.18 to 0.00), P=0.032, a combination that needs explaining because that P implies an upper limit near -0.01. Worst case: text 0.78 (0.64-0.94), P=0.008; figure 0.80 (0.65-0.99), P=0.039. Sensitivity analysis 2 has an upper limit of 0.81 in the text and 0.91 in the figure; 0.81 looks like a typo. The abstract says the effect 'remained robust in five sensitivity analysis models', not that all were significant. Direction and size support the authors' description; the discrepancy is between the printed estimates.",
       "severity": "low",
       "source": "PMC13825779 :: Abstract Results; Results, Primary outcome; Figure 2, Sensitivity analyses 2, 4 and 5 (read from image)",
       "detail": {
