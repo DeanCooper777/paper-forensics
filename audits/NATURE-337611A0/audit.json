@@ -1,0 +1,91 @@
+{
+ "schema_version": "1.0",
+ "id": "NATURE-337611A0",
+ "target": "10.1038/337611a0",
+ "title": "Radiocarbon dating of the Shroud of Turin",
+ "model": "claude",
+ "outcome": "sound",
+ "summary": "The numbers I could check hold together, and they support a medieval date for the piece of linen that was sampled. 'Sound' covers that piece only. The paper's wording is wider: 'conclusive evidence that the linen of the Shroud of Turin is mediaeval'. All the samples came from one site, which the paper states, and one site is weak evidence for a whole cloth. The three laboratories differ on the Shroud by more than their quoted errors explain (chi-squared 6.35, p = 0.042). The paper reports this and widens its error; the cause is unknown. The largest gap is about 1.3% in carbon-14, while making linen from AD 30 look this young would take about 17% extra. An effect that was the same in every sample would not show up as scatter, so this comparison does not exclude one. The 'at least 95%' label depends on an estimated 5 degrees of freedom. With 2, the range is about AD 1220-1405, still medieval. The text was read in a web reprint, not the Nature original.",
+ "flags": [
+  {
+   "kind": "effect-not-robust",
+   "severity": "low",
+   "claim": "The range AD 1260-1390 is given 'with at least 95% confidence'. That rests on a t multiplier with 5 degrees of freedom, which the authors say was 'estimated at 5' from an analysis of variance and lies 'between 2 and 9'. The error itself comes from the scatter of only three laboratory means. Taken alone, those give 2 degrees of freedom, a multiplier of 4.3 instead of 2.6, and about AD 1220-1405. The choice is stated, but how well it covers the true age depends on how large the extra laboratory scatter really is, which three means cannot pin down. This affects how firmly the exact limits are held, not the medieval result for the sampled piece.",
+   "source": "10.1038/337611a0 :: Results (degrees of freedom); Table 3; Conclusions (read in the shroud.com reprint)",
+   "detail": {
+    "integrity": "sound",
+    "impact": "low",
+    "recomputed": {
+     "statistic": "95% range for the Shroud under different degrees of freedom",
+     "reported": "t5, multiplier 2.6: AD 1262-1312 or 1353-1384, rounded to AD 1260-1390",
+     "recomputed": "t5: 611-771 BP, IntCal20 outer limits AD 1270-1390. t2: 558-824 BP, AD 1222-1404",
+     "method": "Student t limits about 691 +/- 31; crossings of the central IntCal20 curve, curve error not added",
+     "recipe": "from scipy.stats import t\n# 691 +/- 31 BP: 1989 Table 2. IntCal20 central curve ages at crossing years\nC={1222:824,1270:767,1390:615,1391:610,1404:558,1405:555}\nfor df,a,b in((5,1270,1390),(2,1222,1404)):\n    k=t.ppf(.975,df);lo,hi=691-31*k,691+31*k\n    print(df,round(k,2),round(lo),round(hi),a,b)\n    assert C[a]<=hi and C[b]>=lo>C[b+1]"
+    }
+   }
+  }
+ ],
+ "assumptions": [
+  {
+   "category": "population-generalizability",
+   "premise": "The one sampled strip is original cloth and represents the whole Shroud.",
+   "citation_status": "asserted-uncited",
+   "verdict": "contested",
+   "load_bearing": true,
+   "evidence_summary": "The paper says the strip 'came from a single site on the main body of the shroud away from any patches or charred areas', with two textile experts present. One site is weak evidence for a whole cloth. Later authors have argued for a repair or an atypical area (cited in Di Lazzaro et al. 2020). Freer-Waters and Jull 2026 report that two Arizona fragments match the main weave with 'no signs of repair', while noting they are a small subset. The 1989 measurements cannot settle this.",
+   "source": "10.1038/337611a0 :: Removal of samples from the shroud; 10.1038/s40494-026-02530-7 :: Discussion"
+  },
+  {
+   "category": "assay-measurement",
+   "premise": "Cleaning removed enough foreign carbon, and nothing else changed the carbon-14 content.",
+   "citation_status": "implied",
+   "verdict": "unverified",
+   "load_bearing": true,
+   "evidence_summary": "Each laboratory used more than one cleaning method and reports 'no significant differences' between them. That argues against removable contamination but cannot exclude carbon that every method leaves behind. Assuming linen of AD 30 (1971 BP on IntCal20), a shift to 691 BP needs about 62% modern pre-bomb carbon, about 75% carbon from 1532, or 17% extra carbon-14 from any process. The paper does not test for added carbon-14. An effect equal in all samples would not show up as scatter between laboratories.",
+   "source": "10.1038/337611a0 :: Measurement procedures; Results; Table 1"
+  },
+  {
+   "category": "statistical-model",
+   "premise": "The excess scatter between laboratories can be treated as random error around one true age.",
+   "citation_status": "implied",
+   "verdict": "unverified",
+   "load_bearing": false,
+   "evidence_summary": "The authors say it is 'unlikely that the errors quoted by the laboratories for sample 1 fully reflect the overall scatter' and widen the error to match. A trend along the strip would make a single average less meaningful, but every individual Shroud result lies between 591 and 795 BP, all far from about 1971 BP.",
+   "source": "10.1038/337611a0 :: Results; Tables 1 and 2"
+  }
+ ],
+ "needs_review": [
+  {
+   "reason": "Arizona's error is 31 years in Table 2, but its four Table 1 errors combine to 17. The Table 1 text says Arizona adds the carbon-13 error 'at a later stage, when combining subsample results', but gives no amounts, so 31 cannot be derived. It is close to the 28 expected from the spread of the four results. With 17 the chi-squared would be 9.1 (p = 0.010), so the larger error lowers chi-squared. The final Shroud mean and error do not use it."
+  },
+  {
+   "reason": "Sample details differ from Di Lazzaro et al. 2020. The 1989 text gives a strip of about 10 x 70 mm and three samples of about 50 mg; the 2020 paper shows 78 x 22 mm before trimming and says Arizona received two pieces and dated only part of the larger. The 1989 text does not mention the undated piece. I could not check either account against the original records, and it does not change the calculations."
+  }
+ ],
+ "method": [
+  {
+   "name": "Source",
+   "detail": "Read the full text and tables in a web reprint marked 'Reprinted by permission' (shroud.com). The Nature original was not available, so transcription errors are possible. The Shroud's 12 results, laboratory means and calendar ranges match those reproduced in Di Lazzaro et al. 2020. Figures were not available."
+  },
+  {
+   "name": "Recalculation",
+   "detail": "Recomputed every Table 2 mean, error and chi-squared, and the Shroud laboratory means from Table 1. The Shroud significance level is 4.2%, printed as 5; all four levels are printed as round values, so this is not flagged. All 12 laboratory means are within two quoted errors of the mean the paper used; the largest is Oxford on the Shroud, at 1.97."
+  },
+  {
+   "name": "Disclosure of replicates",
+   "detail": "The paper says each Table 1 result represents 'the average of several replicate measurements made during each run'. The later-released Arizona pairs combine exactly to the four printed values."
+  },
+  {
+   "name": "Sensitivity of the range",
+   "detail": "Calibrated on IntCal20. 95% ranges span AD 1262-1395 (t, 5 d.f.), 1274-1387 (random effects) and 1176-1424 (t, 2 d.f.). In simulation the 5-d.f. interval covers about 88% over all possible outcomes for three laboratories. Counting only cases with chi-squared near the observed 6.35, coverage is about 99%, 87% and 79% if the true extra scatter is 42, 80 or 100 years; averaged over scatter up to 100, 200 or 300 years it is about 95%, 86% and 82%."
+  },
+  {
+   "name": "Control sample 4",
+   "detail": "The text says this control agrees with its historical date, given as about AD 1290-1310, but the printed 95% range is AD 1263-1283. On IntCal20 the same measurement gives about AD 1268-1297, which overlaps. This reflects the older calibration and method, so it is noted, not flagged."
+  },
+  {
+   "name": "Not checked",
+   "detail": "The value of 5 degrees of freedom was not re-derived. Raw laboratory records, the 1986 calibration program and the cause of the scatter could not be checked. No view is taken on belief or authenticity."
+  }
+ ]
+}
