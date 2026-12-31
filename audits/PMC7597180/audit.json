@@ -18,7 +18,7 @@
     "recomputed": {
      "statistic": "Slope along the strip and what it rests on",
      "reported": "About 50 years/cm, negative; laboratory effect 'to be excluded'",
-     "recomputed": "-45 years/cm with each laboratory at one point. Over 17,280 within-section orders: -53 to -27, always negative, significant in 85%. Oxford-Arizona gap: Shroud 104 +/- 43, controls 12 (95% -45 to 69); difference p = 0.08",
+     "recomputed": "-45 years/cm with each laboratory at one point. Over 17,280 within-section orders: -53 to -27, always negative, significant in 85%. Oxford-Arizona gap: Shroud 104 +/- 43, controls 12 (95% -45 to 69); difference p = 0.08 (this pair only; p = 0.23 when both laboratory differences are tested together)",
      "method": "Linear regression on distance along the strip. Section widths from sample masses; equal strips within sections, Arizona 1 only. This is simpler than the paper's 387,072 two-direction layouts",
      "recipe": "import numpy as np\n# ages: Table 1; masses 52, 52.8, 39.6 mg: Section 2; 300 mg over 73 mm and order: Figure 2\ny=np.array([795,730,745,733,722,635,639,679,591,690,606,701.])\nw=np.array([52,52.8,39.6])/(300/73)/10\nx=np.repeat(np.r_[0,np.cumsum(w)[:2]]+w/2,[3,5,4])\nb=np.polyfit(x,y,1)[0]\nprint(round(b,1),'years/cm with one position per laboratory')\nassert -46<b<-44"
     }
@@ -44,7 +44,7 @@
   {
    "kind": "stat-error",
    "severity": "low",
-   "claim": "Table 2 gives p = 0.0043 for a difference in means with the original weights. The method is set out in the 2013 paper it draws on (Riani et al., two authors in common): 'we perform an analysis of variance using responses zij = yij /vij', that is, each age divided by its error. This compares ratios, so laboratories with different errors look different even when their ages agree: twelve identical ages of 700 with these errors give p = 0.0013. Inverse-variance weights, the usual method, give 0.089. That paper explained that the result 'is caused by the too-small vij for Arizona' and says the authors 'have focused on an unweighted analysis'. The 2020 paper keeps the number, noting it is 'one order of magnitude different', without that explanation. The finding that the means differ does not depend on it: the unweighted test (0.040) and the 1989 test (0.042) remain.",
+   "claim": "Table 2 gives p = 0.0043 for a difference in means with the original weights. The method is set out in the 2013 paper it draws on (Riani et al., two authors in common): 'we perform an analysis of variance using responses zij = yij /vij', that is, each age divided by its error. This compares ratios, so laboratories with different errors look different even when their ages agree: twelve identical ages of 700 with these errors give p = 0.0013. Inverse-variance weights, the usual method, give 0.089. That paper explained that the result 'is caused by the too-small vij for Arizona' and says the authors 'have focused on an unweighted analysis'. The 2020 paper keeps the number, noting it is 'one order of magnitude different', without that explanation. The finding that the means differ does not depend on it: the unweighted test (0.040) and the 1989 test (0.042) remain. The modified-weights value, 0.0497, uses the same ratios and has the same limitation.",
    "source": "10.3390/e22090926 :: Table 2, 'Original Weights'; Section 3.1. Method: 10.1007/s11222-012-9329-5 :: Appendix, item 2 and Table 2",
    "detail": {
     "integrity": "moderate",
