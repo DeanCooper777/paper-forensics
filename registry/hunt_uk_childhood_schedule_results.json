@@ -1,0 +1,668 @@
+{
+  "elapsed_seconds": 109.24,
+  "stage1_ctgov_uk_schedule": {
+    "total_unique_trials_audited": 343,
+    "control_arm_breakdown": {
+      "active_vaccine_comparator": 158,
+      "ambiguous_unspecified_placebo": 44,
+      "active_vaccine_or_dose_comparator": 64,
+      "uncontrolled_single_arm": 53,
+      "adjuvant_or_excipient_vehicle": 17,
+      "verified_inert_saline": 7
+    },
+    "verified_inert_saline_trials": [
+      {
+        "nct": "NCT01973218",
+        "slot": "MenB (8, 16 wks, 1 yr)",
+        "sponsor": "Novartis Vaccines",
+        "title": "Safety and Immunogenicity Study of Two Doses of Novartis Meningococcal Serogroup B Recombinant Vaccine in Adol",
+        "evidence": [
+          "Placebo/MenACWY: Subjects received one dose of saline placebo (Day 1) and one dose of MenACWY-CRM vaccine (Day 31) in the study.",
+          "Placebo: Subjects were randomized to one of two treatment groups to receive intramuscular (IM) injection of saline solution followed by one dose of MenACWY-CRM vaccine (0.5 mL), one month apart. Subjects were followed for two months."
+        ]
+      },
+      {
+        "nct": "NCT00879814",
+        "slot": "MenB (8, 16 wks, 1 yr)",
+        "sponsor": "Pfizer",
+        "title": "Study Evaluating Safety And Tolerability Of Meningococcal B Rlp2086 Vaccine In Healthy Adults",
+        "evidence": [
+          "4: Tdap vaccine - normal saline - normal saline",
+          "rLP2086 vaccine or control: intra-muscular vaccine (solution), 0.5 mL, 3 doses, schedule: 0, 2, 6 months"
+        ]
+      },
+      {
+        "nct": "NCT02212457",
+        "slot": "MenB (8, 16 wks, 1 yr)",
+        "sponsor": "GlaxoSmithKline",
+        "title": "Trial to Assess Immunogenicity and Safety of GlaxoSmithKline (GSK) Biologicals' Meningococcal ABCWY Vaccine as",
+        "evidence": [
+          "Saline Placebo: One dose administered intramusculary in the deltoid muscle at Month 1 in ABCWY\\_ 0\\_2 Group and rMenB\\_0\\_2 Group, Month 2 in ABCWY\\_0\\_6 Group and ABCWY\\_0\\_11 Group and Month 6 in ABCWY\\_0\\_1 Group."
+        ]
+      },
+      {
+        "nct": "NCT00808028",
+        "slot": "MenB (8, 16 wks, 1 yr)",
+        "sponsor": "Pfizer",
+        "title": "A Study Evaluating Safety And Immunogenicity Of Meningococcal B Rlp2086 Vaccine In Adolescents",
+        "evidence": [
+          "4: normal saline (placebo)",
+          "normal saline (placebo): vaccine, 0.5 mL, 0 - 2 - 6 to 9 months"
+        ]
+      },
+      {
+        "nct": "NCT04475081",
+        "slot": "MMR / MMRV (1 yr, 3y4m / 18m)",
+        "sponsor": "Louisiana State University Health Sciences Center in New Orleans",
+        "title": "Use of a Live Attenuated Vaccine as an Immune-based Preventive Against COVID-19-associated Sepsis",
+        "evidence": [
+          "Placebo control: Subjects will be randomized to receive sterile saline given subcutaneously"
+        ]
+      },
+      {
+        "nct": "NCT01928225",
+        "slot": "HPV (12-13 yrs)",
+        "sponsor": "University of Witwatersrand, South Africa",
+        "title": "Randomized, Double Blind Trial of the Quadrivalent HPV Vaccine to Improve Responses to LEEP Treatment of Cervi",
+        "evidence": [
+          "Saline placebo: The participants receive saline placebo at entry, week 4 and week 26."
+        ]
+      },
+      {
+        "nct": "NCT03284866",
+        "slot": "HPV (12-13 yrs)",
+        "sponsor": "AIDS Malignancy Consortium",
+        "title": "HPV Vaccine Therapy in Reducing High-Grade Cervical Lesions in Patients With HIV and HPV",
+        "evidence": [
+          "Arm II, saline: Patients receive saline placebo vaccine IM at baseline, 4, and 26 weeks, with sample collection for Laboratory Biomarker Analysis.",
+          "Saline: Given IM"
+        ]
+      }
+    ],
+    "high_frequency_threshold_gte_5pct_count": 221,
+    "zero_non_serious_ae_count": 16,
+    "split_ae_denominator_count": 4,
+    "consort_leak_count": 0,
+    "enrolled_vs_safety_drop_gte_10pct_count": 0,
+    "ae_impossible_count_errors": [],
+    "ultra_short_followup_lte_7d_count": 41,
+    "slot_summaries": [
+      {
+        "slot": "6-in-1 (8, 12, 16 wks + 18m)",
+        "completed_with_results": 66,
+        "completed_without_results": 28,
+        "audited_unique_trials": 45,
+        "verified_inert_saline_trials": 0,
+        "trials_with_structural_flags": 8
+      },
+      {
+        "slot": "Pneumococcal PCV (12 wks, 1 yr)",
+        "completed_with_results": 107,
+        "completed_without_results": 84,
+        "audited_unique_trials": 41,
+        "verified_inert_saline_trials": 0,
+        "trials_with_structural_flags": 1
+      },
+      {
+        "slot": "Rotavirus (8, 12 wks)",
+        "completed_with_results": 53,
+        "completed_without_results": 43,
+        "audited_unique_trials": 37,
+        "verified_inert_saline_trials": 0,
+        "trials_with_structural_flags": 0
+      },
+      {
+        "slot": "MenB (8, 16 wks, 1 yr)",
+        "completed_with_results": 50,
+        "completed_without_results": 23,
+        "audited_unique_trials": 42,
+        "verified_inert_saline_trials": 4,
+        "trials_with_structural_flags": 1
+      },
+      {
+        "slot": "Hib/MenC (1 yr)",
+        "completed_with_results": 12,
+        "completed_without_results": 5,
+        "audited_unique_trials": 7,
+        "verified_inert_saline_trials": 0,
+        "trials_with_structural_flags": 1
+      },
+      {
+        "slot": "MMR / MMRV (1 yr, 3y4m / 18m)",
+        "completed_with_results": 75,
+        "completed_without_results": 48,
+        "audited_unique_trials": 32,
+        "verified_inert_saline_trials": 1,
+        "trials_with_structural_flags": 0
+      },
+      {
+        "slot": "Children's Nasal Flu LAIV (2-16 yrs)",
+        "completed_with_results": 768,
+        "completed_without_results": 1409,
+        "audited_unique_trials": 44,
+        "verified_inert_saline_trials": 0,
+        "trials_with_structural_flags": 1
+      },
+      {
+        "slot": "4-in-1 Pre-School Booster (3y4m)",
+        "completed_with_results": 182,
+        "completed_without_results": 103,
+        "audited_unique_trials": 22,
+        "verified_inert_saline_trials": 0,
+        "trials_with_structural_flags": 3
+      },
+      {
+        "slot": "HPV (12-13 yrs)",
+        "completed_with_results": 129,
+        "completed_without_results": 75,
+        "audited_unique_trials": 42,
+        "verified_inert_saline_trials": 2,
+        "trials_with_structural_flags": 3
+      },
+      {
+        "slot": "MenACWY (14 yrs)",
+        "completed_with_results": 63,
+        "completed_without_results": 20,
+        "audited_unique_trials": 30,
+        "verified_inert_saline_trials": 0,
+        "trials_with_structural_flags": 2
+      },
+      {
+        "slot": "3-in-1 Teenage Booster Td/IPV (14 yrs)",
+        "completed_with_results": 1,
+        "completed_without_results": 6,
+        "audited_unique_trials": 1,
+        "verified_inert_saline_trials": 0,
+        "trials_with_structural_flags": 0
+      }
+    ],
+    "zero_non_serious_ae_hits": [
+      {
+        "nct": "NCT04978818",
+        "slot": "6-in-1 (8, 12, 16 wks + 18m)",
+        "sponsor": "Johns Hopkins Bloomberg School of Public Health",
+        "title": "Immunogenicity of H. Influenzae Type b PRP-OMP Vaccines in American Indian and Alaska Native Children (the Hib",
+        "ae_note": "SAEs were assessed via parental questionnaire and chart review at each study visit. SAEs were assessed for severity and causality by the Investigators. Non-serious adverse events were not monitored.",
+        "time_frame": "Up to 7 months post first dose of study vaccine",
+        "recipes_verified": "2/2",
+        "flags": [
+          "PedvaxHIB Arm: CT.gov safety denominators diverge materially \u2014 serious_at_risk=166 vs other_at_risk=0 (gap=166, 100.0%).",
+          "Vaxelis: CT.gov safety denominators diverge materially \u2014 serious_at_risk=167 vs other_at_risk=0 (gap=167, 100.0%)."
+        ]
+      },
+      {
+        "nct": "NCT00196976",
+        "slot": "6-in-1 (8, 12, 16 wks + 18m)",
+        "sponsor": "GlaxoSmithKline",
+        "title": "Safety & Immunogenicity of 1 Dose of GSK134612 in Children 12-14 Months and 3-5 Years Old",
+        "ae_note": "The solicited local and general symptoms were only collected from those subjects who filled in their symptom sheets.",
+        "time_frame": "Solicited symptoms: during the 8-day (Days 0-7) post-vaccination period. Unsolicited AEs: within 31 days (Days 0-30) after each vaccination. SAEs: from the begi",
+        "recipes_verified": "2/2",
+        "flags": [
+          "GSK134612A Form1 (C), Booster Group: CT.gov safety denominators diverge materially \u2014 serious_at_risk=45 vs other_at_risk=0 (gap=45, 100.0%).",
+          "Control (C), Booster Group: CT.gov safety denominators diverge materially \u2014 serious_at_risk=43 vs other_at_risk=0 (gap=43, 100.0%)."
+        ]
+      },
+      {
+        "nct": "NCT01358825",
+        "slot": "6-in-1 (8, 12, 16 wks + 18m)",
+        "sponsor": "GlaxoSmithKline",
+        "title": "Study to Evaluate Antibody Persistence in Children Previously Vaccinated With Infanrix Hexa\u2122 or Infanrix-IPV/H",
+        "ae_note": "As no vaccine was administered during the study, no safety data other than spontaneous SAEs were collected during the study.",
+        "time_frame": "SAEs: during the entire study period (Day 0 to Day 46)",
+        "recipes_verified": "2/2",
+        "flags": [
+          "Infanrix Hexa Group: CT.gov safety denominators diverge materially \u2014 serious_at_risk=12 vs other_at_risk=0 (gap=12, 100.0%).",
+          "Infanrix-IPV/Hib Group: CT.gov safety denominators diverge materially \u2014 serious_at_risk=46 vs other_at_risk=0 (gap=46, 100.0%)."
+        ]
+      },
+      {
+        "nct": "NCT00322335",
+        "slot": "6-in-1 (8, 12, 16 wks + 18m)",
+        "sponsor": "GlaxoSmithKline",
+        "title": "Long-term Persistence Study to Assess a Booster Dose of GSK Biologicals' Hib-MenC",
+        "ae_note": "For serious adverse events the amount of subjects at risk has been put as the maximum amount of subjects which have come back for this follow-up study. Other adverse events were not assessed.",
+        "time_frame": "From the last contact of the booster study (NCT00323050) until Month 66 after the booster dose (day 0).",
+        "recipes_verified": "3/3",
+        "flags": [
+          "Menitorix/Pediarix Group: CT.gov safety denominators diverge materially \u2014 serious_at_risk=58 vs other_at_risk=0 (gap=58, 100.0%).",
+          "Infanrix Hexa (or IPV/Hib)/NeisVac-C/Engerix-B/Menitorix Group: CT.gov safety denominators diverge materially \u2014 serious_at_risk=123 vs other_at_risk=0 (gap=123, 100.0%).",
+          "Infanrix Hexa/Meningitec Group: CT.gov safety denominators diverge materially \u2014 serious_at_risk=57 vs other_at_risk=0 (gap=57, 100.0%)."
+        ]
+      },
+      {
+        "nct": "NCT00891176",
+        "slot": "6-in-1 (8, 12, 16 wks + 18m)",
+        "sponsor": "GlaxoSmithKline",
+        "title": "Persistence of Antibodies at 3, 4 and 6 Years of Age After Vaccination With Meningococcal, Pneumococcal and Hi",
+        "ae_note": "Since no vaccine was administered during the study, other adverse events were not assessed.",
+        "time_frame": "From last study contact of the booster study at 17-24 months of age (NCT00463437) until 6 years of age",
+        "recipes_verified": "4/4",
+        "flags": [
+          "Synflorix-Meningitec Group: CT.gov safety denominators diverge materially \u2014 serious_at_risk=144 vs other_at_risk=0 (gap=144, 100.0%).",
+          "Synflorix-NeisVac-C Group: CT.gov safety denominators diverge materially \u2014 serious_at_risk=147 vs other_at_risk=0 (gap=147, 100.0%).",
+          "Synflorix-Menitorix Group: CT.gov safety denominators diverge materially \u2014 serious_at_risk=149 vs other_at_risk=0 (gap=149, 100.0%)."
+        ]
+      },
+      {
+        "nct": "NCT03493919",
+        "slot": "MenB (8, 16 wks, 1 yr)",
+        "sponsor": "GlaxoSmithKline",
+        "title": "A Sourcing Study to Collect Human Blood Samples From Healthy Adults",
+        "ae_note": "According to the pre-specified protocol, only serious adverse events and pregnancy-related events were to be collected. As no pregnancies have been reported in this study, the total number of particip",
+        "time_frame": "Serious Adverse Events (SAEs) were collected throughout the study period (Up to 4 years)",
+        "recipes_verified": "4/4",
+        "flags": [
+          "rMenB+OMV NZ Group: CT.gov safety denominators diverge materially \u2014 serious_at_risk=470 vs other_at_risk=0 (gap=470, 100.0%).",
+          "MenACWY 1 Group: CT.gov safety denominators diverge materially \u2014 serious_at_risk=165 vs other_at_risk=0 (gap=165, 100.0%).",
+          "MenACWY 2 Group: CT.gov safety denominators diverge materially \u2014 serious_at_risk=165 vs other_at_risk=0 (gap=165, 100.0%)."
+        ]
+      },
+      {
+        "nct": "NCT00454987",
+        "slot": "Hib/MenC (1 yr)",
+        "sponsor": "GlaxoSmithKline",
+        "title": "Study of Long-term Antibody Persistence After a Booster Dose of Menitorix Vaccine",
+        "ae_note": "No information about unsolicited adverse events was collected during this study. SAEs were collected on the total number of subjects in the NCT00258700 study (476), which included the subjects enrolle",
+        "time_frame": "SAEs: from booster study NCT00258700 until the end of the persistence study (M48).",
+        "recipes_verified": "3/3",
+        "flags": [
+          "Menitorix Group: CT.gov safety denominators diverge materially \u2014 serious_at_risk=359 vs other_at_risk=0 (gap=359, 100.0%).",
+          "Meningitec Group: CT.gov safety denominators diverge materially \u2014 serious_at_risk=117 vs other_at_risk=0 (gap=117, 100.0%).",
+          "Meningitec+Hiberix Group: CT.gov safety denominators diverge materially \u2014 serious_at_risk=74 vs other_at_risk=0 (gap=74, 100.0%)."
+        ]
+      },
+      {
+        "nct": "NCT00377611",
+        "slot": "Children's Nasal Flu LAIV (2-16 yrs)",
+        "sponsor": "GlaxoSmithKline",
+        "title": "Study on the Incidence of Influenza and Its Complications, in Subjects Aged 50 Years and Over Vaccinated With ",
+        "ae_note": "Other (non-serious) Adverse Events were not collected",
+        "time_frame": "SAEs during the entire study period [from pre-season and up to the influenza surveillance period (from Month 0 up to Month 6)]",
+        "recipes_verified": "2/2",
+        "flags": [
+          "Fluarix 50-64 Years Group: CT.gov safety denominators diverge materially \u2014 serious_at_risk=1047 vs other_at_risk=0 (gap=1047, 100.0%).",
+          "Fluarix 65+ Years Group: CT.gov safety denominators diverge materially \u2014 serious_at_risk=2007 vs other_at_risk=0 (gap=2007, 100.0%)."
+        ]
+      },
+      {
+        "nct": "NCT03463577",
+        "slot": "4-in-1 Pre-School Booster (3y4m)",
+        "sponsor": "GlaxoSmithKline",
+        "title": "The Safety of Boostrix Following Routine Immunization of Pregnant Women",
+        "ae_note": "Classification of events as SAE/other AE is unknown, all events were reported in SAE section. SAEs data was collected from different analytic populations for whom the event could be evaluated. Therefo",
+        "time_frame": "For each woman from date of Boostrix vaccination (Exposed cohort women-on or after 1st day of 27th week of pregnancy Group and Exposed cohort women-before 1st d",
+        "recipes_verified": "6/6",
+        "flags": [
+          "Exposed Cohort women-on or After 1st Day of 27th Week of Pregnancy: CT.gov safety denominators diverge materially \u2014 serious_at_risk=16606 vs other_at_risk=0 (gap=16606, 100.0%).",
+          "Unexposed Historical Cohort Women: CT.gov safety denominators diverge materially \u2014 serious_at_risk=16606 vs other_at_risk=0 (gap=16606, 100.0%).",
+          "Exposed Cohort Women-before 1st Day of 27th Week of Pregnancy: CT.gov safety denominators diverge materially \u2014 serious_at_risk=65 vs other_at_risk=0 (gap=65, 100.0%)."
+        ]
+      },
+      {
+        "nct": "NCT00345579",
+        "slot": "4-in-1 Pre-School Booster (3y4m)",
+        "sponsor": "GlaxoSmithKline",
+        "title": "Safety of Hib-MenCY-TT Vaccine Versus Licensed Hib Conjugate Vaccine, Given at 2, 4, 6 and 12 to 15 Months of ",
+        "ae_note": "Solicited symptoms and unsolicited AEs were not collected during the study. Only information about specific categories of AEs (SAEs, NOCIs, rash and AEs resulting in ER visits) were collected in this ",
+        "time_frame": "Serious Adverse Events: From Dose 1 through but excluding the fourth dose (from study Month 0 up to the booster vaccination at 12-15 months of age)",
+        "recipes_verified": "2/2",
+        "flags": [
+          "MenHibrix Group: CT.gov safety denominators diverge materially \u2014 serious_at_risk=3278 vs other_at_risk=0 (gap=3278, 100.0%).",
+          "ActHIB Group: CT.gov safety denominators diverge materially \u2014 serious_at_risk=1113 vs other_at_risk=0 (gap=1113, 100.0%)."
+        ]
+      },
+      {
+        "nct": "NCT01323647",
+        "slot": "4-in-1 Pre-School Booster (3y4m)",
+        "sponsor": "GlaxoSmithKline",
+        "title": "Immunogenicity and Safety of Booster Dose of PoliorixTM Vaccine in Previously Vaccinated Toddlers",
+        "ae_note": "Other (non-serious) adverse events were collected only for those subjects who had received a booster dose of Poliorix, i.e. Poliorix Group. No other (non-serious) adverse events data was collected for",
+        "time_frame": "Solicited local and general symptoms: during the 4-day (Days 0-3) post-Poliorix\u2122 booster vaccination period; Unsolicited symptoms: during the 31-day (Days 0-30)",
+        "recipes_verified": "1/1",
+        "flags": [
+          "Control Group: CT.gov safety denominators diverge materially \u2014 serious_at_risk=487 vs other_at_risk=0 (gap=487, 100.0%)."
+        ]
+      },
+      {
+        "nct": "NCT00811798",
+        "slot": "HPV (12-13 yrs)",
+        "sponsor": "GlaxoSmithKline",
+        "title": "Safety Study of GSK Biologicals' HPV Vaccine (GSK-580299) in Healthy Female Subjects.",
+        "ae_note": "Only serious advers events have been assessed during the study and no other symptoms.",
+        "time_frame": "Serious adverse events: Throughout the study period from Day 0 up to Month 12.",
+        "recipes_verified": "1/1",
+        "flags": [
+          "Cervarix Group: CT.gov safety denominators diverge materially \u2014 serious_at_risk=92 vs other_at_risk=0 (gap=92, 100.0%)."
+        ]
+      },
+      {
+        "nct": "NCT00929526",
+        "slot": "HPV (12-13 yrs)",
+        "sponsor": "GlaxoSmithKline",
+        "title": "Extension Study of the Efficacy of the GSK 580299 Vaccine in Japanese Women Vaccinated in the Primary NCT00316",
+        "ae_note": "The analysis was performed on all subjects from the Total Vaccinated cohort who came for the current follow-up study and for whom data were available. Other adverse events (solicited and unsolicited) ",
+        "time_frame": "SAEs: from Month 24 (last study visit in the primary vaccination study NCT00316693) until Month 12 in this current follow-up study.",
+        "recipes_verified": "2/2",
+        "flags": [
+          "Cervarix Group: CT.gov safety denominators diverge materially \u2014 serious_at_risk=375 vs other_at_risk=0 (gap=375, 100.0%).",
+          "Aimmugen Group: CT.gov safety denominators diverge materially \u2014 serious_at_risk=377 vs other_at_risk=0 (gap=377, 100.0%)."
+        ]
+      },
+      {
+        "nct": "NCT00092521",
+        "slot": "HPV (12-13 yrs)",
+        "sponsor": "Merck Sharp & Dohme LLC",
+        "title": "Cervical Intraepithelial Neoplasm (CIN)-Warts Efficacy Trial in Women (Gardasil)(V501-013)(COMPLETED)",
+        "ae_note": "Number of subjects at risk included randomized subjects who had follow-up. For Group 4 (Extension), number of subjects at risk included those who received \\>=1 vaccination in the extension study. Both",
+        "time_frame": "",
+        "recipes_verified": "1/1",
+        "flags": [
+          "Group 4 - Quadrivalent Human Papillomavirus Vaccine Extension: CT.gov safety denominators diverge materially \u2014 serious_at_risk=801 vs other_at_risk=0 (gap=801, 100.0%)."
+        ]
+      },
+      {
+        "nct": "NCT00614614",
+        "slot": "MenACWY (14 yrs)",
+        "sponsor": "GlaxoSmithKline",
+        "title": "Immuno,Safety of GSK Vaccine 134612 Given at Age of 12-15 Months 15-18 Months Post-priming With GSK Vaccine 79",
+        "ae_note": "Participants at risk for systematically assessed adverse events (AEs) = Booster Total Vaccinated cohort with symptom sheet completed and for non-systematically assessed other (non-serious) AEs = Boost",
+        "time_frame": "Serious adverse events were assessed from Month 0 up to Month 19-22. Systematically and non-systematically assessed frequent adverse events were assessed during",
+        "recipes_verified": "2/2",
+        "flags": [
+          "Menhibrix 1 Group: CT.gov safety denominators diverge materially \u2014 serious_at_risk=1272 vs other_at_risk=0 (gap=1272, 100.0%).",
+          "ActHIB- Infanrix Group: CT.gov safety denominators diverge materially \u2014 serious_at_risk=282 vs other_at_risk=233 (gap=49, 17.4%)."
+        ]
+      },
+      {
+        "nct": "NCT00715910",
+        "slot": "MenACWY (14 yrs)",
+        "sponsor": "GlaxoSmithKline",
+        "title": "The Long-term Antibody Persistence of GSK Biologicals' Meningococcal Vaccine GSK134612 in Healthy Adolescents/",
+        "ae_note": "For the systematically assessed other (non-serious) adverse events, the number of participants at risk included those from Total Vaccinated cohort who had the symptom sheet completed.",
+        "time_frame": "SAEs = From 6 months up to 5 years after primary vaccination and up to 6 months after vaccination in booster phase. Solicited and unsolicited symptoms during 4 ",
+        "recipes_verified": "3/3",
+        "flags": [
+          "Nimenrix 1 Group: CT.gov safety denominators diverge materially \u2014 serious_at_risk=433 vs other_at_risk=0 (gap=433, 100.0%).",
+          "Menactra Group: CT.gov safety denominators diverge materially \u2014 serious_at_risk=147 vs other_at_risk=0 (gap=147, 100.0%).",
+          "Nimenrix 2 Group: CT.gov safety denominators diverge materially \u2014 serious_at_risk=68 vs other_at_risk=0 (gap=68, 100.0%)."
+        ]
+      }
+    ],
+    "split_ae_denominator_hits": [
+      {
+        "nct": "NCT00624819",
+        "slot": "6-in-1 (8, 12, 16 wks + 18m)",
+        "sponsor": "GlaxoSmithKline",
+        "title": "Assessment of Antibody Persistence in Children Previously Vaccinated With Pneumococcal Conjugate Vaccine",
+        "ae_note": "",
+        "time_frame": "Solicited and Unsolicited AEs were collected within 4 days and 31 days post-Synflorix vaccination, respectively, for subjects participating to Year 4 follow-up ",
+        "recipes_verified": "3/3",
+        "flags": [
+          "Synflorix + Infanrix + Havrix and/or Varilrix Group: CT.gov safety denominators diverge materially \u2014 serious_at_risk=391 vs other_at_risk=264 (gap=127, 32.5%).",
+          "Prevenar + Infanrix + Havrix and/or Varilrix Group: CT.gov safety denominators diverge materially \u2014 serious_at_risk=31 vs other_at_risk=20 (gap=11, 35.5%).",
+          "Prevenar + Synflorix + Infanrix + Havrix and/or Varilrix: CT.gov safety denominators diverge materially \u2014 serious_at_risk=102 vs other_at_risk=65 (gap=37, 36.3%)."
+        ]
+      },
+      {
+        "nct": "NCT00466947",
+        "slot": "6-in-1 (8, 12, 16 wks + 18m)",
+        "sponsor": "GlaxoSmithKline",
+        "title": "COMPAS (Clinical Otitis Media & Pneumonia Study): Pneumonia & Acute Otitis Media (AOM ) Efficacy Study of the ",
+        "ae_note": "For this study, the Total Number (#) of Participants Affected by Other (non-serious) Adverse Events (AEs) was analyzed separately for expected AEs and for unexpected AEs. A consolidated analysis of al",
+        "time_frame": "SAEs and unsolicited AEs: throughout the study (Months 0 to 22-25). Solicited symptoms: 4-day follow-up period across the 3 doses of primary study vaccine cours",
+        "recipes_verified": "2/2",
+        "flags": [
+          "Synflorix Group: CT.gov safety denominators diverge materially \u2014 serious_at_risk=11798 vs other_at_risk=3602 (gap=8196, 69.5%).",
+          "Control Group: CT.gov safety denominators diverge materially \u2014 serious_at_risk=11799 vs other_at_risk=3612 (gap=8187, 69.4%)."
+        ]
+      },
+      {
+        "nct": "NCT00370396",
+        "slot": "6-in-1 (8, 12, 16 wks + 18m)",
+        "sponsor": "GlaxoSmithKline",
+        "title": "Safety and Immunogenicity Study of a Booster Dose of GSK Biologicals' 10-valent Pneumococcal Conjugate Vaccine",
+        "ae_note": "",
+        "time_frame": "From Month 1 (Active Phase) and up to Month 6 (Extended Safety Follow-Up)",
+        "recipes_verified": "1/1",
+        "flags": [
+          "Prevenar-Synflorix Group: CT.gov safety denominators diverge materially \u2014 serious_at_risk=93 vs other_at_risk=283 (gap=190, 67.1%)."
+        ]
+      },
+      {
+        "nct": "NCT01545375",
+        "slot": "Pneumococcal PCV (12 wks, 1 yr)",
+        "sponsor": "GlaxoSmithKline",
+        "title": "Evaluation of a Vaccine for Reducing Ear and Lung Infections in Children",
+        "ae_note": "",
+        "time_frame": "Solicited symptoms: within the 4-day (Days 0-3) post-vaccination period; Unsolicited AEs: within the 31-day (Days 0-30) post-vaccination period; SAEs: during th",
+        "recipes_verified": "2/2",
+        "flags": [
+          "dPly/PhtD Group: CT.gov safety denominators diverge materially \u2014 serious_at_risk=900 vs other_at_risk=200 (gap=700, 77.8%).",
+          "Control Group: CT.gov safety denominators diverge materially \u2014 serious_at_risk=903 vs other_at_risk=200 (gap=703, 77.9%)."
+        ]
+      }
+    ],
+    "consort_leak_hits": [],
+    "top_enrolled_vs_safety_drops": [],
+    "sample_ultra_short_followups": [
+      {
+        "nct": "NCT01616459",
+        "slot": "6-in-1 (8, 12, 16 wks + 18m)",
+        "sponsor": "GlaxoSmithKline",
+        "title": "Immunogenicity and Safety of Two Formulations of GSK Biologicals' Pneumococcal Vaccine (2830929A and",
+        "min_days": 4,
+        "time_frame": "Solicited symptoms: during the 4 days post-primary and post-booster vaccination. Unsolicited AEs: during 31 days post-primary and post-booster vaccination. SAEs: during the whole s"
+      },
+      {
+        "nct": "NCT03632720",
+        "slot": "6-in-1 (8, 12, 16 wks + 18m)",
+        "sponsor": "Sanofi Pasteur, a Sanofi Company",
+        "title": "Immunogenicity and Safety of a Quadrivalent Meningococcal Conjugate Vaccine in Infants and Toddlers ",
+        "min_days": 7,
+        "time_frame": "Unsolicited AEs: before first vaccination at the age of 3 months up to 30 days post any vaccination. SRs: within 7 days post any vaccination. Serious AEs: before first vaccination "
+      },
+      {
+        "nct": "NCT02759354",
+        "slot": "6-in-1 (8, 12, 16 wks + 18m)",
+        "sponsor": "MCM Vaccines B.V.",
+        "title": "Long-term Persistence of Hepatitis B and Pertussis Antibody Responses in Healthy 4 to 5 Year Old Chi",
+        "min_days": 4,
+        "time_frame": "Up to 4 days after Day 1"
+      },
+      {
+        "nct": "NCT05073003",
+        "slot": "6-in-1 (8, 12, 16 wks + 18m)",
+        "sponsor": "GlaxoSmithKline",
+        "title": "A Study on the Safety and Immune Responses to the GVGH altSonflex1-2-3 Vaccine Against Shigellosis i",
+        "min_days": 7,
+        "time_frame": "Solicited AEs were collected within 7 days and unsolicited AEs within 28 days after any intervention (administered on Day (D) 1 and D85 for Stage 1 adults, Stage 2 adults and child"
+      },
+      {
+        "nct": "NCT00489554",
+        "slot": "6-in-1 (8, 12, 16 wks + 18m)",
+        "sponsor": "GlaxoSmithKline",
+        "title": "Primary Vaccination Study With a Pneumococcal Conjugate Vaccine in Healthy Children 6 to 12wks of Ag",
+        "min_days": 4,
+        "time_frame": "Serious adverse events were assessed up to month 5. Systematically assessed frequent adverse events (AEs) and non-systematically assessed frequent AEs were assessed during 4 day an"
+      },
+      {
+        "nct": "NCT01119625",
+        "slot": "6-in-1 (8, 12, 16 wks + 18m)",
+        "sponsor": "GlaxoSmithKline",
+        "title": "Immunological Persistence After Priming With GSK1024850A Vaccine and Safety& Immunogenicity After Bo",
+        "min_days": 4,
+        "time_frame": "Solicited AEs: Within 4 days (Days 0-3) after booster vaccination. SAEs: During the entire study period, from the booster vaccination, at Month 0, up to the study end, at Month 1. "
+      },
+      {
+        "nct": "NCT00624819",
+        "slot": "6-in-1 (8, 12, 16 wks + 18m)",
+        "sponsor": "GlaxoSmithKline",
+        "title": "Assessment of Antibody Persistence in Children Previously Vaccinated With Pneumococcal Conjugate Vac",
+        "min_days": 4,
+        "time_frame": "Solicited and Unsolicited AEs were collected within 4 days and 31 days post-Synflorix vaccination, respectively, for subjects participating to Year 4 follow-up period. SAEs related"
+      },
+      {
+        "nct": "NCT00307034",
+        "slot": "6-in-1 (8, 12, 16 wks + 18m)",
+        "sponsor": "GlaxoSmithKline",
+        "title": "Safety & Immunogenicity Study of 10-Valent Pneumococcal Conjugate Vaccine When Administered as a 2-D",
+        "min_days": 4,
+        "time_frame": "Solicited symptoms: during the 4 days post-primary vaccination (across doses) and post-booster dose. Unsolicited AEs: during 31 days post-primary vaccination (across doses) and pos"
+      },
+      {
+        "nct": "NCT03630705",
+        "slot": "Pneumococcal PCV (12 wks, 1 yr)",
+        "sponsor": "Sanofi Pasteur, a Sanofi Company",
+        "title": "Safety and Immunogenicity of a Quadrivalent Meningococcal Conjugate Vaccine When Administered Concom",
+        "min_days": 7,
+        "time_frame": "Unsolicited AEs: from Day 0 (before first vaccination, at the age of 2 months) up to 30 days post any vaccination. SRs: within 7 days post any vaccination. SAE: from Day 0 (i.e., b"
+      },
+      {
+        "nct": "NCT03803202",
+        "slot": "Pneumococcal PCV (12 wks, 1 yr)",
+        "sponsor": "GlaxoSmithKline",
+        "title": "A Single Ascending Dose Study in Adults (Stage 1) and Single Ascending Dose-Finding Study (Stage 2) ",
+        "min_days": 7,
+        "time_frame": "SAEs were collected from Day 1 to Day 180 (study end). Non-serious adverse events collected during 7 days post vaccination."
+      },
+      {
+        "nct": "NCT03313037",
+        "slot": "Pneumococcal PCV (12 wks, 1 yr)",
+        "sponsor": "Pfizer",
+        "title": "Trial to Evaluate the Safety and Immunogenicity of a Multivalent Pneumococcal Conjugate Vaccine in A",
+        "min_days": 7,
+        "time_frame": "Local reactions: within 10 days after vaccination (systematic assessment), Systemic events: within 7 days after vaccination (systematic assessment), Non serious AEs: Baseline up to"
+      },
+      {
+        "nct": "NCT00853749",
+        "slot": "Pneumococcal PCV (12 wks, 1 yr)",
+        "sponsor": "Wyeth is now a wholly owned subsidiary of Pfizer",
+        "title": "Immune Response In Children Revaccinated With Pneumococcal Conjugate Vaccine",
+        "min_days": 4,
+        "time_frame": "Baseline through 1 Month after last study vaccination (28 Days). Local reactions and systemic events assessed within 4 days of dose (Day 1 through Day 4)"
+      }
+    ]
+  },
+  "stage2_pmc_uk_schedule": {
+    "papers_scanned": 86,
+    "papers_flagged": 5,
+    "coi_contradictions": [],
+    "flagged_papers": [
+      {
+        "pmcid": "PMC8590342",
+        "doi": "10.1186/s13052-021-01172-8",
+        "slot": "Children's Nasal Flu LAIV (2-16 yrs)",
+        "journal": "Italian Journal of Pediatrics",
+        "title": "Nasal spray live attenuated influenza vaccine: the first experience in Italy in children and adolescents during the 2020\u201321 s",
+        "coi_score": 0,
+        "pharma": [],
+        "flag_count": 3,
+        "flags": [
+          {
+            "kind": "ci_sanity",
+            "claim": "aRR 1.2, 95% CI 1.1\u20131.4 (RR=1.2, 95% CI 1.1 to 1.4) is severely asymmetric on the log scale (left=0.087, right=0.154).",
+            "source": "PMC8590342 :: aRR 1.2, 95% CI 1.1\u20131.4"
+          },
+          {
+            "kind": "ci_sanity",
+            "claim": "aRR 1.1, 95% CI 0.7\u20131.5 (RR=1.1, 95% CI 0.7 to 1.5) is severely asymmetric on the log scale (left=0.452, right=0.310).",
+            "source": "PMC8590342 :: aRR 1.1, 95% CI 0.7\u20131.5"
+          },
+          {
+            "kind": "ci_sanity",
+            "claim": "aRR 0.9, 95% CI 0.8\u20131.1 (RR=0.9, 95% CI 0.8 to 1.1) is severely asymmetric on the log scale (left=0.118, right=0.201).",
+            "source": "PMC8590342 :: aRR 0.9, 95% CI 0.8\u20131.1"
+          }
+        ]
+      },
+      {
+        "pmcid": "PMC9980557",
+        "doi": "10.1080/21645515.2022.2159731",
+        "slot": "4-in-1 Pre-School Booster (3y4m)",
+        "journal": "Human Vaccines & Immunotherapeutics",
+        "title": "Immunogenicity and safety of reduced-antigen tetanus, diphtheria and acellular pertussis vaccination in adults treated for ob",
+        "coi_score": 4,
+        "pharma": [
+          "GSK"
+        ],
+        "flag_count": 2,
+        "flags": [
+          {
+            "kind": "duplicate_table_row",
+            "claim": "Identical decimal sequence ('0.0', '0.0', '1.7', '0.0', '0.0', '0.8') in '>40.0\u00b0C' and '>40.0\u00b0C related'",
+            "source": "PMC9980557 :: Table 4."
+          },
+          {
+            "kind": "duplicate_table_row",
+            "claim": "Identical decimal sequence ('0.0', '0.0', '1.7', '0.0', '0.0', '0.8') in '>40.0\u00b0C' and '>40.0\u00b0C related'",
+            "source": "PMC9980557 :: Table 4."
+          }
+        ]
+      },
+      {
+        "pmcid": "PMC10857551",
+        "doi": "10.1080/21645515.2024.2310900",
+        "slot": "6-in-1 (8, 12, 16 wks + 18m)",
+        "journal": "Human Vaccines & Immunotherapeutics",
+        "title": "A phase 4, open-label study to evaluate the safety and immunogenicity of DTaP5-HBV-IPV-Hib in children previously vaccinated ",
+        "coi_score": 14,
+        "pharma": [
+          "Pfizer",
+          "Merck / MSD",
+          "GSK",
+          "Gilead",
+          "Janssen / J&J",
+          "Roche / Genentech"
+        ],
+        "flag_count": 1,
+        "flags": [
+          {
+            "kind": "duplicate_table_row",
+            "claim": "Identical decimal sequence ('97.6', '91.8', '99.7', '92.7', '84.8', '97.3') in '\u22651 AE' and 'Vaccine-related AEsa'",
+            "source": "PMC10857551 :: Table 5."
+          }
+        ]
+      },
+      {
+        "pmcid": "PMC6605865",
+        "doi": "10.1080/21645515.2018.1554971",
+        "slot": "MMR / MMRV (1 yr, 3y4m / 18m)",
+        "journal": "Human Vaccines & Immunotherapeutics",
+        "title": "A second dose of a measles-mumps-rubella vaccine administered to healthy four-to-six-year-old children: a phase III, observer",
+        "coi_score": 14,
+        "pharma": [
+          "Pfizer",
+          "Merck / MSD",
+          "GSK",
+          "Sanofi"
+        ],
+        "flag_count": 1,
+        "flags": [
+          {
+            "kind": "duplicate_table_row",
+            "claim": "Identical decimal sequence ('100.0', '100.0', '0.00', '0.68', '1.75') in 'anti-mumps' and 'anti-rubella'",
+            "source": "PMC6605865 :: Table 3."
+          }
+        ]
+      },
+      {
+        "pmcid": "PMC10127610",
+        "doi": "10.1128/mbio.00499-23",
+        "slot": "MenB (8, 16 wks, 1 yr)",
+        "journal": "mBio",
+        "title": "Exploiting Real-Time Genomic Surveillance Data To Assess 4CMenB Meningococcal Vaccine Performance in Scotland, 2015 to 2022",
+        "coi_score": 1,
+        "pharma": [],
+        "flag_count": 1,
+        "flags": [
+          {
+            "kind": "design_trick",
+            "claim": "Case-counting window bias (14d): study reclassifies treated cases in first 14 days as unvaccinated. Counterfactual 0% placebo over 60d yields ~37.8% apparent VE.",
+            "source": "PMC10127610: 'defined as unvaccinated if they had never received a dose of Bexsero or if there were <14 days'"
+          }
+        ]
+      }
+    ]
+  }
+}

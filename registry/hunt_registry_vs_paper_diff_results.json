@@ -1,0 +1,756 @@
+{
+  "elapsed_seconds": 37.94,
+  "large_trials_with_pmids": 95,
+  "trials_matched_to_open_access_pmc": 25,
+  "trials_with_discrepancy_or_downgrade_flags": 2,
+  "flagged_comparisons": [
+    {
+      "nct": "NCT04502693",
+      "pmcid": "PMC12039234",
+      "doi": "10.1128/msphere.00898-24",
+      "slot": "MenB (Bexsero)",
+      "sponsor": "GlaxoSmithKline",
+      "journal": "mSphere",
+      "paper_title": "Methods to evaluate the performance of a multicomponent meningococcal serogroup B vaccine",
+      "ctgov_deaths": 2,
+      "ctgov_sae_affected": 72,
+      "ctgov_sae_at_risk": 3638,
+      "ctgov_other_at_risk": 3638,
+      "flags": [
+        "DEATHS_UNMENTIONED_IN_TEXT: CT.gov reports 2 deaths across N=3638, yet death/fatal/mortality is not reported with counts in paper prose."
+      ],
+      "paper_safety": {
+        "claims_no_deaths": false,
+        "claims_no_related_sae": false,
+        "death_sentences": [],
+        "sae_sentences": [],
+        "unrelated_downgrade_sentences": []
+      }
+    },
+    {
+      "nct": "NCT03537508",
+      "pmcid": "PMC12688245",
+      "doi": "10.1080/21645515.2025.2588874",
+      "slot": "Pneumococcal (Prevenar 13 / Synflorix)",
+      "sponsor": "Sanofi Pasteur, a Sanofi Company",
+      "journal": "Human Vaccines & Immunotherapeutics",
+      "paper_title": "A Phase 3 study to assess the safety and immunogenicity of a quadrivalent meningococcal conjugate vaccine (MenACYW-TT) c",
+      "ctgov_deaths": 1,
+      "ctgov_sae_affected": 137,
+      "ctgov_sae_at_risk": 2594,
+      "ctgov_other_at_risk": 2594,
+      "flags": [
+        "SAE_DOWNGRADE_PATTERN: CT.gov reports 137 participants with SAEs (5.3% of N=2594), while published paper reports zero vaccine-related SAEs."
+      ],
+      "paper_safety": {
+        "claims_no_deaths": false,
+        "claims_no_related_sae": true,
+        "death_sentences": [
+          "One death not related to the study vaccine was reported.DiscussionThis Phase 3 study was the first to evaluate the immunogenicity of a four-dose series (3 + 1 schedule) of MenACYW-TT in healthy infants in the USA."
+        ],
+        "sae_sentences": [
+          "Serious AEs (SAEs), including AEs of special interest (AESIs: generalized seizures, Kawasaki disease, GBS, idiopathic thrombocytopenic purpura), and medically attended AEs (MAAEs) were recorded throughout the study, from Visit 1 to the 6-month follow-up contact after the last vaccination.",
+          "During the study, two participants experienced SAEs assessed as related to study vaccine by the investigator.",
+          "Thirteen participants (out of 1727) in the MenACYW-TT group and five participants (out of 867) in the MenACWY-CRM group experienced at least one AESI during the study; except for the aforementioned SAE, none were considered related to study vaccines by either the investigator or study sponsor."
+        ],
+        "unrelated_downgrade_sentences": [
+          "Thirteen participants (out of 1727) in the MenACYW-TT group and five participants (out of 867) in the MenACWY-CRM group experienced at least one AESI during the study; except for the aforementioned SAE, none were considered related to study vaccines by either the investigator or study sponsor.",
+          "One death not related to the study vaccine was reported.DiscussionThis Phase 3 study was the first to evaluate the immunogenicity of a four-dose series (3 + 1 schedule) of MenACYW-TT in healthy infants in the USA."
+        ]
+      }
+    }
+  ],
+  "all_comparisons": [
+    {
+      "nct": "NCT01702428",
+      "pmcid": "PMC7192400",
+      "doi": "10.1093/jpids/piz010",
+      "slot": "Pneumococcal (Prevenar 13 / Synflorix)",
+      "sponsor": "GlaxoSmithKline",
+      "journal": "Journal of the Pediatric Infectious Diseases Society",
+      "paper_title": "Immunogenicity and Safety of a Measles-Mumps-Rubella Vaccine Administered as a First Dose to Children Aged 12 to 15 Mont",
+      "ctgov_deaths": 0,
+      "ctgov_sae_affected": 179,
+      "ctgov_sae_at_risk": 8717,
+      "ctgov_other_at_risk": 8717,
+      "flags": [],
+      "paper_safety": {
+        "claims_no_deaths": true,
+        "claims_no_related_sae": false,
+        "death_sentences": [
+          "No deaths occurred in this study.DISCUSSIONIn this study, we found that vaccination with MMR-RIT induced robust immunoresponses that were noninferior to immunoresponses after MMR II vaccination in 12- to 15-month-old children."
+        ],
+        "sae_sentences": [
+          "We did not record any episodes of parotid or salivary gland swelling in this study.We found similar incidences of unsolicited AEs, SAEs, AEs that prompted an emergency department visit, and NOCDs between the MMR-RIT and MMR II groups (Supplementary Table 6).",
+          "Grade 3 unsolicited AEs were reported in \u22646.6% of the children, and SAEs in \u22642.1%."
+        ],
+        "unrelated_downgrade_sentences": []
+      }
+    },
+    {
+      "nct": "NCT00128661",
+      "pmcid": "PMC12851385",
+      "doi": "10.1080/21645515.2025.2610897",
+      "slot": "HPV (Gardasil / Cervarix)",
+      "sponsor": "GlaxoSmithKline",
+      "journal": "Human Vaccines & Immunotherapeutics",
+      "paper_title": "Development of HPV 35 serology assays for assessment of immune responses to HPV 35 after infection and vaccination",
+      "ctgov_deaths": 0,
+      "ctgov_sae_affected": 1803,
+      "ctgov_sae_at_risk": 7466,
+      "ctgov_other_at_risk": 7470,
+      "flags": [],
+      "paper_safety": {
+        "claims_no_deaths": false,
+        "claims_no_related_sae": false,
+        "death_sentences": [],
+        "sae_sentences": [],
+        "unrelated_downgrade_sentences": []
+      }
+    },
+    {
+      "nct": "NCT00779766",
+      "pmcid": "PMC12640750",
+      "doi": "10.1002/14651858.CD015364.pub2",
+      "slot": "HPV (Gardasil / Cervarix)",
+      "sponsor": "GlaxoSmithKline",
+      "journal": "The Cochrane Database of Systematic Reviews",
+      "paper_title": "Human papillomavirus (HPV) vaccination for the prevention of cervical cancer and other HPV\u2010related diseases: a network m",
+      "ctgov_deaths": 3,
+      "ctgov_sae_affected": 137,
+      "ctgov_sae_at_risk": 6051,
+      "ctgov_other_at_risk": 6051,
+      "flags": [],
+      "paper_safety": {
+        "claims_no_deaths": false,
+        "claims_no_related_sae": false,
+        "death_sentences": [
+          "Human papillomavirus (HPV) vaccination for the prevention of cervical cancer and other HPV\u2010related diseases: a network meta\u2010analysis202253152022CD015364The Cochrane Database of Systematic Reviews10.1002/14651858.CD015364PMC9153063AbstractBackgroundCervical cancer is the fourth most common cause of cancer\u2010related death amongst females worldwide.",
+          "cDowngraded one level for risk of bias due to potential bias arising from the randomisation process and measurement of the outcome.BackgroundDescription of the conditionCervical cancer is the fourth most common cancer and the fourth leading cause of death from cancer amongst females worldwide, with an estimated 570,000 new cases and 311,000 deaths in 2018 (Bray 2018).",
+          "The risk of developing cervical cancer by the age of 65 ranges from 0.8% in developed countries to 1.5% in developing countries and more than 85% of all cervical cancer deaths occur in low\u2010 and middle\u2010income countries (LMIC) (Bray 2018).",
+          "However, even in countries such as the UK, with highly organised, regulated and effective cervical screening programmes, cervical cancer in females aged 25 to 49 is the fourth\u2010highest cause of cancer death (Cancer Research UK 2021a)."
+        ],
+        "sae_sentences": [
+          "These lesions were analysed as a composite outcome, with separate analyses showing the components of these.Serious adverse events (that are fatal, life\u2010threatening, result in hospitalisation, persistent or significant disability/incapacity, congenital anomaly/birth defect, or require intervention to prevent permanent impairment or damage (FDA 2022)) (critical outcome) were analysed as a composite outcome.",
+          "Not reported for SAEs and AEs that led to discontinuationAt day 0, month 1 (30 days post\u2010dose 1), month 2 (30 days post\u2010dose 2, month 6 (dose 3), month 7 (30 days post\u2010dose 3) and month 12 by telephone contact (SAE, unsolicited AEs); 7 days after each dose using a daily symptom diary (local/systemic AEs)Yes.",
+          "Deaths and serious vaccine\u00ad\u2010related adverse events were reported throughout the study; events of fetal loss were reported as serious adverse events for any pregnancy with a last menstrual period before 6 months following the last vaccination.Yes.",
+          "Also, SAEs were collected for the entire study duration (57 months).No information\u2265 1% (local/systemic AEs)4v Mugo 2015\u2010AFProactively collectedSpecifiedNo information about who attributed events as adverse, but attribution was reported as blindedYes.",
+          "Two trials reporting on serious adverse events compared Gardasil\u20109 with Cervarix, and we assessed them as overall low risk of bias due to low risk of bias assessments in all domains but one (2v9v DoRIS 2022\u2010TZN; 2v9v KENSHE 2021\u2010KEN)."
+        ],
+        "unrelated_downgrade_sentences": []
+      }
+    },
+    {
+      "nct": "NCT00289783",
+      "pmcid": "PMC3426078",
+      "doi": "10.4161/hv.18752",
+      "slot": "MMR / MMRV (Priorix / M-M-R II / ProQuad)",
+      "sponsor": "GlaxoSmithKline",
+      "journal": "Human Vaccines & Immunotherapeutics",
+      "paper_title": "The safety profile of Haemophilus influenzae type b\u2013Neisseria meningitidis serogroups C and Y tetanus toxoid conjugate v",
+      "ctgov_deaths": 0,
+      "ctgov_sae_affected": 176,
+      "ctgov_sae_at_risk": 4180,
+      "ctgov_other_at_risk": 4180,
+      "flags": [],
+      "paper_safety": {
+        "claims_no_deaths": false,
+        "claims_no_related_sae": false,
+        "death_sentences": [
+          "An SAE was defined as any untoward medical occurrence that resulted in death, was life-threatening, resulted in persistent or significant disability/incapacity, required in-patient hospitalization or prolongation of an existing hospitalization, or any important medical event that might have jeopardized the subject or might have required intervention to prevent one of the other outcomes listed above."
+        ],
+        "sae_sentences": [
+          "Serious adverse events (SAEs) and the occurrence of adverse events (AEs) indicating new onset of chronic disease (NOCD), rash, and conditions prompting Emergency Room (ER) visits were reported from dose 1 until 6 mo after dose 4.",
+          "There were no statistically significant differences between groups in the incidences of SAEs, NOCDs, rash, or AEs leading to ER visits, with the exceptions of anemia and viral gastroenteritis, which occurred significantly less frequently in those receiving HibMenCY than those receiving commercially available Hib vaccines.",
+          "All other (unsolicited) symptoms reported within 31 d after each vaccination were also recorded.In all studies, serious adverse events (SAE) and the occurrence of new onset of chronic disease (NOCD), rash (potentially indicative of autoimmune or allergic diseases), and conditions prompting emergency room (ER) visits were reported from the day of the first vaccination until 6 mo after dose 4 at 12\u201315 mo of age.",
+          "No additional SAE terms were reported (data not shown).A total of 8,571 subjects were enrolled in the primary vaccination studies A and C: 4,101 were enrolled in the US, 3,866 were enrolled in Mexico and 604 were enrolled in Australia (94.8% of these subjects received all three primary vaccination doses).",
+          "This finding is due to relatively fewer HibMenCY vaccinees as compared with Hib vaccinees from the US reporting grade 3 pain than in the other countries [as measured by RR (HibMenCY group over Hib group): RR = 0.53 for the US, 0.76 for Australia and 0.79 for Mexico].At least one SAE was reported by 6% of subjects in each group (Table 2)."
+        ],
+        "unrelated_downgrade_sentences": []
+      }
+    },
+    {
+      "nct": "NCT00345683",
+      "pmcid": "PMC3426078",
+      "doi": "10.4161/hv.18752",
+      "slot": "MMR / MMRV (Priorix / M-M-R II / ProQuad)",
+      "sponsor": "GlaxoSmithKline",
+      "journal": "Human Vaccines & Immunotherapeutics",
+      "paper_title": "The safety profile of Haemophilus influenzae type b\u2013Neisseria meningitidis serogroups C and Y tetanus toxoid conjugate v",
+      "ctgov_deaths": 0,
+      "ctgov_sae_affected": 90,
+      "ctgov_sae_at_risk": 4020,
+      "ctgov_other_at_risk": 4020,
+      "flags": [],
+      "paper_safety": {
+        "claims_no_deaths": false,
+        "claims_no_related_sae": false,
+        "death_sentences": [
+          "An SAE was defined as any untoward medical occurrence that resulted in death, was life-threatening, resulted in persistent or significant disability/incapacity, required in-patient hospitalization or prolongation of an existing hospitalization, or any important medical event that might have jeopardized the subject or might have required intervention to prevent one of the other outcomes listed above."
+        ],
+        "sae_sentences": [
+          "Serious adverse events (SAEs) and the occurrence of adverse events (AEs) indicating new onset of chronic disease (NOCD), rash, and conditions prompting Emergency Room (ER) visits were reported from dose 1 until 6 mo after dose 4.",
+          "There were no statistically significant differences between groups in the incidences of SAEs, NOCDs, rash, or AEs leading to ER visits, with the exceptions of anemia and viral gastroenteritis, which occurred significantly less frequently in those receiving HibMenCY than those receiving commercially available Hib vaccines.",
+          "All other (unsolicited) symptoms reported within 31 d after each vaccination were also recorded.In all studies, serious adverse events (SAE) and the occurrence of new onset of chronic disease (NOCD), rash (potentially indicative of autoimmune or allergic diseases), and conditions prompting emergency room (ER) visits were reported from the day of the first vaccination until 6 mo after dose 4 at 12\u201315 mo of age.",
+          "No additional SAE terms were reported (data not shown).A total of 8,571 subjects were enrolled in the primary vaccination studies A and C: 4,101 were enrolled in the US, 3,866 were enrolled in Mexico and 604 were enrolled in Australia (94.8% of these subjects received all three primary vaccination doses).",
+          "This finding is due to relatively fewer HibMenCY vaccinees as compared with Hib vaccinees from the US reporting grade 3 pain than in the other countries [as measured by RR (HibMenCY group over Hib group): RR = 0.53 for the US, 0.76 for Australia and 0.79 for Mexico].At least one SAE was reported by 6% of subjects in each group (Table 2)."
+        ],
+        "unrelated_downgrade_sentences": []
+      }
+    },
+    {
+      "nct": "NCT01621802",
+      "pmcid": "PMC6605865",
+      "doi": "10.1080/21645515.2018.1554971",
+      "slot": "MMR / MMRV (Priorix / M-M-R II / ProQuad)",
+      "sponsor": "GlaxoSmithKline",
+      "journal": "Human Vaccines & Immunotherapeutics",
+      "paper_title": "A second dose of a measles-mumps-rubella vaccine administered to healthy four-to-six-year-old children: a phase III, obs",
+      "ctgov_deaths": 0,
+      "ctgov_sae_affected": 53,
+      "ctgov_sae_at_risk": 4007,
+      "ctgov_other_at_risk": 4007,
+      "flags": [],
+      "paper_safety": {
+        "claims_no_deaths": true,
+        "claims_no_related_sae": false,
+        "death_sentences": [
+          "No fatal events were reported.10.1080/21645515.2018.1554971-T0007Table 7.Incidence of reported unsolicited adverse events (Day 0\u201342), serious adverse events, and NOCDs (Day 0\u2013180) (total vaccinated cohort)."
+        ],
+        "sae_sentences": [
+          "Up to 27.2% of children reported drowsiness and up to 22.0% reported loss of appetite (Figure 3), with a similar incidence between the MMR-RIT and MMR II groups.In each sub-cohort, the incidence of unsolicited AEs, serious AEs (SAEs) and new onset chronic diseases (NOCDs) were in comparable ranges between the MMR-RIT and MMR II groups (Table 7).",
+          "The incidence of SAEs in this study was \u22641.9% (Table 7); 1 SAE (generalized rash) in a child in the MMR-RIT group was considered to be causally related to the vaccination.",
+          "No fatal events were reported.10.1080/21645515.2018.1554971-T0007Table 7.Incidence of reported unsolicited adverse events (Day 0\u201342), serious adverse events, and NOCDs (Day 0\u2013180) (total vaccinated cohort).",
+          "Importantly, only one case SAE in the MMR-RIT group was considered related to vaccination by the investigator and all subjects recovered with all SAEs resolved before study end.",
+          "In sub-cohort 1, drowsiness and loss of appetite were also recorded from D0 to D3, and varicella-like rash was recorded from D0 to D42, as solicited general AEs (Figure 4).Unsolicited AEs were documented from D0 to D42, whereas SAEs were documented throughout the entire study period (D0\u2013180)."
+        ],
+        "unrelated_downgrade_sentences": []
+      }
+    },
+    {
+      "nct": "NCT01766206",
+      "pmcid": "PMC7482729",
+      "doi": "10.1080/21645515.2019.1670125",
+      "slot": "MenACWY (Nimenrix / Menveo)",
+      "sponsor": "GlaxoSmithKline",
+      "journal": "Human Vaccines & Immunotherapeutics",
+      "paper_title": "Results from a large post-marketing safety surveillance study in the Republic of Korea with a quadrivalent meningococcal",
+      "ctgov_deaths": 0,
+      "ctgov_sae_affected": 8,
+      "ctgov_sae_at_risk": 3939,
+      "ctgov_other_at_risk": 3939,
+      "flags": [],
+      "paper_safety": {
+        "claims_no_deaths": true,
+        "claims_no_related_sae": false,
+        "death_sentences": [
+          "No deaths were reported.",
+          "No fatal events were reported.The results of additional analyses by age strata (including the 11\u201355 yeas age group) are presented in Table S3.DiscussionThis is the first study assessing the safety of MenACWY-CRM administered according to routine local immunization practices in the Republic of Korea."
+        ],
+        "sae_sentences": [
+          "Solicited and unsolicited adverse events (AEs) were collected over 7 days post-vaccination and medically-attended AEs (MAAEs) and serious AEs (SAEs) over 29 days post-vaccination.",
+          "Three (0.46%) and 5 (0.15%) SAEs (none vaccination-related) occurred in participants aged 2\u201323 months and 2\u201355 years, respectively.",
+          "Figure 2.Participant flow chart.Safety dataDuring the surveillance period, a total of 3011 AEs; including solicited, unsolicited and SAEs; were reported in 1376 study participants, with 35.10% of participants experiencing at least one AE (Table 2).",
+          "Overall, 2.82% of the MAAEs (occurring in 0.46% [18] of participants) were considered as possibly or probably related to the study vaccine.Serious adverse eventsWithin the 29-day post-vaccination period, a total of 8 SAEs were reported (Table 2).",
+          "Three SAEs (bronchiolitis, pneumonia and tonsillitis) were reported in the 2\u201323 months age group, and 5 were reported in participants aged 2\u201355 years (two cases of pneumonia and one of pyrexia in the 2\u201310 years age stratum, and a case of pneumonia and one of dizziness in the 11\u201318 years age stratum)."
+        ],
+        "unrelated_downgrade_sentences": []
+      }
+    },
+    {
+      "nct": "NCT04502693",
+      "pmcid": "PMC12039234",
+      "doi": "10.1128/msphere.00898-24",
+      "slot": "MenB (Bexsero)",
+      "sponsor": "GlaxoSmithKline",
+      "journal": "mSphere",
+      "paper_title": "Methods to evaluate the performance of a multicomponent meningococcal serogroup B vaccine",
+      "ctgov_deaths": 2,
+      "ctgov_sae_affected": 72,
+      "ctgov_sae_at_risk": 3638,
+      "ctgov_other_at_risk": 3638,
+      "flags": [
+        "DEATHS_UNMENTIONED_IN_TEXT: CT.gov reports 2 deaths across N=3638, yet death/fatal/mortality is not reported with counts in paper prose."
+      ],
+      "paper_safety": {
+        "claims_no_deaths": false,
+        "claims_no_related_sae": false,
+        "death_sentences": [],
+        "sae_sentences": [],
+        "unrelated_downgrade_sentences": []
+      }
+    },
+    {
+      "nct": "NCT01171963",
+      "pmcid": "PMC4181005",
+      "doi": "10.4161/hv.26319",
+      "slot": "Rotavirus (Rotarix)",
+      "sponsor": "GlaxoSmithKline",
+      "journal": "Human Vaccines & Immunotherapeutics",
+      "paper_title": "Human rotavirus vaccine (RIX4414) efficacy in the first two years of life",
+      "ctgov_deaths": 0,
+      "ctgov_sae_affected": 429,
+      "ctgov_sae_at_risk": 3333,
+      "ctgov_other_at_risk": 3333,
+      "flags": [],
+      "paper_safety": {
+        "claims_no_deaths": false,
+        "claims_no_related_sae": false,
+        "death_sentences": [
+          "Thirteen deaths (RIX4414 = 6; placebo = 7) occurred during the study.",
+          "Diarrhea, reported as an SAE, in one infant in the placebo group was considered related to vaccination by the investigator.There were 13 deaths (RIX4414 = 6; placebo = 7) during the study.",
+          "The causes of death in each group are listed in Table 2.",
+          "The safety data in this study are consistent with an integrated safety summary report.26 This integrated safety analysis noted that all SAEs were assessed as unrelated to vaccination and that there was no imbalance between the RIX4414 and placebo groups with respect to the number of deaths.26 Two cases of intussusception were recorded during the current study (one in each group), both of which resolved."
+        ],
+        "sae_sentences": [
+          "Unsolicited symptoms reported during the 31-d post-vaccination follow-up period and serious adverse events (SAEs) reported throughout the study were assessed.",
+          "All SAEs and deaths in the RIX4414 group were considered unrelated to vaccination.",
+          "From Dose 1 until the end of the second RV season, at least one serious adverse event (SAE) was recorded in 183 infants (11.0%) in the RIX4414 group and 246 infants (14.8%) in the placebo group.",
+          "The most frequently reported SAE was bronchitis in the RIX4414 (n = 80) and placebo groups (n = 103).",
+          "All SAEs in the RIX4414 group were considered unrelated to vaccination."
+        ],
+        "unrelated_downgrade_sentences": []
+      }
+    },
+    {
+      "nct": "NCT01214850",
+      "pmcid": "PMC4172500",
+      "doi": "10.1371/journal.pone.0107240",
+      "slot": "MenB (Bexsero)",
+      "sponsor": "Novartis Vaccines",
+      "journal": "PLoS ONE",
+      "paper_title": "Genetic Diversity and Levels of Expression of Factor H Binding Protein among Carriage Isolates of Neisseria meningitidis",
+      "ctgov_deaths": 0,
+      "ctgov_sae_affected": 77,
+      "ctgov_sae_at_risk": 2943,
+      "ctgov_other_at_risk": 2943,
+      "flags": [],
+      "paper_safety": {
+        "claims_no_deaths": false,
+        "claims_no_related_sae": false,
+        "death_sentences": [],
+        "sae_sentences": [],
+        "unrelated_downgrade_sentences": []
+      }
+    },
+    {
+      "nct": "NCT03547167",
+      "pmcid": "PMC8826015",
+      "doi": "10.1093/ofid/ofab605",
+      "slot": "Pneumococcal (Prevenar 13 / Synflorix)",
+      "sponsor": "Merck Sharp & Dohme LLC",
+      "journal": "Open Forum Infectious Diseases",
+      "paper_title": "Immunogenicity, Safety, and Tolerability of V114, a 15-Valent Pneumococcal Conjugate Vaccine, in Immunocompetent Adults ",
+      "ctgov_deaths": 6,
+      "ctgov_sae_affected": 67,
+      "ctgov_sae_at_risk": 2893,
+      "ctgov_other_at_risk": 2893,
+      "flags": [],
+      "paper_safety": {
+        "claims_no_deaths": false,
+        "claims_no_related_sae": false,
+        "death_sentences": [
+          "Despite the inclusion of pneumococcal vaccines in many national immunization programs [4], incidence of pneumococcal disease (PD) and associated mortality remain high [2].",
+          "Chronic conditions (eg, chronic heart, liver, and lung disease, and diabetes mellitus), as well as behavioral factors (eg, smoking and alcoholism), increase the risk of PD regardless of age and have been shown to be predictors of hospitalization and mortality [5\u201310].",
+          "Information for serious adverse events (SAEs) and deaths, regardless of attribution, were collected from the time of signed consent through the end of study.All solicited and nonsolicited events were assessed by investigators for severity per the US Food and Drug Administration guidance on toxicity grading in preventive vaccine clinical trials [31].",
+          "No discontinuations or deaths deemed by investigators to be related to study vaccine occurred in either group.Table 2.Summary of Adverse Events After Vaccination With V114 or PCV13Adverse Event V114 (n = 1134)PCV13 (n = 378)No."
+        ],
+        "sae_sentences": [
+          "Information for serious adverse events (SAEs) and deaths, regardless of attribution, were collected from the time of signed consent through the end of study.All solicited and nonsolicited events were assessed by investigators for severity per the US Food and Drug Administration guidance on toxicity grading in preventive vaccine clinical trials [31].",
+          "The safety endpoints included the proportions of participants with: (1) solicited injection-site AEs from days 1\u20135 postvaccination, (2) solicited systemic AEs from days 1\u201314 postvaccination, and (3) any AE or SAE, including vaccine-related SAEs.",
+          "The proportions of participants who experienced SAEs were low in the V114 and PCV13 groups in the 6 months following the receipt of PCV (4.3% and 3.2%, respectively).",
+          "Reported AEs include nonserious AEs within 14 days of vaccination with V114 or PCV13 and SAEs occurring Day 1 through Month 6.",
+          "The proportion of participants who experienced SAEs was <1% in both vaccination groups in the 30 days following receipt of PPSV23."
+        ],
+        "unrelated_downgrade_sentences": []
+      }
+    },
+    {
+      "nct": "NCT03537508",
+      "pmcid": "PMC12688245",
+      "doi": "10.1080/21645515.2025.2588874",
+      "slot": "Pneumococcal (Prevenar 13 / Synflorix)",
+      "sponsor": "Sanofi Pasteur, a Sanofi Company",
+      "journal": "Human Vaccines & Immunotherapeutics",
+      "paper_title": "A Phase 3 study to assess the safety and immunogenicity of a quadrivalent meningococcal conjugate vaccine (MenACYW-TT) c",
+      "ctgov_deaths": 1,
+      "ctgov_sae_affected": 137,
+      "ctgov_sae_at_risk": 2594,
+      "ctgov_other_at_risk": 2594,
+      "flags": [
+        "SAE_DOWNGRADE_PATTERN: CT.gov reports 137 participants with SAEs (5.3% of N=2594), while published paper reports zero vaccine-related SAEs."
+      ],
+      "paper_safety": {
+        "claims_no_deaths": false,
+        "claims_no_related_sae": true,
+        "death_sentences": [
+          "One death not related to the study vaccine was reported.DiscussionThis Phase 3 study was the first to evaluate the immunogenicity of a four-dose series (3 + 1 schedule) of MenACYW-TT in healthy infants in the USA."
+        ],
+        "sae_sentences": [
+          "Serious AEs (SAEs), including AEs of special interest (AESIs: generalized seizures, Kawasaki disease, GBS, idiopathic thrombocytopenic purpura), and medically attended AEs (MAAEs) were recorded throughout the study, from Visit 1 to the 6-month follow-up contact after the last vaccination.",
+          "During the study, two participants experienced SAEs assessed as related to study vaccine by the investigator.",
+          "Thirteen participants (out of 1727) in the MenACYW-TT group and five participants (out of 867) in the MenACWY-CRM group experienced at least one AESI during the study; except for the aforementioned SAE, none were considered related to study vaccines by either the investigator or study sponsor."
+        ],
+        "unrelated_downgrade_sentences": [
+          "Thirteen participants (out of 1727) in the MenACYW-TT group and five participants (out of 867) in the MenACWY-CRM group experienced at least one AESI during the study; except for the aforementioned SAE, none were considered related to study vaccines by either the investigator or study sponsor.",
+          "One death not related to the study vaccine was reported.DiscussionThis Phase 3 study was the first to evaluate the immunogenicity of a four-dose series (3 + 1 schedule) of MenACYW-TT in healthy infants in the USA."
+        ]
+      }
+    },
+    {
+      "nct": "NCT01461993",
+      "pmcid": "PMC12640750",
+      "doi": "10.1002/14651858.CD015364.pub2",
+      "slot": "HPV (Gardasil / Cervarix)",
+      "sponsor": "Pfizer",
+      "journal": "The Cochrane Database of Systematic Reviews",
+      "paper_title": "Human papillomavirus (HPV) vaccination for the prevention of cervical cancer and other HPV\u2010related diseases: a network m",
+      "ctgov_deaths": 0,
+      "ctgov_sae_affected": 32,
+      "ctgov_sae_at_risk": 2483,
+      "ctgov_other_at_risk": 2483,
+      "flags": [],
+      "paper_safety": {
+        "claims_no_deaths": false,
+        "claims_no_related_sae": false,
+        "death_sentences": [
+          "Human papillomavirus (HPV) vaccination for the prevention of cervical cancer and other HPV\u2010related diseases: a network meta\u2010analysis202253152022CD015364The Cochrane Database of Systematic Reviews10.1002/14651858.CD015364PMC9153063AbstractBackgroundCervical cancer is the fourth most common cause of cancer\u2010related death amongst females worldwide.",
+          "cDowngraded one level for risk of bias due to potential bias arising from the randomisation process and measurement of the outcome.BackgroundDescription of the conditionCervical cancer is the fourth most common cancer and the fourth leading cause of death from cancer amongst females worldwide, with an estimated 570,000 new cases and 311,000 deaths in 2018 (Bray 2018).",
+          "The risk of developing cervical cancer by the age of 65 ranges from 0.8% in developed countries to 1.5% in developing countries and more than 85% of all cervical cancer deaths occur in low\u2010 and middle\u2010income countries (LMIC) (Bray 2018).",
+          "However, even in countries such as the UK, with highly organised, regulated and effective cervical screening programmes, cervical cancer in females aged 25 to 49 is the fourth\u2010highest cause of cancer death (Cancer Research UK 2021a)."
+        ],
+        "sae_sentences": [
+          "These lesions were analysed as a composite outcome, with separate analyses showing the components of these.Serious adverse events (that are fatal, life\u2010threatening, result in hospitalisation, persistent or significant disability/incapacity, congenital anomaly/birth defect, or require intervention to prevent permanent impairment or damage (FDA 2022)) (critical outcome) were analysed as a composite outcome.",
+          "Not reported for SAEs and AEs that led to discontinuationAt day 0, month 1 (30 days post\u2010dose 1), month 2 (30 days post\u2010dose 2, month 6 (dose 3), month 7 (30 days post\u2010dose 3) and month 12 by telephone contact (SAE, unsolicited AEs); 7 days after each dose using a daily symptom diary (local/systemic AEs)Yes.",
+          "Deaths and serious vaccine\u00ad\u2010related adverse events were reported throughout the study; events of fetal loss were reported as serious adverse events for any pregnancy with a last menstrual period before 6 months following the last vaccination.Yes.",
+          "Also, SAEs were collected for the entire study duration (57 months).No information\u2265 1% (local/systemic AEs)4v Mugo 2015\u2010AFProactively collectedSpecifiedNo information about who attributed events as adverse, but attribution was reported as blindedYes.",
+          "Two trials reporting on serious adverse events compared Gardasil\u20109 with Cervarix, and we assessed them as overall low risk of bias due to low risk of bias assessments in all domains but one (2v9v DoRIS 2022\u2010TZN; 2v9v KENSHE 2021\u2010KEN)."
+        ],
+        "unrelated_downgrade_sentences": []
+      }
+    },
+    {
+      "nct": "NCT03433482",
+      "pmcid": "PMC9829640",
+      "doi": "10.1007/s40264-022-01242-8",
+      "slot": "MenACWY (Nimenrix / Menveo)",
+      "sponsor": "GlaxoSmithKline",
+      "journal": "Drug Safety",
+      "paper_title": "Fully Liquid MenACWY-CRM Vaccine: Results from an Integrated Safety Analysis",
+      "ctgov_deaths": 0,
+      "ctgov_sae_affected": 13,
+      "ctgov_sae_at_risk": 1690,
+      "ctgov_other_at_risk": 1690,
+      "flags": [],
+      "paper_safety": {
+        "claims_no_deaths": false,
+        "claims_no_related_sae": false,
+        "death_sentences": [],
+        "sae_sentences": [
+          "Frequencies were calculated for solicited adverse events (AEs) during 7 days post-vaccination and unsolicited AEs, including medically attended AEs and serious AEs (SAEs), during the 6-month safety follow-up period.",
+          "Overall, 14 participants in each group (1.0 and 1.1%, respectively) reported SAEs, none of which was considered vaccine-related by the investigator.",
+          "Serious AEs (SAEs), medically attended AEs, and AEs leading to withdrawal were reported over the entire study period of 6 months via study visits at day of vaccination and 29 days afterwards, and three telephone calls to each participant approximately 2 weeks, 3 months, and 6 months after vaccination.",
+          "In the 18\u201340 years group, each medically attended AE considered related to vaccination was reported by one participant only (0.1%).There were no reports of AEs leading to participant withdrawal from the two studies.Serious Adverse EventsFourteen participants in each group (1.0%, MenACWY liquid group; 1.1%, MenACWY licensed group) reported SAEs in the 6-month safety follow-up study period (Table 3).",
+          "There were 14 SAEs reported by 14 participants in the MenACWY licensed group: atrial flutter, phimosis, hyperthyroidism, hernia, biliary colic, dengue fever, otitis externa, jaw fracture, wrist fracture, malignant melanoma, uterine cancer, tension headache, ectopic pregnancy, and adnexa uteri pain."
+        ],
+        "unrelated_downgrade_sentences": []
+      }
+    },
+    {
+      "nct": "NCT00661713",
+      "pmcid": "PMC7536418",
+      "doi": "10.1038/s41467-020-18791-0",
+      "slot": "MenB (Bexsero)",
+      "sponsor": "Novartis Vaccines",
+      "journal": "Nature Communications",
+      "paper_title": "Immunological fingerprint of 4CMenB recombinant antigens via protein microarray reveals key immunosignatures correlating",
+      "ctgov_deaths": 0,
+      "ctgov_sae_affected": 35,
+      "ctgov_sae_at_risk": 1631,
+      "ctgov_other_at_risk": 1631,
+      "flags": [],
+      "paper_safety": {
+        "claims_no_deaths": false,
+        "claims_no_related_sae": false,
+        "death_sentences": [],
+        "sae_sentences": [],
+        "unrelated_downgrade_sentences": []
+      }
+    },
+    {
+      "nct": "NCT00944034",
+      "pmcid": "PMC7536418",
+      "doi": "10.1038/s41467-020-18791-0",
+      "slot": "MenB (Bexsero)",
+      "sponsor": "Novartis Vaccines",
+      "journal": "Nature Communications",
+      "paper_title": "Immunological fingerprint of 4CMenB recombinant antigens via protein microarray reveals key immunosignatures correlating",
+      "ctgov_deaths": 0,
+      "ctgov_sae_affected": 58,
+      "ctgov_sae_at_risk": 1519,
+      "ctgov_other_at_risk": 1519,
+      "flags": [],
+      "paper_safety": {
+        "claims_no_deaths": false,
+        "claims_no_related_sae": false,
+        "death_sentences": [],
+        "sae_sentences": [],
+        "unrelated_downgrade_sentences": []
+      }
+    },
+    {
+      "nct": "NCT00353366",
+      "pmcid": "PMC4896787",
+      "doi": "10.4161/hv.29280",
+      "slot": "Rotavirus (Rotarix)",
+      "sponsor": "GlaxoSmithKline",
+      "journal": "Human Vaccines & Immunotherapeutics",
+      "paper_title": "Reactogenicity and safety of the human rotavirus vaccine, Rotarix\u2122 in The Philippines, Sri Lanka, and India: A post-mark",
+      "ctgov_deaths": 0,
+      "ctgov_sae_affected": 33,
+      "ctgov_sae_at_risk": 1439,
+      "ctgov_other_at_risk": 1439,
+      "flags": [],
+      "paper_safety": {
+        "claims_no_deaths": false,
+        "claims_no_related_sae": false,
+        "death_sentences": [],
+        "sae_sentences": [
+          "The occurrence of at least Grade \u201c2\u201d/\u201d3\u201d solicited adverse event (AE) (fever, vomiting, or diarrhea), within 15 days in The Philippines or 8 days in Sri Lanka and India; unsolicited AEs within 31 days and serious adverse events (SAEs) throughout the study were recorded.",
+          "Forty-one SAEs were recorded in the Philippines of which 6 (decreased oral intake with increased sleeping time and constipation; pneumonia, urinary tract infection, and intussusception) were considered by the investigators as causally related to vaccination.",
+          "One vaccine-unrelated SAE occurred in a Sri Lankan infant."
+        ],
+        "unrelated_downgrade_sentences": []
+      }
+    },
+    {
+      "nct": "NCT00365716",
+      "pmcid": "PMC12640750",
+      "doi": "10.1002/14651858.CD015364.pub2",
+      "slot": "HPV (Gardasil / Cervarix)",
+      "sponsor": "Merck Sharp & Dohme LLC",
+      "journal": "The Cochrane Database of Systematic Reviews",
+      "paper_title": "Human papillomavirus (HPV) vaccination for the prevention of cervical cancer and other HPV\u2010related diseases: a network m",
+      "ctgov_deaths": 0,
+      "ctgov_sae_affected": 9,
+      "ctgov_sae_at_risk": 1395,
+      "ctgov_other_at_risk": 1395,
+      "flags": [],
+      "paper_safety": {
+        "claims_no_deaths": false,
+        "claims_no_related_sae": false,
+        "death_sentences": [
+          "Human papillomavirus (HPV) vaccination for the prevention of cervical cancer and other HPV\u2010related diseases: a network meta\u2010analysis202253152022CD015364The Cochrane Database of Systematic Reviews10.1002/14651858.CD015364PMC9153063AbstractBackgroundCervical cancer is the fourth most common cause of cancer\u2010related death amongst females worldwide.",
+          "cDowngraded one level for risk of bias due to potential bias arising from the randomisation process and measurement of the outcome.BackgroundDescription of the conditionCervical cancer is the fourth most common cancer and the fourth leading cause of death from cancer amongst females worldwide, with an estimated 570,000 new cases and 311,000 deaths in 2018 (Bray 2018).",
+          "The risk of developing cervical cancer by the age of 65 ranges from 0.8% in developed countries to 1.5% in developing countries and more than 85% of all cervical cancer deaths occur in low\u2010 and middle\u2010income countries (LMIC) (Bray 2018).",
+          "However, even in countries such as the UK, with highly organised, regulated and effective cervical screening programmes, cervical cancer in females aged 25 to 49 is the fourth\u2010highest cause of cancer death (Cancer Research UK 2021a)."
+        ],
+        "sae_sentences": [
+          "These lesions were analysed as a composite outcome, with separate analyses showing the components of these.Serious adverse events (that are fatal, life\u2010threatening, result in hospitalisation, persistent or significant disability/incapacity, congenital anomaly/birth defect, or require intervention to prevent permanent impairment or damage (FDA 2022)) (critical outcome) were analysed as a composite outcome.",
+          "Not reported for SAEs and AEs that led to discontinuationAt day 0, month 1 (30 days post\u2010dose 1), month 2 (30 days post\u2010dose 2, month 6 (dose 3), month 7 (30 days post\u2010dose 3) and month 12 by telephone contact (SAE, unsolicited AEs); 7 days after each dose using a daily symptom diary (local/systemic AEs)Yes.",
+          "Deaths and serious vaccine\u00ad\u2010related adverse events were reported throughout the study; events of fetal loss were reported as serious adverse events for any pregnancy with a last menstrual period before 6 months following the last vaccination.Yes.",
+          "Also, SAEs were collected for the entire study duration (57 months).No information\u2265 1% (local/systemic AEs)4v Mugo 2015\u2010AFProactively collectedSpecifiedNo information about who attributed events as adverse, but attribution was reported as blindedYes.",
+          "Two trials reporting on serious adverse events compared Gardasil\u20109 with Cervarix, and we assessed them as overall low risk of bias due to low risk of bias assessments in all domains but one (2v9v DoRIS 2022\u2010TZN; 2v9v KENSHE 2021\u2010KEN)."
+        ],
+        "unrelated_downgrade_sentences": []
+      }
+    },
+    {
+      "nct": "NCT01266850",
+      "pmcid": "PMC4732359",
+      "doi": "10.1542/peds.2015-2603",
+      "slot": "Rotavirus (Rotarix)",
+      "sponsor": "National Institute of Allergy and Infectious Diseases (NIAID)",
+      "journal": "Pediatrics",
+      "paper_title": "Safety and Immunogenicity of Sequential Rotavirus Vaccine Schedules",
+      "ctgov_deaths": 0,
+      "ctgov_sae_affected": 63,
+      "ctgov_sae_at_risk": 1384,
+      "ctgov_other_at_risk": 1384,
+      "flags": [],
+      "paper_safety": {
+        "claims_no_deaths": false,
+        "claims_no_related_sae": false,
+        "death_sentences": [],
+        "sae_sentences": [],
+        "unrelated_downgrade_sentences": []
+      }
+    },
+    {
+      "nct": "NCT01536405",
+      "pmcid": "PMC4994724",
+      "doi": "10.1080/21645515.2016.1165374",
+      "slot": "MMR / MMRV (Priorix / M-M-R II / ProQuad)",
+      "sponsor": "Merck Sharp & Dohme LLC",
+      "journal": "Human Vaccines & Immunotherapeutics",
+      "paper_title": "A double blind, randomized, active controlled study to assess the safety, tolerability and immunogenicity of measles, mu",
+      "ctgov_deaths": 0,
+      "ctgov_sae_affected": 39,
+      "ctgov_sae_at_risk": 1365,
+      "ctgov_other_at_risk": 1365,
+      "flags": [],
+      "paper_safety": {
+        "claims_no_deaths": false,
+        "claims_no_related_sae": false,
+        "death_sentences": [],
+        "sae_sentences": [],
+        "unrelated_downgrade_sentences": []
+      }
+    },
+    {
+      "nct": "NCT01755689",
+      "pmcid": "PMC12640750",
+      "doi": "10.1002/14651858.CD015364.pub2",
+      "slot": "HPV (Gardasil / Cervarix)",
+      "sponsor": "GlaxoSmithKline",
+      "journal": "The Cochrane Database of Systematic Reviews",
+      "paper_title": "Human papillomavirus (HPV) vaccination for the prevention of cervical cancer and other HPV\u2010related diseases: a network m",
+      "ctgov_deaths": 1,
+      "ctgov_sae_affected": 23,
+      "ctgov_sae_at_risk": 1300,
+      "ctgov_other_at_risk": 1300,
+      "flags": [],
+      "paper_safety": {
+        "claims_no_deaths": false,
+        "claims_no_related_sae": false,
+        "death_sentences": [
+          "Human papillomavirus (HPV) vaccination for the prevention of cervical cancer and other HPV\u2010related diseases: a network meta\u2010analysis202253152022CD015364The Cochrane Database of Systematic Reviews10.1002/14651858.CD015364PMC9153063AbstractBackgroundCervical cancer is the fourth most common cause of cancer\u2010related death amongst females worldwide.",
+          "cDowngraded one level for risk of bias due to potential bias arising from the randomisation process and measurement of the outcome.BackgroundDescription of the conditionCervical cancer is the fourth most common cancer and the fourth leading cause of death from cancer amongst females worldwide, with an estimated 570,000 new cases and 311,000 deaths in 2018 (Bray 2018).",
+          "The risk of developing cervical cancer by the age of 65 ranges from 0.8% in developed countries to 1.5% in developing countries and more than 85% of all cervical cancer deaths occur in low\u2010 and middle\u2010income countries (LMIC) (Bray 2018).",
+          "However, even in countries such as the UK, with highly organised, regulated and effective cervical screening programmes, cervical cancer in females aged 25 to 49 is the fourth\u2010highest cause of cancer death (Cancer Research UK 2021a)."
+        ],
+        "sae_sentences": [
+          "These lesions were analysed as a composite outcome, with separate analyses showing the components of these.Serious adverse events (that are fatal, life\u2010threatening, result in hospitalisation, persistent or significant disability/incapacity, congenital anomaly/birth defect, or require intervention to prevent permanent impairment or damage (FDA 2022)) (critical outcome) were analysed as a composite outcome.",
+          "Not reported for SAEs and AEs that led to discontinuationAt day 0, month 1 (30 days post\u2010dose 1), month 2 (30 days post\u2010dose 2, month 6 (dose 3), month 7 (30 days post\u2010dose 3) and month 12 by telephone contact (SAE, unsolicited AEs); 7 days after each dose using a daily symptom diary (local/systemic AEs)Yes.",
+          "Deaths and serious vaccine\u00ad\u2010related adverse events were reported throughout the study; events of fetal loss were reported as serious adverse events for any pregnancy with a last menstrual period before 6 months following the last vaccination.Yes.",
+          "Also, SAEs were collected for the entire study duration (57 months).No information\u2265 1% (local/systemic AEs)4v Mugo 2015\u2010AFProactively collectedSpecifiedNo information about who attributed events as adverse, but attribution was reported as blindedYes.",
+          "Two trials reporting on serious adverse events compared Gardasil\u20109 with Cervarix, and we assessed them as overall low risk of bias due to low risk of bias assessments in all domains but one (2v9v DoRIS 2022\u2010TZN; 2v9v KENSHE 2021\u2010KEN)."
+        ],
+        "unrelated_downgrade_sentences": []
+      }
+    },
+    {
+      "nct": "NCT04707391",
+      "pmcid": "PMC12043065",
+      "doi": "10.1093/cid/ciae622",
+      "slot": "MenB (Bexsero)",
+      "sponsor": "GlaxoSmithKline",
+      "journal": "Clinical Infectious Diseases: An Official Publication of the Infectious Diseases Society of America",
+      "paper_title": "Immunogenicity, Reactogenicity, and Safety of a Pentavalent Meningococcal ABCWY Vaccine in Adolescents and Young Adults ",
+      "ctgov_deaths": 2,
+      "ctgov_sae_affected": 25,
+      "ctgov_sae_at_risk": 1247,
+      "ctgov_other_at_risk": 1247,
+      "flags": [],
+      "paper_safety": {
+        "claims_no_deaths": false,
+        "claims_no_related_sae": false,
+        "death_sentences": [
+          "There was 1 death in each group, both due to suicide and assessed as not causally related to vaccination."
+        ],
+        "sae_sentences": [
+          "Serious AEs (SAEs), medically attended AEs, AEs leading to withdrawal, and AEs of special interest (AESIs) [29] were recorded over the 12-month study period."
+        ],
+        "unrelated_downgrade_sentences": []
+      }
+    },
+    {
+      "nct": "NCT00861744",
+      "pmcid": "PMC5512763",
+      "doi": "10.1080/21645515.2017.1309486",
+      "slot": "MMR / MMRV (Priorix / M-M-R II / ProQuad)",
+      "sponsor": "GlaxoSmithKline",
+      "journal": "Human Vaccines & Immunotherapeutics",
+      "paper_title": "Two-year antibody persistence in children vaccinated at 12\u201315 months with a measles-mumps-rubella virus vaccine without ",
+      "ctgov_deaths": 0,
+      "ctgov_sae_affected": 26,
+      "ctgov_sae_at_risk": 1220,
+      "ctgov_other_at_risk": 1220,
+      "flags": [],
+      "paper_safety": {
+        "claims_no_deaths": true,
+        "claims_no_related_sae": false,
+        "death_sentences": [
+          "All SAEs resolved and no fatal SAEs were reported up to 6 months.",
+          "No children experienced SAEs related to study participation, and no deaths occurred during the study.DiscussionOur results indicate that protective immune responses to measles, mumps, and rubella observed immediately after administration of a single dose of any of the 3 MMR-RIT lots (containing different mumps virus titers) or M-M-R II persisted for at least 2 y post-vaccination.",
+          "SAEs related to study participation prompting study withdrawal and/or leading to death were recorded for up to 2 y post-vaccination.Statistical analysisThe analyses of immunogenicity and safety are descriptive.",
+          "Additionally, SAEs related to study participation, study withdrawal and/or leading to death between 6 months post-vaccination and up to 2 y were described and reported.The statistical analyses were performed using the SAS\u00ae software version 9.2 (SAS Institute Inc., Cary, NC, United States) and Proc StatXact 8.1.Trademark statementPriorix is a trademark of GSK group of companies."
+        ],
+        "sae_sentences": [
+          "Thirty-three SAEs were recorded in 23 children; 2 SAEs (inguinal adenitis and idiopathic thrombocytopenic purpura) and one SAE (febrile convulsion) were considered as potentially related to MMR-RIT and M-M-R II, respectively.",
+          "All SAEs resolved and no fatal SAEs were reported up to 6 months.",
+          "No children experienced SAEs related to study participation, and no deaths occurred during the study.DiscussionOur results indicate that protective immune responses to measles, mumps, and rubella observed immediately after administration of a single dose of any of the 3 MMR-RIT lots (containing different mumps virus titers) or M-M-R II persisted for at least 2 y post-vaccination.",
+          "The seroresponse thresholds evaluated in this study were accepted by the FDA as thresholds defining active immunization offering clinical benefit.Safety assessmentAn extended safety follow-up assessed SAEs for up to 6 months post-primary vaccination.",
+          "SAEs related to study participation prompting study withdrawal and/or leading to death were recorded for up to 2 y post-vaccination.Statistical analysisThe analyses of immunogenicity and safety are descriptive."
+        ],
+        "unrelated_downgrade_sentences": []
+      }
+    },
+    {
+      "nct": "NCT03205371",
+      "pmcid": "PMC8080229",
+      "doi": "10.1017/S0950268821000698",
+      "slot": "MMR / MMRV (Priorix / M-M-R II / ProQuad)",
+      "sponsor": "Sanofi Pasteur, a Sanofi Company",
+      "journal": "Epidemiology and Infection",
+      "paper_title": "Immunogenicity and safety of a quadrivalent meningococcal tetanus toxoid-conjugate vaccine administered concomitantly wi",
+      "ctgov_deaths": 0,
+      "ctgov_sae_affected": 14,
+      "ctgov_sae_at_risk": 1177,
+      "ctgov_other_at_risk": 1177,
+      "flags": [],
+      "paper_safety": {
+        "claims_no_deaths": true,
+        "claims_no_related_sae": true,
+        "death_sentences": [
+          "Mortality due to IMD remains high, with a fatality rate of 10\u201315%, and a high morbidity rate persists with severe complications and lifelong sequelae [4].",
+          "No deaths were reported.MenACYW-TT concomitant with DTaP-IPV-hepB-Hib vaccine (Mexico)For both MenACYW-TT coadministered with DTaP-IPV-HepB-Hib and MenACYW-TT groups, the proportion of participants with seroprotection to each meningococcal serogroup increased from baseline and was comparable between the groups at Day 30 (Fig.",
+          "No deaths were reported in any study group.MenACYW-TT concomitant with PCV13 vaccine (Russia)For both MenACYW-TT coadministered with PCV13 and MenACYW-TT groups, the proportion of participants with seroprotection to each meningococcal serogroup was comparable between the groups at Day 30 (Fig.",
+          "No deaths were reported.DiscussionWhen coadministered with common paediatric vaccines in healthy toddlers, there was no clinically relevant effect on the immunogenicity or safety of MenACYW-TT or the coadministered vaccines."
+        ],
+        "sae_sentences": [
+          "Unsolicited non-serious AEs were recorded up to Day 30; serious AEs (SAEs) were recorded throughout the study.",
+          "Thirteen participants experienced at least one SAE during the study period (6/189 (3.2%) in MenACYW-TT coadministered with MMR and V, 5/94 (5.3%) in MenACYW-TT, and 2/95 (2.1%) in MMR and V groups); none were considered to be related to vaccination by the investigator or sponsor, and none led to study discontinuation.",
+          "One participant experienced at least one SAE during the study period in the DTaP-IPV-HepB-Hib group which was not considered related to the vaccine by the investigator or sponsor, and did not lead to study discontinuation.",
+          "The solicited reactions were mainly Grades 1 and 2, and there were no immediate AEs, and no related SAEs or SAEs leading to study discontinuation."
+        ],
+        "unrelated_downgrade_sentences": [
+          "Thirteen participants experienced at least one SAE during the study period (6/189 (3.2%) in MenACYW-TT coadministered with MMR and V, 5/94 (5.3%) in MenACYW-TT, and 2/95 (2.1%) in MMR and V groups); none were considered to be related to vaccination by the investigator or sponsor, and none led to study discontinuation.",
+          "One participant experienced at least one SAE during the study period in the DTaP-IPV-HepB-Hib group which was not considered related to the vaccine by the investigator or sponsor, and did not lead to study discontinuation."
+        ]
+      }
+    },
+    {
+      "nct": "NCT01462357",
+      "pmcid": "PMC12640750",
+      "doi": "10.1002/14651858.CD015364.pub2",
+      "slot": "HPV (Gardasil / Cervarix)",
+      "sponsor": "GlaxoSmithKline",
+      "journal": "The Cochrane Database of Systematic Reviews",
+      "paper_title": "Human papillomavirus (HPV) vaccination for the prevention of cervical cancer and other HPV\u2010related diseases: a network m",
+      "ctgov_deaths": 1,
+      "ctgov_sae_affected": 46,
+      "ctgov_sae_at_risk": 1075,
+      "ctgov_other_at_risk": 1075,
+      "flags": [],
+      "paper_safety": {
+        "claims_no_deaths": false,
+        "claims_no_related_sae": false,
+        "death_sentences": [
+          "Human papillomavirus (HPV) vaccination for the prevention of cervical cancer and other HPV\u2010related diseases: a network meta\u2010analysis202253152022CD015364The Cochrane Database of Systematic Reviews10.1002/14651858.CD015364PMC9153063AbstractBackgroundCervical cancer is the fourth most common cause of cancer\u2010related death amongst females worldwide.",
+          "cDowngraded one level for risk of bias due to potential bias arising from the randomisation process and measurement of the outcome.BackgroundDescription of the conditionCervical cancer is the fourth most common cancer and the fourth leading cause of death from cancer amongst females worldwide, with an estimated 570,000 new cases and 311,000 deaths in 2018 (Bray 2018).",
+          "The risk of developing cervical cancer by the age of 65 ranges from 0.8% in developed countries to 1.5% in developing countries and more than 85% of all cervical cancer deaths occur in low\u2010 and middle\u2010income countries (LMIC) (Bray 2018).",
+          "However, even in countries such as the UK, with highly organised, regulated and effective cervical screening programmes, cervical cancer in females aged 25 to 49 is the fourth\u2010highest cause of cancer death (Cancer Research UK 2021a)."
+        ],
+        "sae_sentences": [
+          "These lesions were analysed as a composite outcome, with separate analyses showing the components of these.Serious adverse events (that are fatal, life\u2010threatening, result in hospitalisation, persistent or significant disability/incapacity, congenital anomaly/birth defect, or require intervention to prevent permanent impairment or damage (FDA 2022)) (critical outcome) were analysed as a composite outcome.",
+          "Not reported for SAEs and AEs that led to discontinuationAt day 0, month 1 (30 days post\u2010dose 1), month 2 (30 days post\u2010dose 2, month 6 (dose 3), month 7 (30 days post\u2010dose 3) and month 12 by telephone contact (SAE, unsolicited AEs); 7 days after each dose using a daily symptom diary (local/systemic AEs)Yes.",
+          "Deaths and serious vaccine\u00ad\u2010related adverse events were reported throughout the study; events of fetal loss were reported as serious adverse events for any pregnancy with a last menstrual period before 6 months following the last vaccination.Yes.",
+          "Also, SAEs were collected for the entire study duration (57 months).No information\u2265 1% (local/systemic AEs)4v Mugo 2015\u2010AFProactively collectedSpecifiedNo information about who attributed events as adverse, but attribution was reported as blindedYes.",
+          "Two trials reporting on serious adverse events compared Gardasil\u20109 with Cervarix, and we assessed them as overall low risk of bias due to low risk of bias assessments in all domains but one (2v9v DoRIS 2022\u2010TZN; 2v9v KENSHE 2021\u2010KEN)."
+        ],
+        "unrelated_downgrade_sentences": []
+      }
+    }
+  ]
+}
