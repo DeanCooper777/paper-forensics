@@ -1,0 +1,144 @@
+{
+  "schema_version": "1.0",
+  "id": "PMC10127610",
+  "target": "10.1128/mbio.00499-23",
+  "title": "Exploiting Real-Time Genomic Surveillance Data To Assess 4CMenB Meningococcal Vaccine Performance in Scotland, 2015 to 2022",
+  "model": "claude",
+  "outcome": "overstated",
+  "summary": "The conclusions go further than the design: every subject is a case, and no incidence or adjusted effectiveness is calculated, yet the paper closes by claiming 'a real-world demonstration of vaccine efficacy'. The counts largely reconcile. The finding of zero known vaccine-preventable cases among 19 fully vaccinated children is robust to exclusions, and the authors disclose that 17 were undetermined. Two statements need correcting: the abstract's '≥2 times' overlooks four other two-dose children, and the Discussion's no-CC41/44 claim conflicts with Table 2.",
+  "flags": [
+    {
+      "kind": "overstatement",
+      "claim": "The conclusions treat a comparison among cases as a demonstration of efficacy. The closing paragraph states, without qualification: 'The evidence obtained in the 7 years following introduction of the Bexsero vaccine for infants in Scotland provides a real-world demonstration of vaccine efficacy assessed using real-time, integrated WGS in public health.' The Discussion also says the data 'demonstrated the effectiveness of Bexsero in fully vaccinated children'. All 82 subjects have IMD, and no incidence by vaccination status or adjusted effectiveness estimate is calculated. What the data show is that a smaller share of fully vaccinated cases than of unvaccinated cases carried a known vaccine-matching antigen. An effective vaccine would produce that pattern, and case-only strain comparisons can support an indirect estimate, but the groups also differ in period (43/48 unvaccinated cases fell in 2015/16-2017/18, versus 11/19 fully vaccinated) and in eligibility (40/48 unvaccinated children were ineligible). 'A lasting protective effect of the booster dose' rests here on 'low numbers of cases' (n = 2). In the paper's favour: the title says only 'Assess ... Vaccine Performance'; the effectiveness sentence is followed by 'However, some individuals who received a single dose of Bexsero did develop vaccine-preventable IMD'; and the booster claim also cites a population study of infant vaccination in England (ref 17).",
+      "severity": "moderate",
+      "source": "Discussion, closing paragraph and paras 1-2; Results para 2; Table 1",
+      "detail": {
+        "integrity": "moderate",
+        "impact": "moderate",
+        "recomputed": {
+          "statistic": "Share of cases in the first three epidemiological years",
+          "reported": "No adjustment for period reported",
+          "recomputed": "Unvaccinated 43/48 (89.6%); fully vaccinated 11/19 (57.9%)",
+          "method": "Sums from Table 1",
+          "recipe": "u=24+9+10; v=1+6+4\nassert (u,v)==(43,11)\nassert round(100*u/48,1)==89.6 and round(100*v/19,1)==57.9\nprint('period imbalance',u,v)\n"
+        }
+      }
+    },
+    {
+      "kind": "table-mismatch",
+      "claim": "The abstract's dose wording does not match the Results, and the difference touches the headline. It says 'none of the 19 of the children immunized ≥2 times' had vaccine-preventable IMD, and labels the partially vaccinated group '(1 dose)'. Table 3 shows 23 children had received at least 2 doses: the 19 fully vaccinated plus 4 classed as partially vaccinated (1 with onset <14 days after dose 2; 3 more than 9 months after dose 2). Results reports vaccine-preventable meningococci in three partially vaccinated children who had received 2 doses (one exact match, two cross-reactive). The zero therefore applies to children fully vaccinated for their age, not to all children given two or more doses. The likely explanation is shorthand for the Table 3 schedule definition, which is clearly stated. The text is not fully consistent on the count of three: the Discussion says preventability could not be determined for the five children over 1 year who had missed boosters.",
+      "severity": "moderate",
+      "source": "Abstract; Results para 8; Table 3; Discussion para 3",
+      "detail": {
+        "integrity": "moderate",
+        "impact": "moderate",
+        "recomputed": {
+          "statistic": "Vaccine-preventable cases among children with >=2 doses",
+          "reported": "0/19",
+          "recomputed": "3/23 (13.0%), using the count stated in Results",
+          "method": "Table 3 dose counts plus Results para 8",
+          "recipe": "n=(1+3)+(17+2); vp=1+2\nassert n==23 and vp==3 and round(100*vp/n,1)==13.0\nprint('>=2 doses:',vp,'/',n)\n"
+        }
+      }
+    },
+    {
+      "kind": "table-mismatch",
+      "claim": "The Discussion says 'There was no evidence of CC41/44 causing IMD in fully vaccinated children' and that the authors did not observe breakthrough cases with 'any CC41/44 meningococci'. Table 2, titled as the 19 breakthrough cases in children 'who were fully vaccinated', lists one in its last row: 2021/22, meningitis, PCR, age 1, 2 doses, 252 days after the last dose, ST 1414, 'ST-41/44 complex'. Results also counts 'CC41/44, 1' in this group. The authors may have meant sequenced isolates only, but they do not say so. Their accompanying PorA P1.7-2,4 statement does hold: this case is P1.18-1,1.",
+      "severity": "moderate",
+      "source": "Discussion para 4 vs Table 2 final row and Results para 9",
+      "detail": {
+        "integrity": "moderate",
+        "impact": "moderate",
+        "recomputed": {
+          "statistic": "CC41/44 cases among fully vaccinated children",
+          "reported": "0",
+          "recomputed": "1 of 13 with an assigned clonal complex",
+          "method": "Count over all 19 rows of Table 2",
+          "recipe": "cc=[None,'32','461','269','35',None,None,'269','213','461',None,'213','32','213',None,None,'461','213','41/44']\nassert len(cc)==19 and cc.count('41/44')==1 and sum(x is not None for x in cc)==13\nprint('CC41/44 count 1 of 13')\n"
+        }
+      }
+    },
+    {
+      "kind": "denominator-unexplained",
+      "claim": "The printed 14.08 reproduces exactly as 0/17 vs 20/34 with continuity correction, which leaves out cases with inadequate DNA; the paper does not state that exclusion. The 34 is derived (20 vaccine-preventable plus the 14 with insufficient data), not printed as the test's denominator; the 17 is the 19 less the 2 inadequate-DNA cases in Table 2. The printed 22.7% should be 41.7% (20/48); 22.7% matches 10/44 earlier in Results. The difference is significant under each exclusion rule tested, and also on the counts as printed (0/19 vs 20/48, chi2 = 11.29, or 9.38 corrected). The abstract has a related inconsistency: it gives 14 unvaccinated cases without a deduction, which covers insufficient data only; 48 less the 20 vaccine-preventable leaves 28 not shown to be preventable, and Fig. 4a (read from the figure) shows these as insufficient data or inadequate DNA, with no 'no match' segment. Its 17 for fully vaccinated children includes both categories.",
+      "severity": "low",
+      "source": "Abstract; Results paras 5, 7 and 9; Table 2; Fig. 4a",
+      "detail": {
+        "integrity": "moderate",
+        "impact": "low",
+        "recomputed": {
+          "statistic": "2x2 chi-square",
+          "reported": "0/19 vs 20/48 [22.7%], chi2 = 14.08, P = 0.0002",
+          "recomputed": "As printed: 41.7%, chi2 = 11.29 (9.38 corrected). With 0/17 vs 20/34 corrected: 14.08, P = 0.0002",
+          "method": "Pearson chi-square with and without Yates correction",
+          "recipe": "from scipy.stats import chi2_contingency as c, fisher_exact as f\nt=[[0,19],[20,28]]; u=[[0,17],[20,14]]\nassert round(c(t,correction=False)[0],2)==11.29 and round(c(t)[0],2)==9.38\nassert round(c(u)[0],2)==14.08 and round(c(u)[1],4)==0.0002\nassert round(c([[14,24],[34,10]],correction=False)[0],2)==13.73\nassert round(2000/48,1)==41.7\nprint('14.08 reproduced from 0/17 vs 20/34 with Yates')\n"
+        }
+      }
+    },
+    {
+      "kind": "table-mismatch",
+      "claim": "Minor slips that do not change the conclusions. For the 48 unvaccinated children the text prints 17 (40%) and 31 (74%); Table 1 correctly gives 35.4% and 64.6%. The Fig. 4 legend swaps groups ('4/7 ... unvaccinated', '14/20 ... partially vaccinated'); Results has 20 vaccine-preventable cases in unvaccinated and 7 in partially vaccinated children. For NHBA peptide 2 in partially vaccinated children, the text says '3/11 (27.2%)' but the Fig. 4b bar reads 2 (read from the figure). Table 2 lists isolate 60849 as fully vaccinated at 313 days after dose 2, beyond the 9-month limit in Table 3; its Bexsero result is 'Insufficient data', so the zero is unaffected. The abstract says 'children >5 years of age' where the paper studies children <5, and Results gives the start date as 1 September 2012 where the abstract and Methods give 2015.",
+      "severity": "low",
+      "source": "Abstract; Results paras 1, 7 and 8; Fig. 4b and legend; Tables 1-3",
+      "detail": {
+        "integrity": "moderate",
+        "impact": "low",
+        "recomputed": {
+          "statistic": "Unvaccinated percentages",
+          "reported": "17 (40%), 31 (74%)",
+          "recomputed": "35.4%, 64.6% of 48",
+          "method": "Direct division",
+          "recipe": "assert [round(100*a/48,1) for a in (17,31)]==[35.4,64.6]\nassert 313>9*30.44\nprint('slips verified')\n"
+        }
+      }
+    }
+  ],
+  "assumptions": [
+    {
+      "category": "causal-design",
+      "premise": "A lower share of vaccine-matching strains among vaccinated cases demonstrates vaccine effectiveness.",
+      "citation_status": "implied",
+      "verdict": "unverified",
+      "load_bearing": true,
+      "evidence_summary": "Consistent with an effect, but the groups differ in period, age and eligibility and no adjusted estimate is given.",
+      "source": "Discussion paras 1 and 7"
+    },
+    {
+      "category": "window-definition",
+      "premise": "Children with onset <14 days after dose 1 are counted as unvaccinated.",
+      "citation_status": "asserted-uncited",
+      "verdict": "verified",
+      "load_bearing": false,
+      "evidence_summary": "Table 3 shows 0 children in this category, so the rule moves no case into the unvaccinated group. Not a flag.",
+      "source": "Table 3"
+    }
+  ],
+  "needs_review": [],
+  "method": [
+    {
+      "name": "table_reconciliation",
+      "detail": "Recomputed every Table 1 total and percentage; checked Table 2 row by row against the text, and Table 3 against Table 1. Tables read from XML-derived text and the published images."
+    },
+    {
+      "name": "test_recomputation",
+      "detail": "Recomputed both chi-square tests with and without continuity correction, and searched for denominators reproducing 14.08."
+    },
+    {
+      "name": "undetermined_case_sensitivity",
+      "detail": "Not a flag. The zero among 19 fully vaccinated cases rests on 2 classified cases, and the authors disclose this ('no deduction possible for 17'). The contrast stays significant under each exclusion rule (two-sided Fisher): inadequate-DNA cases excluded 0/17 vs 20/34, P < 0.0001; classified cases only 0/2 vs 20/20, P = 0.0043 (the unvaccinated no-match count of 0 is read from Fig. 4a, which has no red segment); sequenced isolates only 0/11 vs 11/17, P = 0.0009 (the 11 of 17 is read from Fig. 3 colours). 'Insufficient data' also means no known match was found among the antigens typed, so these cases are not missing at random; this is less informative for PCR cases without full NHBA and NadA typing. Reclassification is a separate question: if 3 of the 19 proved to be matches, with the unvaccinated count held at 20/48, P would be 0.051."
+    },
+    {
+      "name": "figure_reading",
+      "detail": "Fig. 3 row colours and Fig. 4 segments and bars were read from enlarged images. Counts resting only on a figure are labelled as such."
+    },
+    {
+      "name": "window_check",
+      "detail": "The <14-day unvaccinated rule affects 0 children (Table 3), so it is not flagged."
+    },
+    {
+      "name": "not_checked",
+      "detail": "Individual patient records, PubMLST entries, incidence in Fig. 1, and the Fig. S1 tree were not verified. Cited references were not opened, including those for the MenDeVAR index and MATS, so the validity of the vaccine-preventable categories was not assessed. Funding and conflict statements were read but not checked externally."
+    }
+  ],
+  "created_at": 1798675200.0
+}
