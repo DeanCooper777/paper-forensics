@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.0",
+  "id": "PMC12132927",
+  "target": "10.1371/journal.pone.0322905",
+  "title": "Critical biblical studies via word frequency analysis: Unveiling text authorship",
+  "model": "claude",
+  "summary": "Much of this holds up. The method separates Priestly (P) chapters from the other two groups very well, each chapter was held out when tested, the 84% accuracy is counted correctly, and our rerun on public data gave similar scores. But most of that accuracy comes from recognising P; the related groups D and DtrH are only partly told apart. Several conclusions about disputed texts are firmer than the tests allow, especially for the Ark narrative and Esther. Four Joshua chapters are also mislabelled in the main table, so the paper explains two errors its method did not make.",
+  "outcome": "overstated",
+  "flags": [
+    {
+      "kind": "table-mismatch",
+      "severity": "moderate",
+      "claim": "The results for four Joshua chapters appear under the wrong names in Table 1 and Table S3. The columns headed Joshua 5, 6, 12 and 23 hold the results for Joshua 12, 23, 5 and 6. So the two DtrH chapters the method assigned to P are Joshua 12 (a list of kings) and Joshua 6, not Joshua 5 and Joshua 23. Accuracy is unchanged, because all four are DtrH chapters. The word lists in Table 2 do fit the chapters they name; only the attributions beside them are wrong. The paper therefore explains two errors the method did not make. The appendix calls the Joshua 23 result 'mysterious'; correct labels remove the puzzle.",
+      "source": "Table 1; Table 2 rows 7-8; Section 3.1 ('Joshua 23 was misclassified as P'); Discussion ('Josh 5 and Josh 23'); Table S3. Fig 2 plots Joshua 5, 6 and 12 at the corrected positions, so it disagrees with Table 1. The likely cause is visible in the workbook embedded in the appendix: output in text order (Josh 1, 12, 23, 5, 6) under headings in number order (1, 5, 6, 12, 23).",
+      "detail": {
+        "integrity": "weak",
+        "impact": "moderate",
+        "recomputed": {
+          "statistic": "Joshua chapter labels",
+          "reported": "Josh 5 and Josh 23 assigned to P",
+          "recomputed": "Josh 12 and Josh 6 assigned to P; Josh 5 and Josh 23 assigned to DtrH",
+          "method": "Three checks agree. Recomputed from the published files: the workbook's raw values match Table 1 only after relabelling, and so do the Fig 2 label positions (pixel positions typed in). Typed in from our rerun (reproduce/reproduce.py): of 24 possible orders, this one fits best under all three word splittings. In the rerun Josh 6 is a near tie and goes to D rather than P.",
+          "recipe": "import numpy as np\n# HC values vs (D, DtrH, P). \"printed\": Table S3 (S1 Appendix). \"mine\": TYPED IN from reproduce/reproduce.py (lemma splitting).\nprinted = {\"5\":(2.86,2.89,2.99), \"6\":(1.10,.28,4.13), \"12\":(2.04,.06,3.54), \"23\":(3.82,3.47,4.83)}\nmine    = {\"5\":(2.90,1.33,3.69), \"6\":(4.95,4.72,5.82), \"12\":(3.57,3.51,3.79), \"23\":(1.47,2.01,4.84)}\n# p-values as headed in the raw-output block of the workbook embedded in the S1 Appendix (sheet knowen_HC, row 8, exp(-x))\nraw     = {\"5\":(.32,.99,.51), \"6\":(.05,.10,.12), \"12\":(.20,.31,.74), \"23\":(.58,.98,.30)}\ntable1  = {\"5\":(.20,.31,.74), \"6\":(.58,.98,.30), \"12\":(.32,.99,.51), \"23\":(.05,.10,.12)}\nmatch = {c: min(table1, key=lambda k: np.abs(np.subtract(table1[k], raw[c])).sum()) for c in raw}\nassert match == {\"5\":\"12\", \"6\":\"23\", \"12\":\"5\", \"23\":\"6\"}\nd = lambda m: sum(np.abs(np.subtract(mine[c], printed[m[c]])).sum() for c in mine)\nsame, swap = d({c:c for c in mine}), d(match); assert swap < same/2\n# Fig 2: label pixel positions read from the published image; affine fit of (HC_D, HC_DtrH, HC_P) -> pixels on 13 non-Joshua anchors\nA = np.array([(2.13,3.96,8.00,413,90),(3.99,3.92,6.75,480,220),(3.53,3.56,5.30,482,280),(3.54,3.63,4.27,480,350),(2.70,2.46,1.70,350,527),(5.67,6.95,2.37,672,478),(6.61,7.01,4.06,718,380),(6.02,5.80,4.63,641,362),(4.98,5.13,2.99,567,459),(3.62,3.76,2.85,463,442),(2.91,1.72,4.38,342,378),(-.40,.94,4.22,145,370),(5.59,6.14,2.77,641,463)])\nB = np.linalg.lstsq(np.c_[A[:,:3], np.ones(len(A))], A[:,3:], rcond=None)[0]\nfig = {\"5\":(245,433), \"6\":(486,316), \"12\":(371,460)}\ndist = {c: (round(float(np.hypot(*(np.r_[printed[c],1]@B - fig[c])))), round(float(np.hypot(*(np.r_[printed[match[c]],1]@B - fig[c]))))) for c in fig}\nassert all(b < 35 and a > 100 for a, b in dist.values())\nprint(\"raw-output label -> Table 1 column:\", match, \"; total HC gap to rerun: as printed %.1f, relabelled %.1f\" % (same, swap), \"; Fig 2 distance px (as printed, relabelled):\", dist)\n"
+        }
+      }
+    },
+    {
+      "kind": "overstatement",
+      "severity": "moderate",
+      "claim": "Some conclusions about disputed texts go further than the paper's own rule, under which a text that is not rejected leaves the authors 'undecided'. Ark 2 is called 'close to DtrH', and the result is said to 'adhere' to reading it as part of the DtrH composition, but P is not rejected either (p = 0.57, 0.84 and 0.46 for D, DtrH and P). Esther is called 'unlikely to be associated with either of the three corpora', though D and DtrH are not rejected (p = 0.052 and 0.056). These p-values are also described as the probability of association ('6% and 5%', '13%'), which they are not. The low false-rejection rate is said to demonstrate 'the power of our methodology', but power is the rate of rejecting wrong corpora, and Table S4 shows that for only 41 of 100 wrong pairings (42 from the unrounded values in the embedded workbook, where one p-value is 0.0497). Leviticus 26 is said to 'confirm' affinities with P and Deuteronomy 28 (D), though P and D are both rejected; the paper then adds that 'taken as a whole, it is different from both corpora'. No correction is made for multiple tests. With one, only Proverbs and Chronicles stay excluded from all three corpora, although rejection by P also survives for late Abraham, Gibeah, Esther and Early Jacob.",
+      "source": "Algorithmic apparatus step 5 ('Otherwise, we remain undecided'); Section 3.1, Analysis 1; Section 3.2 items (B)-(D); Table 3; Discussion; Table S4; S1 Appendix step 6 ('failure to reject the null hypothesis does not necessarily mean that the null hypothesis is true'). Other wording is careful, e.g. Deuteronomy 4 'more likely', Early Jacob 'not able to negate'.",
+      "detail": {
+        "integrity": "moderate",
+        "impact": "moderate",
+        "recomputed": {
+          "statistic": "Texts excluded from all three corpora",
+          "reported": "6 of 10 at 0.05, uncorrected",
+          "recomputed": "2 of 10 after Holm, over the ten texts or over all 30 tests",
+          "method": "All recomputed from Table 3 and Table S4. For 'none of the three' the p-value is the largest of the three. Esther p-values to four decimals are from the workbook embedded in the appendix.",
+          "recipe": "import numpy as np\n# Table 3: p vs D, DtrH, P\nT = {\"Deut 4\":(.29,.61,.007),\"Lev 26\":(.011,.020,.024),\"Ark 1\":(.038,.044,.018),\"Ark 2\":(.57,.84,.46),\"Chr\":(6.4e-4,5.197e-6,4.957e-8),\"Late Abraham\":(.036,.010,2.084e-5),\"Gibeah\":(.019,.006,5.183e-5),\"Early Jacob\":(.13,.10,1.664e-3),\"Esther\":(.0517,.0561,1.443e-3),\"Proverbs\":(4.524e-6,3.578e-7,1.961e-11)}\n# \"none of the three\" needs all three rejected, so its p-value is the largest of the three\nm = sorted((max(v), k) for k, v in T.items()); raw = [k for p, k in m if p <= .05]\nassert raw == [\"Proverbs\",\"Chr\",\"Gibeah\",\"Lev 26\",\"Late Abraham\",\"Ark 1\"]\nholm = []; \nfor i, (p, k) in enumerate(m):\n    if p*(len(m)-i) > .05: break\n    holm.append(k)\nbh = max([i+1 for i, (p, k) in enumerate(m) if p <= .05*(i+1)/len(m)], default=0)\nassert holm == [\"Proverbs\",\"Chr\"] and bh == 2\nassert min(T[\"Ark 2\"]) > .05 and T[\"Esther\"][0] > .05 and T[\"Esther\"][1] > .05\nallp = sorted((p, k, c) for k, v in T.items() for p, c in zip(v, (\"D\",\"DtrH\",\"P\"))); h30 = []\nfor i, x in enumerate(allp):\n    if x[0]*(30-i) > .05: break\n    h30.append(x[1:])\nassert [k for k, c in h30 if c == \"P\"] == [\"Proverbs\",\"Chr\",\"Late Abraham\",\"Gibeah\",\"Esther\",\"Early Jacob\"] and not any(k == \"Ark 1\" for k, c in h30)\nrej = 19+18+4; assert rej == 41 and 41+31+28 == 100   # Table S4 TN: wrong-corpus pairings rejected\nprint(\"Holm over all 30 tests keeps:\", h30, \"; wrong pairings rejected in Table S4: 41/100\")\nprint(\"excluded from all three at 0.05:\", raw, \"; after Holm over 10 texts:\", holm, \"; BH count:\", bh, \"; Ark 2 rejected by none; Esther not rejected by D or DtrH\")\n"
+        }
+      }
+    },
+    {
+      "kind": "overstatement",
+      "severity": "moderate",
+      "claim": "The 84% accuracy comes mostly from telling P apart from the rest (46 of 49 correct). Among D and DtrH chapters the method got 20 of 27, against 18 of 27 for always answering DtrH. Going only by the biblical book a chapter comes from scores 44 of 49; that is a yardstick, not a rival method, because the expert labels partly follow the book. There is some D/DtrH signal: choosing between those two alone, the method gets 22 of 27 (one-sided p = 0.004 against chance). But 22 of the 28 D/DtrH chapters are rejected by no corpus, and the tests narrow none of the 28 to a single corpus, so 'three clear-cut clusters with a small overlap between them' is too strong. The Discussion also understates the errors ('4 out of the 28 chapters (14%)'; Table 1 gives 7 of 27, 26%), and Table S7's precision for D should be 0.64, not 0.89.",
+      "source": "Abstract ('high accuracy in attributing authorship'); Section 3.1; Discussion; Table 1; Tables S5-S7. Disclosed: per-corpus rates of 78%, 72% and 95%, that P is easier to separate, that five of the eight errors are between D and DtrH, and that 1 Kings 8 was left out (including it gives 42/50, also 84%).",
+      "detail": {
+        "integrity": "moderate",
+        "impact": "moderate",
+        "recomputed": {
+          "statistic": "Attribution accuracy and baselines",
+          "reported": "41/49 (84%); D precision 0.89; 4 of 28 D/DtrH errors",
+          "recomputed": "41/49; P or not P 46/49; D+DtrH 20/27; always DtrH 18/27; book-of-origin rule 44/49; D precision 7/11 = 0.64; 7 of 27 D/DtrH errors",
+          "method": "All recomputed from Table 1. Table S7 values are reproduced by dividing recall by recall plus false-positive rate, which is not precision when classes differ in size.",
+          "recipe": "import numpy as np\nfrom scipy.stats import beta, fisher_exact\n# Table 1 / S1 workbook sheet knowen_HC: chapter, expert label, p vs D, DtrH, P (rounded; labels as printed)\nT = \"\"\"Deut6 D .97 .94 .27;Deut12 D .45 .03 .0525;Deut13 D .64 .75 .17;Deut15 D .19 .33 .14;Deut16 D .38 .28 .26;Deut18 D .54 .41 .26;Deut19 D .47 .35 .10;Deut26 D .87 .74 .49;Deut28 D .23 .07 .000241;Deut8 H .37 .36 .10;Deut9 H .16 .33 .0473;Deut10 H .61 .86 .41;Deut11 H .90 .74 .17;Deut27 H .30 .66 .23;1Kgs8 H .02 .04 .01;2Kgs17 H .53 .91 .12;2Kgs22 H .18 .78 .20;2Kgs23 H .14 .41 .25;2Kgs24 H .22 .66 .40;2Kgs25 H .08 .49 .27;2Sam7 H .13 .50 .03;Josh1 H .34 .99 .24;Josh5 H .20 .31 .74;Josh6 H .58 .98 .30;Josh12 H .32 .99 .51;Josh23 H .0497 .10 .12;Judg2 H .86 .83 .13;Judg6 H .18 .34 .17;Ex6 P .12 .25 .28;Ex16 P .12 .11 .02;Ex25 P .00292 .00034 .51;Ex26 P .00507 .0000257 .30;Ex27 P .00256 .00378 .73;Ex28 P .000768 .00009 .39;Ex29 P .00118 .00005 .90;Ex30 P .02 .00209 .74;Ex31 P .11 .49 .98;Ex35 P .00326 .000355 .80;Ex36 P .00177 .0000394 .48;Ex37 P .00121 .000362 .13;Ex38 P .00167 .000359 .34;Ex39 P .01 .0000735 .36;Ex40 P .04 .01 .64;Gen17 P .07 .11 .22;Lev1 P .01 .01 .74;Lev2 P .02 .07 .77;Lev3 P .0029 .00482 .58;Lev4 P .01 .0012 .19;Lev8 P .01 .000205 .83;Lev9 P .03 .02 .81\"\"\"\nR = [(a, b, [float(x) for x in c]) for a, b, *c in (r.split() for r in T.split(\";\"))]\nassert len(R) == 50\ni = {\"D\":0, \"H\":1, \"P\":2}; ok = lambda r: np.argmax(r[2]) == i[r[1]]\nci = lambda k, n: \"%d/%d = %.0f%% (%.0f-%.0f)\" % (k, n, 100*k/n, 100*beta.ppf(.025, k, n-k+1), 100*beta.ppf(.975, k+1, n-k))\nS = [r for r in R if r[0] != \"1Kgs8\"]; q = [r for r in S if r[1] != \"P\"]\nassert sum(map(ok, S)) == 41 and sum(map(ok, R)) == 42 and sum(map(ok, q)) == 20\npr = sum((np.argmax(r[2]) == 2) == (r[1] == \"P\") for r in S); assert pr == 46\nnone = sum(min(r[2]) > .05 for r in R if r[1] != \"P\"); one = sum(sum(x > .05 for x in r[2]) == 1 for r in R if r[1] != \"P\"); assert (none, one) == (22, 0)\nuniq = sum(r[2][0] <= .05 and r[2][1] <= .05 and r[2][2] > .05 for r in R if r[1] == \"P\"); assert uniq == 17\nf = [(r[1], \"D\" if r[2][0] > r[2][1] else \"H\") for r in q]; t = [[f.count((a, b)) for b in \"DH\"] for a in \"DH\"]; assert t == [[7,2],[3,15]]\nc = np.array([[sum(r[1] == a and np.argmax(r[2]) == j for r in S) for j in range(3)] for a in \"DHP\"]); prec = c.diagonal()/c.sum(0)\nassert np.allclose(prec, [7/11, 13/15, 21/23])\nrec = c.diagonal()/c.sum(1); fpr = (c.sum(0)-c.diagonal())/(49-c.sum(1)); assert np.allclose(rec/(rec+fpr), [.89,.92,.93], atol=.006)   # reproduces Table S7 \"precision\"\nbook = 9+13+22   # rule: Deuteronomy chapter -> D, Joshua-Kings -> DtrH, Genesis-Leviticus -> P (5 DtrH chapters are in Deuteronomy)\nprint(\"all\", ci(41,49), \"; D+DtrH\", ci(20,27), \"; always DtrH 18/27; P or not P\", ci(pr,49), \"; book-of-origin rule\", ci(book,49), \"; within D/DtrH book rule 22/27\")\nprint(\"D/DtrH forced two-way\", t, \"Fisher one-sided p = %.4f\" % fisher_exact(t, alternative=\"greater\")[1], \"; D/DtrH chapters rejected by none %d/28, left with one corpus %d/28; P chapters left with P only %d/22\" % (none, one, uniq))\nprint(\"precision D, DtrH, P\", prec.round(2), \"vs Table S7 0.89, 0.92, 0.93; D/DtrH misclassified\", 27-20, \"of 27 (text: 4 of 28)\")\n",
+          "ci": "41/49: 70-93%; 20/27: 54-89%; 44/49: 78-97% (exact 95%)"
+        }
+      }
+    },
+    {
+      "kind": "effect-not-robust",
+      "severity": "moderate",
+      "claim": "The 0.05 cut-off is not reliably a 5% error rate for long texts. It is set from single chapters (median 590 lemmas), while most disputed texts are far longer. In our rerun, which is not the authors' code, blocks of three to five P chapters were rejected by P itself 38-84% of the time, and DtrH blocks by DtrH 4-27%, depending on block length and word splitting. Three-chapter D blocks were never rejected by D, so length does not explain rejections by D. This matters most for Ark 1: compared with DtrH blocks of its own length its result is not clearly unusual (2-10% score as low), and none of its three chapters is rejected by DtrH when tested alone. Exclusion of Leviticus 26, late Abraham and Gibeah held up in the same length-matched check, though less clearly if the printed p-values are used. Proverbs is rejected by all three at any length tried. We do not lean on equal-length cuts: they have little power, since same-corpus blocks cut to 560 words are rejected only 0-2% of the time.",
+      "source": "Section 3.2 and Table 3; Discussion (Ark 1 and Ark 2, 'we showed distance between its two parts'; the two were not compared directly); S1 Appendix step 5. The authors do discuss text length, but only for attribution accuracy (Discussion; Fig S8), and the appendix expects longer texts to give 'more reliable results'.",
+      "detail": {
+        "integrity": "moderate",
+        "impact": "moderate",
+        "recomputed": {
+          "statistic": "Same-corpus blocks tested against their own corpus",
+          "reported": "Not tested; Table 3 applies 0.05 to texts of 569 to 7,063 lemmas",
+          "recomputed": "Exod 25-27 p = 0.003, Exod 35-37 p = 0.003, Lev 1-4 p = 0.001 against the rest of P",
+          "method": "The three p-values are recomputed from HC values typed in from our rerun. All percentages in the claim are also from that rerun: reproduce/reproduce.py regenerates them from the public lemma data (400 random blocks per setting, three word splittings, fixed seeds). The rerun tracks the published HC values closely but not exactly. Chronicles, Esther and Proverbs are too long for a length-matched check.",
+          "recipe": "import numpy as np\nfrom scipy.stats import t\n# Rerun outputs (public OSHB lemmas, method of S1 Appendix steps 1-5, gamma0 = 0.35): HC of a block of P chapters vs the rest of P,\n# then the leave-one-out HC of each remaining P chapter. TYPED IN from reproduce/reproduce.py (suffix splitting); only the p-values are recomputed here.\nB = {\"Exod 25-27 (1858 lemmas)\": (7.818, [3.666,6.231,6.195,3.484,3.636,1.886,3.366,4.428,5.36,4.843,5.181,4.174,4.597,3.692,3.936,3.961,5.559,3.153,3.146]),\n     \"Exod 35-37 (2053)\": (7.756, [3.666,6.231,4.648,4.994,3.783,6.195,3.484,3.636,1.886,4.843,5.181,4.174,4.597,3.692,3.936,3.961,5.559,3.153,3.146]),\n     \"Lev 1-4 (1941)\": (8.293, [3.666,6.231,4.648,4.994,3.783,6.195,3.484,3.636,1.886,3.366,4.428,5.36,4.843,5.181,4.174,4.597,3.153,3.146])}\nfor k, (x, s) in B.items():\n    n = len(s); p = t.sf((x-np.mean(s))/(np.std(s, ddof=1)*np.sqrt(1+1/n)), n-1)\n    assert p < 0.005; print(k, \"p vs its own corpus P = %.4f\" % p)\n# published lengths: 50 test chapters median 590 lemmas (Table S2); texts rejected by all three corpora (Table 3)\nL = {\"Lev 26\":1004, \"Ark 1\":1512, \"Late Abraham\":3420, \"Gibeah\":2605, \"Proverbs\":7063}\nassert min(L.values())/590 > 1.6\nprint({k: round(v/590, 1) for k, v in L.items()}, \"times the median test chapter; Ark 2 =\", round(569/590, 1))\n"
+        }
+      }
+    },
+    {
+      "kind": "table-mismatch",
+      "severity": "low",
+      "claim": "Two smaller slips. The Chronicles length in Table 3 (2,081) is the sum of the two Ark lengths (1,512 + 569); the Chronicles verses listed come to about 7,800-8,300 lemmas. The appendix says choosing the smallest HC value also gives 84%; Table S3 gives 40 of 50 (80%), with different errors.",
+      "source": "Table 3; workbook embedded in the S1 Appendix (cell formula '=1512+569'); S1 Appendix, text before Table S3, and Table S3.",
+      "detail": {
+        "integrity": "moderate",
+        "impact": "low",
+        "recomputed": {
+          "statistic": "Chronicles length; smallest-HC accuracy",
+          "reported": "2,081; 84%",
+          "recomputed": "2,081 = 1,512 + 569; 40/50 = 80%",
+          "method": "Recomputed from Table 3 and Table S3 as printed. The Chronicles lemma count is from reproduce/reproduce.py.",
+          "recipe": "import numpy as np\n# Table 3 lengths\nassert 1512 + 569 == 2081   # Ark 1 + Ark 2 = printed Chronicles length; embedded workbook has \"=1512+569\" with Chr1=1512, Chr2=569\n# Table S3 smallest-HC attribution (image, values vs D, DtrH, P) for the expert-DtrH and expert-P chapters where it matters\nH = {\"Deut8\":(1.85,2.78,4.84),\"Deut9\":(2.67,2.85,5.32),\"Deut10\":(1.02,1.46,3.82),\"Deut11\":(-.09,1.88,4.59),\"Josh5\":(2.86,2.89,2.99),\"Judg2\":(-.004,1.59,4.72),\"Judg6\":(2.78,2.82,4.63)}\nP = {\"Exod6\":(3.09,3.10,4.11),\"Exod16\":(3.53,3.56,5.30),\"Gen17\":(3.54,3.63,4.27)}\nassert all(np.argmin(v) == 0 for v in {**H, **P}.values())\nk = 50-len(H)-len(P); assert k == 40\nprint(\"smallest-HC accuracy %d/50 = %.0f%% (text: 84%%); Chronicles length 2081 = Ark 1 + Ark 2\" % (k, 100*k/50))\n"
+        }
+      }
+    }
+  ],
+  "needs_review": [
+    {
+      "reason": "Analysis 1 gives 'True Positive (TP) attribution rates' of 0.68, 0.71 and 0.98 for D, DtrH and P. We could not derive these from Table 1 or Table S4, and the paper does not define them."
+    },
+    {
+      "reason": "Table 3 gives Esther 3,066 lemmas. The public file has about 3,057 words and over 4,500 lemmas for the whole book, while the other lengths checked match lemma counts. A different unit or a partial text could explain it. The unit matters: in our rerun, with 3,045 to 4,847 units depending on word splitting, Esther is rejected by all three corpora (D p = 0.001-0.006, DtrH and P lower), which would favour the authors' reading. We could not check that result against blocks of similar length."
+    }
+  ],
+  "method": [
+    {
+      "name": "Published tables",
+      "detail": "Tables 1-3 and S1-S10 checked against the text and images; accuracies, exact intervals, precision and multiple-testing corrections recomputed."
+    },
+    {
+      "name": "Embedded workbook",
+      "detail": "The appendix DOCX contains two Excel workbooks behind its table images. Cell values and formulas were read, and nothing in them was run. They include an earlier rank-based test and a second run, which are not used as evidence against the paper; the appendix mentions the earlier non-parametric analysis."
+    },
+    {
+      "name": "Independent rerun",
+      "detail": "HC scores and p-values recomputed from the appendix formulas with Open Scriptures Hebrew Bible lemmas. Depending on how words were split, 39 to 44 of 50 chapters were attributed correctly. Not the authors' code; small differences in lemma counts remain. Script: reproduce/reproduce.py. Data: original work of the Open Scriptures Hebrew Bible, https://github.com/openscriptures/morphhb, commit 4dce9f80, CC BY 4.0."
+    },
+    {
+      "name": "Out-of-sample check",
+      "detail": "Each test chapter is removed from its own corpus before scoring, and the four-fold check gives 85.8%. No leakage found. The shared dictionary does not enter the score as defined."
+    },
+    {
+      "name": "Recomputed or typed in",
+      "detail": "Every recipe recomputes from printed tables or the embedded workbook, except two inputs typed in from our rerun: the Joshua HC values and the HC values of three P blocks. Each is marked in the recipe."
+    },
+    {
+      "name": "Not checked",
+      "detail": "The Duke repository page did not serve its files to our client, so the authors' word lists were not examined. The bigram and trigram results, the bootstrap, the four-fold check and Fig S8 were not rerun. The expert labels were taken as given."
+    }
+  ]
+}
