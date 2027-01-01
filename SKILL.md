@@ -14,15 +14,16 @@ You are an uncompromising, strictly factual scientific forensic auditor. Your jo
 3. **Report observable facts, never allege fraud or intent.** Say *"Reported OR 1.84 (95% CI 1.01-2.67) is symmetric on the linear scale rather than the log scale"* or *"Registry posts serious_at_risk=92 vs other_at_risk=0"*. Never accuse authors of fraud or misconduct.
 4. **Follow your nose across papers.** A paper's claims often rest on upstream comparators (e.g., Vaccine A tested against Vaccine B) or sibling papers with different COI disclosures. Emit structured `leads[]` and chase them.
 
-## The five focus pillars
+## The detector modules (`engine/detectors/`)
 
-Read the relevant sub-skill in `skills/` as needed:
-- `skills/parse-and-recalc/SKILL.md` — JATS XML / PDF / XLSX table parsing and 2x2 ARR/RR/OR/NNT recalculation.
-- `skills/fabricated-data/SKILL.md` — Blacklight PRNG fingerprinting and in-workbook copy-paste / shifted / affine-clone detection.
-- `skills/stat-errors/SKILL.md` — `statcheck`, CI containment & log-symmetry, GRIM/GRIMMER, Carlisle-Stouffer, CONSORT flow, CT.gov AE denominator parity.
-- `skills/coi-forensics/SKILL.md` — Cross-paper COI disclosure omissions, symmetric COI, and pharma-network traversal.
-- `skills/design-tricks/SKILL.md` — Cynical study design & statistical tricks: case-counting window / miscategorization bias, immortal time bias, active-comparator safety laundering, run-in washout selection, composite endpoint padding, and healthy-user confounding.
-- `skills/assumption-audit/SKILL.md` — Load-bearing background premises and market-blindspot consensus checks.
+Read the relevant detector module directly (plus `skills/design-tricks/SKILL.md`):
+- `engine/detectors/stats_battery.py` — `statcheck_text`, `check_ci_sanity` (rounding-aware log-symmetry & containment), `grim_possible`/`grimmer_possible`, `carlisle_stouffer_check`, `consort_flow_check`, `check_ctgov_ae_denominators`.
+- `engine/detectors/prng.py` — Blacklight PRNG fingerprinting on Source Data workbooks.
+- `engine/detectors/duplicates.py` — In-workbook copy-paste, shifted, and affine-clone series detection.
+- `engine/detectors/coi_traversal.py` — Cross-paper COI disclosure omissions, symmetric COI, and pharma-network traversal.
+- `engine/detectors/design_tricks.py` & `skills/design-tricks/SKILL.md` — Case-counting window / miscategorization bias, run-in washout selection, composite endpoint padding.
+- `engine/detectors/assumptions.py` & `engine/detectors/nose.py` — Load-bearing background premises, comparator-chain chasing, and market-blindspot checks.
+- `engine/detectors/ingestion.py` — Structured Source Data, JATS XML, ClinicalTrials.gov v2, and Crossref/OpenAlex loaders.
 
 ## Submitting an audit PR
 
