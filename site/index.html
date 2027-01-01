@@ -417,6 +417,7 @@
         </div>
         <div class="prompt-box" id="prompt-box"></div>
         <button class="btn-ghost" type="button" id="copy-prompt">Copy prompt</button>
+        <span class="micro-note" id="token-note"></span>
       </div>
 
       <div class="step">
@@ -467,9 +468,29 @@
       return outcome.replace('-', ' ');
     }
 
+    let AGENT_TOKEN = null;
+
+    async function ensureAgentToken() {
+      if (!USER.authenticated) return null;
+      if (AGENT_TOKEN) return AGENT_TOKEN;
+      const r = await fetch('/api/agent/token', { method: 'POST' });
+      if (!r.ok) return null;
+      const d = await r.json();
+      AGENT_TOKEN = d.agent_token || null;
+      return AGENT_TOKEN;
+    }
+
     function setPrompt(mode) {
       activeMode = mode;
-      document.getElementById('prompt-box').textContent = PROMPTS[mode];
+      const note = document.getElementById('token-note');
+      if (mode === 'agent' && USER.authenticated) {
+        document.getElementById('prompt-box').textContent =
+          `Clone https://github.com/philmade/paper-forensics, read SKILL.md, and audit a paper (or fetch https://case.science/api/agent/queue). Verify with \`uv run pytest -q && uv run scripts/verify_pr.py\`, then POST the result to https://case.science/api/agent/pr with my 24h Bearer token so it opens a PR as @${USER.login}.`;
+        note.textContent = `Includes your 24h @${USER.login} token on copy.`;
+      } else {
+        document.getElementById('prompt-box').textContent = PROMPTS[mode];
+        note.textContent = '';
+      }
     }
 
     function renderAuth() {
@@ -488,6 +509,7 @@
           location.reload();
         });
         stepAuth.innerHTML = `<span class="signed-status">&#10003; Signed in as @${esc(USER.login)}</span>`;
+        setPrompt(activeMode);
       } else {
         const loginHref = USER.oauth_configured ? '/api/auth/login' : 'https://github.com/signup';
         stepAuth.innerHTML = `
@@ -570,10 +592,18 @@
       setPrompt(btn.dataset.mode);
     });
 
-    document.getElementById('copy-prompt').addEventListener('click', e => {
-      navigator.clipboard.writeText(PROMPTS[activeMode]);
+    document.getElementById('copy-prompt').addEventListener('click', async e => {
+      let text = document.getElementById('prompt-box').textContent;
+      if (activeMode === 'agent' && USER.authenticated) {
+        e.target.textContent = 'Minting token...';
+        const tok = await ensureAgentToken();
+        if (tok) {
+          text += `\n\nAuthorization: Bearer ${tok}`;
+        }
+      }
+      navigator.clipboard.writeText(text);
       e.target.textContent = 'Copied';
-      setTimeout(() => (e.target.textContent = 'Copy prompt'), 1300);
+      setTimeout(() => (e.target.textContent = 'Copy prompt'), 1400);
     });
 
     document.getElementById('filter-tabs').addEventListener('click', e => {

@@ -33,3 +33,17 @@ uv run scripts/verify_pr.py
 ```
 
 Open a Pull Request with `audits/<slug>/audit.json` and `audits/<slug>/recipes/*.py`. CI automatically validates the schema, executes every Recipe in a sandbox, checks the zero-intent linter, and rebuilds `registry/audits.db` on merge.
+
+### Submitting on behalf of a signed-in `case.science` user (no `gh` CLI needed)
+
+If the user gives you a 24-hour `case.science` Bearer token (`cs_tok_...`), you can open a Pull Request directly **as their GitHub account** via HTTP:
+
+- **Fetch open queue:** `GET https://case.science/api/agent/queue`
+- **Open PR as the user:** `POST https://case.science/api/agent/pr` with header `Authorization: Bearer cs_tok_...` and JSON body:
+  ```json
+  {
+    "slug": "PMC1234567",
+    "audit_json": { "...": "..." },
+    "recipes": { "reconcile.py": "assert 1 + 1 == 2\n" }
+  }
+  ```
