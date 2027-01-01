@@ -1,0 +1,192 @@
+{
+  "schema_version": "1.0",
+  "target": "10.1001/jama.2021.15072",
+  "title": "Surveillance for Adverse Events After COVID-19 mRNA Vaccination (PMC8511971)",
+  "model": "deterministic; locally written fallback runner invoking repository detectors",
+  "summary": "Partial fallback audit: engine/runner.py is absent from repository commit bcb36b2. The available repository detectors were run by a locally written script. They produced two confidence-interval asymmetry flags, neither affecting interpretation. Separate manual checks found minor descriptive discrepancies in Table 2 and its accompanying text.",
+  "outcome": "inconclusive",
+  "flags": [
+    {
+      "kind": "stat-error",
+      "claim": "Table 4: days 15-21, dose 2 (RR=0.67, 95% CI 0.03 to 5.64) is severely asymmetric on the log scale (left=3.106, right=2.130).",
+      "severity": "moderate",
+      "source": "PMC8511971 tables :: Table 4: days 15-21, dose 2",
+      "detail": {
+        "integrity": "moderate",
+        "impact": "low",
+        "recomputed": {
+          "statistic": "log(RR) CI symmetry",
+          "reported": "0.67 (95% CI 0.03 to 5.64)",
+          "recomputed": "log_left=3.1061, log_right=2.1304, asym=0.186",
+          "ci": "[0.03, 5.64]",
+          "method": "Log-scale Wald CI symmetry check",
+          "recipe": "import math\nleft = math.log(0.67) - math.log(0.03)\nright = math.log(5.64) - math.log(0.67)\nasym = abs(left - right) / (left + right)\nassert asym > 0.15, f'symmetric: {asym}'\nprint(f'VERIFIED log-CI asymmetry: left={left:.4f}, right={right:.4f}, asym={asym:.3f}')\n"
+        },
+        "review": {
+          "verdict": "needs review",
+          "note": "Asymmetry is reproducible, but this row has only 1 event in the risk interval and 4 in the comparison interval. Non-symmetric intervals can arise with very sparse Poisson counts; the paper does not specify the exact confidence-interval method. The interval includes 1 either way."
+        }
+      },
+      "detector": "table CI check"
+    },
+    {
+      "kind": "stat-error",
+      "claim": "eTable 5: Dose13 1 3 2.17 (0.06-29.95) 0.60 (RR=2.17, 95% CI 0.06 to 29.95) is severely asymmetric on the log scale (left=3.588, right=2.625).",
+      "severity": "moderate",
+      "source": "PMC8511971 tables :: eTable 5: Dose13 1 3 2.17 (0.06-29.95) 0.60",
+      "detail": {
+        "integrity": "moderate",
+        "impact": "low",
+        "recomputed": {
+          "statistic": "log(RR) CI symmetry",
+          "reported": "2.17 (95% CI 0.06 to 29.95)",
+          "recomputed": "log_left=3.5881, log_right=2.6248, asym=0.155",
+          "ci": "[0.06, 29.95]",
+          "method": "Log-scale Wald CI symmetry check",
+          "recipe": "import math\nleft = math.log(2.17) - math.log(0.06)\nright = math.log(29.95) - math.log(2.17)\nasym = abs(left - right) / (left + right)\nassert asym > 0.15, f'symmetric: {asym}'\nprint(f'VERIFIED log-CI asymmetry: left={left:.4f}, right={right:.4f}, asym={asym:.3f}')\n"
+        },
+        "review": {
+          "verdict": "needs review",
+          "note": "Asymmetry is reproducible, but this row has only 1 event in the risk interval and 3 in the comparison interval. Non-symmetric intervals can arise with very sparse Poisson counts; the paper does not specify the exact confidence-interval method. The interval includes 1 either way."
+        }
+      },
+      "detector": "table CI check"
+    }
+  ],
+  "assumptions": [
+    {
+      "category": "comparator-validity",
+      "premise": "Comparator arm (Placebo (composition not specified in summary)) is treated as an adequate safety baseline for COVID-19 mRNA vaccines.",
+      "citation_status": "implied",
+      "verdict": "contested",
+      "load_bearing": true,
+      "market_blindspot": false,
+      "evidence_summary": "Control is called 'placebo' without stating whether it is inert saline or contains adjuvant/stabilizer/excipient; requires SAP/protocol/EPAR composition check.",
+      "source": "PMC8511971 :: Comparator arm (Placebo (composition not specified in summary))"
+    },
+    {
+      "category": "endpoint-surrogate",
+      "premise": "Safety follow-up window (SAE=21d) is sufficient to detect delayed or chronic adverse events for COVID-19 mRNA vaccines.",
+      "citation_status": "implied",
+      "verdict": "unverified",
+      "load_bearing": true,
+      "market_blindspot": false,
+      "evidence_summary": "Maximum extracted safety follow-up is 84.0 days (SAE=21d); cannot rule out longer-latency events.",
+      "source": "PMC8511971 :: Safety follow-up"
+    }
+  ],
+  "leads": [
+    {
+      "target": "PROTOCOL_COMPOSITION:PMC8511971",
+      "lead_type": "protocol_composition",
+      "description": "Verify exact placebo composition in SAP/EPAR for COVID-19 mRNA vaccines (PMC8511971)",
+      "why": "Summary says 'placebo' without specifying inert saline vs excipient/adjuvant.",
+      "strength": 4,
+      "status": "open"
+    }
+  ],
+  "needs_review": [
+    {
+      "reason": "Comparator detector misread a Discussion reference to the placebo groups of earlier phase 3 trials. This study's primary comparators were vaccinated people 22-42 days after vaccination, with supplemental unvaccinated comparators.",
+      "candidate_flag": {
+        "claim": "Verify exact placebo composition in SAP/EPAR for COVID-19 mRNA vaccines (PMC8511971)",
+        "verdict": "innocent explanation"
+      }
+    },
+    {
+      "reason": "Follow-up-window assumption: limiting the primary risk interval to days 1-21 cannot rule out delayed events. The authors explicitly disclose this in the fourth and fifth limitations.",
+      "candidate_flag": {
+        "claim": "Primary risk interval is limited to 21 days.",
+        "verdict": "innocent explanation; disclosed limitation"
+      }
+    }
+  ],
+  "method": [
+    {
+      "name": "fetch_europepmc_fulltext_xml",
+      "detail": "failed: The read operation timed out"
+    },
+    {
+      "name": "audit_design_tricks [main]",
+      "detail": "ran: Counting windows, immortal time, run-in selection, composite endpoints"
+    },
+    {
+      "name": "audit_assumptions [main]",
+      "detail": "ran: Placebo, surrogate endpoints, causal claims"
+    },
+    {
+      "name": "statcheck_text [main]",
+      "detail": "ran, no applicable input: Reported test statistic / p-value pairs found: 0"
+    },
+    {
+      "name": "prose CI check [main]",
+      "detail": "ran: 9 confidence intervals extracted automatically"
+    },
+    {
+      "name": "audit_design_tricks [supplement]",
+      "detail": "ran: Counting windows, immortal time, run-in selection, composite endpoints"
+    },
+    {
+      "name": "audit_assumptions [supplement]",
+      "detail": "ran: Placebo, surrogate endpoints, causal claims"
+    },
+    {
+      "name": "statcheck_text [supplement]",
+      "detail": "ran, no applicable input: Reported test statistic / p-value pairs found: 0"
+    },
+    {
+      "name": "prose CI check [supplement]",
+      "detail": "ran: 0 confidence intervals extracted automatically"
+    },
+    {
+      "name": "table CI check",
+      "detail": "ran: 55 complete numeric rate-ratio confidence intervals extracted from Tables 3-4 and eTables 5-6 by fallback parser"
+    },
+    {
+      "name": "analyze_nose_dependencies",
+      "detail": "ran: Comparator classification and follow-up horizon"
+    },
+    {
+      "name": "fetch_crossref_status",
+      "detail": "ran: {\"doi\": \"10.1001/jama.2021.15072\", \"title\": \"Surveillance for Adverse Events After COVID-19 mRNA Vaccination\", \"container\": \"JAMA\", \"is_retracted_or_updated\": false, \"updates\": [], \"relations\": {}, \"funder\": [], \"license\": []}"
+    },
+    {
+      "name": "PRNG fingerprinting",
+      "detail": "not run: No individual-level or source-data series; published paper and supplement contain aggregate tables."
+    },
+    {
+      "name": "duplicate series scan",
+      "detail": "not run: No raw data workbook or CSV was available."
+    },
+    {
+      "name": "GRIM/GRIMMER and Carlisle-Stouffer",
+      "detail": "not run: Observational study; no randomized baseline table with integer-scale means/SDs or baseline p-values."
+    },
+    {
+      "name": "CONSORT flow and ClinicalTrials.gov adverse-event denominators",
+      "detail": "not run: Not a clinical trial; no trial registry results apply."
+    },
+    {
+      "name": "COI XML extraction and cross-paper comparison",
+      "detail": "not run: Europe PMC and NCBI full-text XML were unavailable; cross-paper tracing was outside the requested scope."
+    }
+  ],
+  "created_at": 1798733251.9167464,
+  "manual_findings": [
+    {
+      "claim": "Table 2 age-group dose counts sum to 11,844,257, which is 871 fewer than the total of 11,845,128. All 871 are mRNA-1273 doses (498 first doses and 373 second doses). Sex and race/ethnicity groups match the totals. No explanation found in the table footnotes or supplement.",
+      "verdict": "needs review",
+      "recipe": "recipes/verify_table2_age.py"
+    },
+    {
+      "claim": "Results text says people aged 18-49 received the largest number of doses (5,124,940). In Table 2, 5,124,940 is the surveillance population in that age group; their dose count is 5,329,726.",
+      "verdict": "confirmed",
+      "recipe": "recipes/verify_numbers.py"
+    },
+    {
+      "claim": "Some Table 3 rates differ from events divided by the overall person-time. Likely explanation: follow-up differs by outcome because some outcomes exclude people with recent COVID-19, and informative strata depend on the outcome. Appendicitis has no COVID-19 exclusion, so there is no outcome-specific caption explaining its difference; denominators per outcome are not published.",
+      "verdict": "innocent explanation",
+      "recipe": "recipes/verify_numbers.py"
+    }
+  ]
+}
