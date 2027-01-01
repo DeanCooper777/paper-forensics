@@ -1,0 +1,127 @@
+{
+ "schema_version": "1.0",
+ "id": "PMC13350843",
+ "target": "10.1038/s41598-026-60684-7",
+ "title": "DNA signatures preserved in the official 1978 sample collection of the Shroud of Turin",
+ "model": "claude",
+ "outcome": "overstated",
+ "summary": "The paper reports its contamination openly, shows results for every sample, finds no sign that its animal or plant DNA is old, and says plainly that this method cannot date the Shroud. A few conclusions go further than that. It says radiocarbon dating 'confirms' that two reliquary threads were used in repairs in 1534 and 1694, but neither year is inside the likely date ranges in its own Figure 3. Those ranges mark when the flax grew, so older linen could have been used; the authors do not discuss this. The dates allow the repairs but do not confirm them. The 'Mediterranean origins or transit' reading rests on DNA of unknown age, and nearly all the coral comes from one dust sample. The suggestion that the yarn may have been made in India rests on earlier work, not the new data. None of this says how old the Shroud is or where it was made.",
+ "flags": [
+  {
+   "kind": "overstatement",
+   "claim": "The Conclusions say radiocarbon dating of two reliquary threads 'confirms their use in mending and patching efforts' in '1534 and 1694 CE'. The text gives outer ranges, 1451-1622 and 1642-1800, and says they overlap the 1532 fire and the 1694 work. Figure 3 openly prints the split ranges (95.4%): 1451-1518 or 1588-1622, and 1642-1673 or 1777-1800. The events fall in the gaps. A radiocarbon date marks when the flax grew, not when the thread was used, so older linen could have been used in the repairs. The authors do not discuss this. By my calibration, the chance that the flax grew before the event is about 0.73 for 1534 and 0.53 for 1694. So the dates allow the repairs but do not confirm them, and no other evidence is given linking these threads to a patch. The abstract says only that the dates are 'consistent with their use', and the text says the threads came from the reliquary each time it reports the dates.",
+   "severity": "moderate",
+   "source": "10.1038/s41598-026-60684-7 :: Abstract (p. 1); Radiocarbon dating (pp. 4-5); Figure 3; Conclusions (p. 12); Dataset S1C",
+   "detail": {
+    "integrity": "moderate",
+    "impact": "moderate",
+    "recomputed": {
+     "statistic": "Do the dates confirm use in 1534 and 1694?",
+     "reported": "Ranges 1451-1622 and 1642-1800 said to overlap the events",
+     "recomputed": "Neither year is in a 95.4% range; probability the flax grew by then 0.73 and 0.53. Flax grown in exactly those years would be 4.1 and 5.3 sigma off; that figure does not test older linen",
+     "method": "Figure 3 ranges; IntCal20 calibration, every calendar year equally likely beforehand",
+     "recipe": "from math import exp\n# Fig. 3 / Dataset S1C: 14C ages and 95.4% ranges. IntCal20 (Reimer et al. 2020): curve and sigma at the repair years\nS={'R58-1':dict(age=382,sd=18,ranges=[(1451,1518),(1588,1622)],year=1534,curve=298,csd=10),'R58-2':dict(age=230,sd=17,ranges=[(1642,1673),(1777,1800)],year=1694,curve=129,csd=9)}\n# IntCal20 14C age for every year AD 1400-1950 (curve sigma taken as 10 throughout)\nC=dict(zip(range(1400,1951),map(int,'568 566 564 561 558 555 551 546 542 538 534 531 529 527 526 526 526 526 525 524 522 518 514 509 504 500 496 493 491 490 489 488 486 484 482 478 475 471 468 465 463 460 457 454 450 446 443 439 435 432 429 427 425 423 420 416 411 406 401 397 393 392 391 392 393 394 395 394 393 392 391 391 390 388 386 383 380 377 375 373 371 370 369 368 368 368 368 368 367 366 365 364 363 361 360 358 357 356 356 355 355 355 354 353 352 351 350 349 348 346 345 343 342 341 341 341 341 341 340 339 336 334 331 328 325 321 317 313 309 306 303 301 299 298 298 299 300 302 304 306 308 309 310 311 310 309 308 307 307 307 309 311 313 315 316 317 318 320 321 323 325 326 327 326 325 323 322 321 321 321 323 324 326 327 329 330 332 333 334 334 335 335 335 335 335 334 334 335 336 338 340 343 345 347 349 351 351 352 353 354 355 357 360 363 365 366 366 364 362 360 358 357 357 357 357 356 355 352 348 345 341 337 333 331 330 329 329 330 330 328 326 324 320 315 311 306 302 298 295 291 287 282 278 274 270 267 264 261 257 254 252 250 248 247 245 244 242 239 236 233 229 225 221 217 214 210 206 201 196 192 187 183 179 177 176 176 176 176 175 173 171 168 166 163 159 156 153 150 147 144 141 138 135 132 129 125 122 118 115 112 110 108 107 107 108 108 108 108 107 105 103 101 99 98 97 96 96 97 100 103 107 111 115 119 123 127 131 135 140 145 149 154 157 159 160 161 162 163 165 167 170 173 176 178 180 180 180 180 179 178 177 175 172 169 166 163 161 159 158 159 161 165 168 171 174 177 179 182 184 185 185 183 181 178 175 174 174 176 179 184 189 195 200 205 209 214 218 221 224 227 228 227 225 221 215 207 198 189 180 173 167 163 161 159 157 156 153 150 145 139 133 127 121 117 113 110 107 106 105 104 104 105 104 104 102 100 98 96 96 96 98 100 104 108 112 117 121 124 127 128 129 129 128 127 126 125 124 124 123 124 124 125 126 127 127 127 126 125 125 124 125 126 127 128 129 128 127 125 124 123 124 125 127 129 130 130 130 128 125 121 118 116 114 114 115 116 117 116 115 113 110 107 103 101 99 99 98 99 98 97 96 95 95 96 99 102 106 110 113 116 118 119 119 120 121 123 126 129 132 135 137 140 141 143 146 149 153 156 160 162 163 164 163 162 161 160 160 161 163 166 170 174 178 181 185 188 190 193 195 197 199'.split())))\nfor n,s in S.items():\n    assert not any(a<=s['year']<=b for a,b in s['ranges']); z=(s['age']-s['curve'])/(s['sd']**2+s['csd']**2)**.5\n    w={y:exp(-(s['age']-C[y])**2/2/(s['sd']**2+100)) for y in range(1400,1951)}\n    s['p']=sum(v for y,v in w.items() if y<=s['year'])/sum(w.values())\n    print(n,s['year'],'is outside both printed ranges; flax grown that exact year would be %.1f sigma off; P(flax grown by then) = %.2f'%(z,s['p'])); assert z>4\nassert abs(S['R58-1']['p']-.73)<.02 and abs(S['R58-2']['p']-.53)<.02\n"
+    }
+   }
+  },
+  {
+   "kind": "conclusion-unsupported",
+   "claim": "Near the end of the discussion the paper says its reappraisal suggests 'the possibility that the yarn was produced in India'. The new data do not support this, and the authors disclose that they could not confidently place any new sequence in the South Asian lineages. The idea rests on their 2015 study, where about 38.7% of human reads were assigned to Indian lineages, and on the possible origin of the word 'Sindon'. Human DNA on a cloth can show contact with people, not where the yarn was spun. In 2015 those lineages came from 8 sequences, and read counts after PCR copying do not count people. The 2015 paper called recent contamination 'extremely likely'; the new paper does not repeat that. It also says the 2015 result came from hypervariable segment I, but 7 of the 8 sequences came from a different gene. In the authors' favour, the idea is worded as a possibility and is absent from the abstract and the Conclusions.",
+   "severity": "low",
+   "source": "10.1038/s41598-026-60684-7 :: Introduction (p. 2); Reappraisal (p. 11, second-last sentence); compare 10.1038/srep14484, Table 2 and Discussion",
+   "detail": {
+    "integrity": "moderate",
+    "impact": "low",
+    "recomputed": {
+     "statistic": "Locus of the 2015 sequences assigned to M39, M56, R7 and R8",
+     "reported": "Hypervariable segment I",
+     "recomputed": "7 of 8 come from ND5; 1 from the D-loop",
+     "method": "Count of Table 2 in the 2015 paper",
+     "recipe": "# Barcaccia et al. 2015 (PMC4593049), Table 2: locus of every sequence placed in the four Indian lineages\nt=[('M39','D-loop'),('M56','ND5'),('M56','ND5'),('R7','ND5'),('R8','ND5'),('R8','ND5'),('R8','ND5'),('R8','ND5')]\nn=sum(l=='ND5' for _,l in t); print(n,'of',len(t),'come from the ND5 gene, not hypervariable segment I'); assert (n,len(t))==(7,8)\n"
+    }
+   }
+  },
+  {
+   "kind": "overstatement",
+   "claim": "The Conclusions say red coral, livestock, cats and dogs 'suggest Mediterranean origins or transit through Mediterranean regions', and that the study shows 'the biological traces left by centuries of social, cultural, and ecological engagement'. The results do not show how old any of these traces are. Page 7 reports no detectable DNA damage of the kind expected in old material in any animal or plant with more than 100 contigs. The abstract and Conclusions leave this result out. Lack of damage does not prove a trace is modern, but it gives no support for an early one. Livestock, cats and dogs live almost everywhere, so they do not point to the Mediterranean. Coral does, but it has long been traded and made into jewellery. In the authors' favour, the wording is hedged, 'transit' can cover the documented centuries in Italy, and they say 'much of the environmental Shroud's contamination occurred in recent centuries' (p. 10).",
+   "severity": "moderate",
+   "source": "10.1038/s41598-026-60684-7 :: Plant and animal taxa (pp. 6-7); Reappraisal (p. 10); Conclusions (pp. 11-12); Figures S4 and S5",
+   "detail": {
+    "integrity": "moderate",
+    "impact": "moderate"
+   }
+  },
+  {
+   "kind": "overstatement",
+   "claim": "Red coral is given as 33.3% of animal DNA, and the abstract calls it 'abundant'. The figure pools seven samples. Of 12,063 coral contigs (assembled DNA fragments), 12,025 (99.7%) come from one vacuum-dust sample, C3_ha. Without it, coral is about 0.2%, and three samples have none. (The 0.2% uses the 39 listed animal taxa, 35,059 contigs in all; the figure's own total is 36,187.) Other headline species are also concentrated: 97.8% of cat contigs are in one sample, and 91.2% of chicken contigs come from the reliquary threads, not the Shroud. The percentages also leave out human DNA. Best innocent reading: Figure 5 and Dataset S8 show every sample, and the text notes that coral and carrot stand out in specific samples. For carrot, it says nearly all contigs came from sample C10. For coral, neither the text nor the abstract says one sample supplies almost all of it.",
+   "severity": "moderate",
+   "source": "10.1038/s41598-026-60684-7 :: Abstract (p. 1); Plant and animal taxa (p. 6); Figure 5; Table S1; Dataset S8",
+   "detail": {
+    "integrity": "moderate",
+    "impact": "moderate",
+    "recomputed": {
+     "statistic": "Share of coral contigs by sample",
+     "reported": "33.3% of animal contigs",
+     "recomputed": "99.7% of coral is in one sample; about 0.2% of listed animal contigs in the other six together",
+     "method": "Counts from Dataset S8",
+     "recipe": "# Dataset S8 (MOESM9). Order: AB1, C/D12, R58, C3_ha, C10_gl, C12_fe, B12\ncoral=[11,1,0,12025,26,0,0]; cat=[141,2,16,6,7,1,7684]; hen=[181,12,3130,45,11,10,44]; carrot=[4,1,3,0,3769,0,1]\nanimals=[8538,297,4295,12214,163,48,9504]   # sums of the 39 listed animal taxa per sample\nplants=[2782,737,269,134,4361,32,1736]      # sums of the 60 listed plant taxa per sample\nprint('coral pooled %.1f%%'%(100*sum(coral)/36187)); assert round(100*sum(coral)/36187,1)==33.3\nfor n,v in (('coral',coral),('cat',cat),('chicken',hen),('carrot',carrot)): print(n,'largest single-sample share %.1f%%'%(100*max(v)/sum(v)))\nprint('coral % by sample',[round(100*a/b,1) for a,b in zip(coral,animals)]); print('carrot % by sample',[round(100*a/b,1) for a,b in zip(carrot,plants)])\nc=sum(coral)-coral[3]; d=sum(animals)-animals[3]; print('coral without C3_ha: %d of %d = %.1f%%'%(c,d,100*c/d)); assert (c,round(100*c/d,1))==(38,0.2)\nassert round(100*max(coral)/sum(coral),1)==99.7 and round(100*max(hen)/sum(hen),1)==91.2\n"
+    }
+   }
+  }
+ ],
+ "needs_review": [
+  {
+   "reason": "Sample labels conflict. MOESM6 and the bacteria and fungi sheets of Dataset S4 use 'C3' and 'A11' where other files use C/D12 and R58; in MOESM6 the read totals match C/D12 and R58 exactly. A11 is also the name of a Shroud foot sample said to have given no genomic data. MOESM7 uses C/D12 and R58, which suggests old working labels. The text places C/D12 at the hands; Table S1 and Figure 1 place it at the feet."
+  },
+  {
+   "reason": "Salt-loving archaea (Halobacteria) are read as a sign of 'salt preservation or saline storage conditions'; the authors also offer flax retting in salty water. They are only 0.01-0.06% of reads, and 7 assembled contigs. At that level some reads could be misassigned; that is my inference, not something shown."
+  },
+  {
+   "reason": "The 'Near Eastern' share of 55.6% from 2015 is not printed in that paper. Reading its Figure 2 by eye, the figure is reproduced (about 56%) only if haplogroup H2 is counted as Near Eastern, along with others. The new paper calls H2a2 Western Eurasian and says it can appear in any sample without distinctive markers. This is my reconstruction; the authors do not state their grouping."
+  },
+  {
+   "reason": "Human DNA content differs between Table S1/Figure 1 and Dataset S1B: 47.18% against 55.26% for AB1, 39.60% against 28.08% for B12, 18.68% against 35.10% for C10_gl. Different sequencing runs or an average across libraries may explain this."
+  },
+  {
+   "reason": "I found no DNA extraction or library blank reported. The 2015 paper reports 'internal negative controls'. The DNA control here was a linen thread deliberately touched by an operator, and its animal and plant counts are not in the taxon tables. Blanks may have been run but not reported."
+  },
+  {
+   "reason": "The carrot comparison tests 100 random draws of 20 contigs from the same 1,787, so its p-values depend on the number of draws. The direction (closest to improved cultivars) is plausible, and the authors use it to argue for recent contamination."
+  },
+  {
+   "reason": "The carrot text gives sample C10 as 94.4% of contigs (1,787). Unique contigs listed for the other samples would make it over 99%; a total of about 1,893, not stated, would give 94.4%."
+  },
+  {
+   "reason": "The ostracod Notodromas monacha and giant panda each have 21 contigs. Giant panda is an unlikely contaminant, so counts this small may include false matches."
+  },
+  {
+   "reason": "The 2024 release letter lists 5 test tubes and 4 jars; the Methods list 7 tubes, 4 jars and a microscope slide. The Methods call the collection new, while the proteomics section says samples had earlier DNA extraction attempts. Another hand-over or earlier work may explain both."
+  }
+ ],
+ "method": [
+  {
+   "name": "Text, figures and tables",
+   "detail": "Read the article, published PDF, Figures 1, 3, 5, 6 and 7, and supplementary files MOESM1, 2, 3, 5, 6, 7, 8 and 9 in part or in full. Quotes checked against the PDF."
+  },
+  {
+   "name": "Counts",
+   "detail": "Recomputed the taxon totals and percentages in Dataset S8 from the original spreadsheet. The pooled percentages for coral, dog, cat, chicken, carrot and wheat are arithmetically right; one row (horse) is out by 1."
+  },
+  {
+   "name": "Radiocarbon",
+   "detail": "Recalibrated both dates with the IntCal20 curve. The published two-part ranges reproduce to within a few years, with a small extra modern tail for R58-2."
+  },
+  {
+   "name": "Earlier versions",
+   "detail": "Compared with the 2015 paper and the March 2026 preprint abstract, which said the dating provides evidence of repair use in 1534 and 1694. The published abstract softened this to consistent with; the Conclusions still say confirms."
+  },
+  {
+   "name": "Published criticism",
+   "detail": "Scientific American (9 April 2026, on the preprint) raised some of these concerns first: outside experts questioned the animal, plant and coral identifications and said more validation was needed, and a historian said the cloth had been contaminated in ways that cannot be traced. One of the experts thought the human and microbial findings likely trustworthy. https://www.scientificamerican.com/article/no-shroud-of-turin-dna-analysis-doesnt-show-relics-origins-experts-say/"
+  },
+  {
+   "name": "Not checked",
+   "detail": "Raw sequencing reads were not downloaded, by design. Species assignments, damage tests, kinship results, protein identifications and the contents of MOESM10 were not re-analysed."
+  }
+ ]
+}
