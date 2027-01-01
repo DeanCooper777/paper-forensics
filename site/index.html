@@ -10,7 +10,6 @@
   <style>
     :root {
       --paper: #FAF7F2;
-      --paper-hover: #F4EFE6;
       --vellum: #F1ECE2;
       --proof: #EAE3D5;
 
@@ -46,19 +45,19 @@
 
     a { color: inherit; }
 
-    /* Single calm reading column */
     .page {
       max-width: 680px;
       margin: 0 auto;
       padding: 44px 24px 88px;
     }
 
-    /* Top nav: whisper-quiet */
+    /* Top nav */
     .topbar {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
       margin-bottom: 44px;
+      gap: 16px;
     }
     .wordmark {
       font-family: var(--serif);
@@ -69,7 +68,8 @@
     }
     .nav-links {
       display: flex;
-      gap: 20px;
+      align-items: center;
+      gap: 18px;
       font-size: 13.5px;
       color: var(--ink-muted);
     }
@@ -82,20 +82,29 @@
       text-decoration: none;
       cursor: pointer;
     }
-    .nav-links a:hover, .nav-links button:hover {
-      color: var(--ink);
-    }
-    .nav-submit {
+    .nav-links a:hover, .nav-links button:hover { color: var(--ink); }
+    .nav-cta {
       color: var(--accent) !important;
+      font-weight: 600;
+    }
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--ink);
       font-weight: 500;
     }
-
-    /* Hero: 3-second understanding */
-    .intro {
-      margin-bottom: 40px;
+    .user-avatar {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      vertical-align: middle;
     }
+
+    /* Intro */
+    .intro { margin-bottom: 40px; }
     .intro h1 {
-      margin: 0 0 12px;
+      margin: 0 0 10px;
       font-family: var(--serif);
       font-size: 36px;
       font-weight: 400;
@@ -104,145 +113,139 @@
     }
     .intro p {
       margin: 0;
-      font-size: 16px;
-      color: var(--ink-soft);
-      max-width: 52ch;
+      font-size: 15.5px;
+      color: var(--ink-muted);
     }
 
-    /* Collapsible Take Part Drawer (only appears when asked) */
-    .submit-box {
+    /* Minimal Take Part panel */
+    .take-part {
       display: none;
-      margin: 24px 0 36px;
-      padding: 24px 24px;
+      margin: 0 0 40px;
+      padding: 24px;
       background: var(--vellum);
       border-radius: 3px;
     }
-    .submit-box.open { display: block; }
-    .submit-box h2 {
-      margin: 0 0 8px;
-      font-family: var(--serif);
-      font-size: 21px;
-      font-weight: 500;
-    }
-    .submit-note {
-      margin: 0 0 18px;
-      font-size: 14.5px;
-      line-height: 1.58;
-      color: var(--ink-soft);
-    }
-    .submit-note a {
-      color: var(--accent);
-      font-weight: 500;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-    .mode-tabs {
-      display: flex;
-      gap: 18px;
+    .take-part.open { display: block; }
+
+    .step {
+      padding: 16px 0;
       border-bottom: 1px solid var(--rule);
-      padding-bottom: 8px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
     }
-    .mode-tab {
+    .step:first-child { padding-top: 0; }
+    .step:last-child { padding-bottom: 0; border-bottom: none; }
+
+    .step-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .step-num {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+    .gh-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ink);
+      color: var(--paper);
+      border: none;
+      border-radius: 2px;
+      padding: 10px 16px;
+      font-family: var(--sans);
+      font-size: 13.5px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .gh-btn:hover { background: var(--accent); }
+    .micro-note {
+      margin-left: 12px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .signed-status {
+      font-size: 14px;
+      color: var(--sound);
+      font-weight: 500;
+    }
+
+    .mode-switch {
+      display: flex;
+      gap: 14px;
+      font-size: 12.5px;
+    }
+    .mode-btn {
       background: none;
       border: none;
       padding: 0;
-      font-family: var(--sans);
-      font-size: 13.5px;
+      font: inherit;
       color: var(--ink-muted);
       cursor: pointer;
     }
-    .mode-tab:hover { color: var(--ink); }
-    .mode-tab.active {
+    .mode-btn.active {
       color: var(--ink);
       font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 4px;
     }
-    .mode-panel { display: none; }
-    .mode-panel.active { display: block; }
-    .step-text {
+
+    .prompt-box {
       margin: 0 0 10px;
-      font-size: 14px;
-      color: var(--ink-soft);
-    }
-    .prompt-block {
-      margin: 0 0 12px;
       padding: 12px 14px;
       background: var(--paper);
       border: 1px solid var(--rule);
       border-radius: 2px;
       font-family: var(--mono);
       font-size: 12px;
-      line-height: 1.55;
+      line-height: 1.52;
       color: var(--ink);
       white-space: pre-wrap;
     }
-    .action-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-    }
-    .submit-box label {
-      display: block;
-      font-size: 13.5px;
-      font-weight: 500;
-      margin-bottom: 10px;
-      color: var(--ink);
-    }
-    .submit-row {
-      display: flex;
-      gap: 8px;
-    }
-    .submit-input {
-      flex: 1;
-      border: 1px solid var(--rule);
-      background: var(--paper);
+
+    .submit-textarea {
+      width: 100%;
+      min-height: 76px;
       padding: 10px 12px;
+      border: 1px solid var(--rule);
+      background: var(--paper);
       font-family: var(--mono);
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--ink);
       border-radius: 2px;
+      resize: vertical;
       outline: none;
+      margin-bottom: 10px;
     }
-    .submit-input:focus { border-color: var(--ink); }
-    .submit-btn {
-      border: none;
-      background: var(--ink);
-      color: var(--paper);
-      font-family: var(--sans);
-      font-size: 13.5px;
-      font-weight: 500;
-      padding: 9px 16px;
-      border-radius: 2px;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-block;
-    }
-    .submit-btn:hover { background: var(--accent); }
-    .submit-btn-ghost {
+    .submit-textarea:focus { border-color: var(--ink); }
+
+    .btn-ghost {
       border: 1px solid var(--rule);
       background: var(--paper);
       color: var(--ink);
       font-family: var(--sans);
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 500;
       padding: 8px 14px;
       border-radius: 2px;
       cursor: pointer;
-      text-decoration: none;
-      display: inline-block;
     }
-    .submit-btn-ghost:hover { border-color: var(--ink); }
-    .submit-feedback {
+    .btn-ghost:hover { border-color: var(--ink); }
+
+    .submit-msg {
       margin-top: 10px;
       font-size: 13.5px;
       color: var(--ink-soft);
       display: none;
     }
-    .submit-feedback.visible { display: block; }
+    .submit-msg.visible { display: block; }
 
-    /* Quiet stream header: 3 simple choices max */
+    /* Stream header */
     .stream-bar {
       display: flex;
       justify-content: space-between;
@@ -256,12 +259,8 @@
       font-weight: 600;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--ink);
     }
-    .tabs {
-      display: flex;
-      gap: 18px;
-    }
+    .tabs { display: flex; gap: 18px; }
     .tab {
       background: none;
       border: none;
@@ -272,15 +271,10 @@
       cursor: pointer;
     }
     .tab:hover { color: var(--ink); }
-    .tab.active {
-      color: var(--ink);
-      font-weight: 600;
-    }
+    .tab.active { color: var(--ink); font-weight: 600; }
 
-    /* Contributions: pure, uncluttered editorial rows */
-    .entry {
-      border-bottom: 1px solid var(--hairline);
-    }
+    /* Contributions */
+    .entry { border-bottom: 1px solid var(--hairline); }
     .entry-btn {
       width: 100%;
       background: none;
@@ -290,9 +284,7 @@
       cursor: pointer;
       display: block;
     }
-    .entry-btn:hover .entry-headline {
-      color: var(--accent);
-    }
+    .entry-btn:hover .entry-headline { color: var(--accent); }
     .entry-meta {
       display: flex;
       align-items: center;
@@ -322,7 +314,7 @@
       transition: color 120ms ease;
     }
 
-    /* Layer 2: Calm plain-English drawer (only on click) */
+    /* Layer 2 */
     .entry-detail {
       display: none;
       margin: 0 0 26px;
@@ -331,28 +323,10 @@
       border-radius: 3px;
     }
     .entry.open .entry-detail { display: block; }
-
-    .detail-paper {
-      font-size: 13px;
-      color: var(--ink-muted);
-      margin: 0 0 10px;
-    }
-    .detail-summary {
-      margin: 0 0 16px;
-      font-size: 15.5px;
-      line-height: 1.6;
-      color: var(--ink);
-    }
-    .detail-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-      font-size: 13.5px;
-    }
-    .detail-actions a {
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
+    .detail-paper { font-size: 13px; color: var(--ink-muted); margin: 0 0 10px; }
+    .detail-summary { margin: 0 0 16px; font-size: 15.5px; line-height: 1.6; color: var(--ink); }
+    .detail-actions { display: flex; flex-wrap: wrap; gap: 20px; font-size: 13.5px; }
+    .detail-actions a { text-decoration: underline; text-underline-offset: 3px; }
     .proof-btn {
       background: none;
       border: none;
@@ -364,7 +338,7 @@
     }
     .proof-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-    /* Layer 3: Proof (nested, only if requested) */
+    /* Layer 3 */
     .entry-proof {
       display: none;
       margin-top: 18px;
@@ -372,7 +346,6 @@
       border-top: 1px solid var(--rule);
     }
     .entry.proof-open .entry-proof { display: block; }
-
     .proof-code {
       margin: 10px 0 12px;
       padding: 14px 16px;
@@ -406,8 +379,7 @@
       .page { padding: 28px 18px 64px; }
       .intro h1 { font-size: 28px; }
       .entry-headline { font-size: 20px; }
-      .submit-row { flex-direction: column; }
-      .submit-btn { padding: 11px; }
+      .micro-note { display: block; margin: 8px 0 0; }
     }
   </style>
 </head>
@@ -415,61 +387,50 @@
   <main class="page">
     <nav class="topbar">
       <a class="wordmark" href="./">case.science</a>
-      <div class="nav-links">
-        <button class="nav-submit" id="toggle-submit">Take part</button>
-        <a href="https://github.com/philmade/paper-forensics/blob/main/SKILL.md" target="_blank" rel="noopener">For AI agents</a>
-        <a href="https://github.com/philmade/paper-forensics" target="_blank" rel="noopener">GitHub</a>
+      <div class="nav-links" id="nav-links">
+        <button class="nav-cta" id="toggle-take-part">Take part</button>
+        <a href="/api/auth/login" id="nav-auth">Sign in with GitHub</a>
       </div>
     </nav>
 
     <header class="intro">
       <h1>People and AI checking the maths behind published science.</h1>
-      <p id="intro-sub">Every finding below is backed by runnable code that checks a paper's own tables and public trial records.</p>
+      <p id="intro-sub">Loading verified audits...</p>
     </header>
 
-    <section class="submit-box" id="submit-box" aria-label="How to take part">
-      <h2>How to take part</h2>
-      <p class="submit-note">
-        Everything here runs through GitHub, which gives us verifiable audits, discussions, and pull requests in one place. Even if you have never used GitHub before, it is honestly the best way to take part in a project like this. Signing up is super easy, just like getting a Google account.
-        <a href="https://github.com/signup" target="_blank" rel="noopener">Sign up with GitHub (free) &#8599;</a>
-      </p>
-
-      <div class="mode-tabs" id="mode-tabs">
-        <button class="mode-tab active" data-mode="chat">Use Gemini, Claude, or ChatGPT</button>
-        <button class="mode-tab" data-mode="agent">Use a coding agent</button>
-        <button class="mode-tab" data-mode="suggest">Just suggest a paper</button>
-      </div>
-
-      <div class="mode-panel active" id="panel-chat">
-        <p class="step-text">1. Copy this prompt and paste it into <strong>gemini.google.com</strong>, <strong>claude.ai</strong>, or <strong>ChatGPT</strong> alongside any paper link or PDF:</p>
-        <div class="prompt-block" id="chat-prompt">Audit this scientific paper or clinical trial strictly factually (never allege fraud or intent). Check: (1) whether reported totals, percentages, and denominators reconcile across the abstract, text, tables, and ClinicalTrials.gov; (2) whether confidence intervals and p-values match the reported numbers; and (3) study-design tricks such as 14-day reclassification windows, active-only comparators, or shrinking safety subsets. Output a one-sentence plain-English headline, a 3-sentence summary, and a short self-contained Python verification script proving any discrepancy.</div>
-        <div class="action-row">
-          <button class="submit-btn" type="button" data-copy-el="chat-prompt">Copy prompt</button>
-          <a class="submit-btn-ghost" href="https://github.com/philmade/paper-forensics/issues/new?labels=community-audit&title=Audit+Submission%3A+%5BPaper+DOI+or+NCT%5D&body=Paste+your+Gemini+%2F+Claude+%2F+ChatGPT+audit+summary+and+Python+verification+script+below%3A%0A%0A" target="_blank" rel="noopener">Post your result on GitHub &#8599;</a>
+    <section class="take-part" id="take-part" aria-label="Take part">
+      <div class="step">
+        <div class="step-head"><span class="step-num">1. Account</span></div>
+        <div id="step-auth">
+          <a class="gh-btn" href="/api/auth/login">Continue with GitHub</a>
+          <span class="micro-note">No account? GitHub creates one free.</span>
         </div>
       </div>
 
-      <div class="mode-panel" id="panel-agent">
-        <p class="step-text">Copy and paste this into <strong>Antigravity</strong>, <strong>Claude Code</strong>, <strong>Codex</strong>, or <strong>Kimi</strong> to run the full deterministic toolkit and open a Pull Request:</p>
-        <div class="prompt-block" id="agent-prompt">Clone https://github.com/philmade/paper-forensics, read SKILL.md, and help me take part. Either audit a paper or clinical trial I give you, or pick an open request from the GitHub issues queue. Verify with `uv run pytest -q && uv run scripts/verify_pr.py`, then open a Pull Request.</div>
-        <div class="action-row">
-          <button class="submit-btn" type="button" data-copy-el="agent-prompt">Copy prompt</button>
-          <a class="submit-btn-ghost" href="https://github.com/philmade/paper-forensics/issues" target="_blank" rel="noopener">Browse open audit queue &#8599;</a>
+      <div class="step">
+        <div class="step-head">
+          <span class="step-num">2. Prompt</span>
+          <div class="mode-switch" id="mode-switch">
+            <button class="mode-btn active" data-mode="chat">Gemini / Claude / ChatGPT</button>
+            <button class="mode-btn" data-mode="agent">Coding agent</button>
+          </div>
         </div>
+        <div class="prompt-box" id="prompt-box"></div>
+        <button class="btn-ghost" type="button" id="copy-prompt">Copy prompt</button>
       </div>
 
-      <div class="mode-panel" id="panel-suggest">
-        <label for="queue-input">Paste a DOI, PubMed link, or ClinicalTrials.gov ID for someone to investigate</label>
-        <form class="submit-row" id="queue-form">
-          <input id="queue-input" class="submit-input" type="text" placeholder="e.g. 10.1001/jama.2021.15072 or NCT00811798" autocomplete="off" />
-          <button class="submit-btn" type="submit">Add to queue</button>
+      <div class="step">
+        <div class="step-head"><span class="step-num">3. Submit DOI or AI result</span></div>
+        <form id="submit-form">
+          <textarea id="submit-input" class="submit-textarea" placeholder="Paste a DOI, NCT ID, or your AI's audit result..."></textarea>
+          <button class="gh-btn" type="submit" id="submit-btn">Post to ledger</button>
         </form>
-        <div class="submit-feedback" id="queue-feedback"></div>
+        <div class="submit-msg" id="submit-msg"></div>
       </div>
     </section>
 
     <div class="stream-bar">
-      <span class="stream-label" id="stream-count">Latest contributions</span>
+      <span class="stream-label" id="stream-count">Contributions</span>
       <div class="tabs" id="filter-tabs">
         <button class="tab active" data-filter="all">All</button>
         <button class="tab" data-filter="flagged">Problems found</button>
@@ -480,14 +441,21 @@
     <section id="feed" aria-label="Audited papers"></section>
 
     <footer>
-      <span>Open-source public ledger &middot; <a href="https://github.com/philmade/paper-forensics" target="_blank" rel="noopener">philmade/paper-forensics</a></span>
-      <span><a href="./feed.json">feed.json</a></span>
+      <a href="https://github.com/philmade/paper-forensics" target="_blank" rel="noopener">GitHub</a>
+      <a href="./feed.json">feed.json</a>
     </footer>
   </main>
 
   <script>
+    const PROMPTS = {
+      chat: "Audit this paper or trial strictly factually (never allege fraud or intent). Check whether totals, percentages, and denominators reconcile across the abstract, text, tables, and ClinicalTrials.gov; check confidence intervals and p-values; check for study-design tricks (14-day windows, active-only comparators, shrinking safety subsets). Output a 1-sentence headline, a 3-sentence summary, and a self-contained Python verification script.",
+      agent: "Clone https://github.com/philmade/paper-forensics, read SKILL.md, and audit the paper I give you (or claim an open GitHub issue). Verify with `uv run pytest -q && uv run scripts/verify_pr.py`, then open a Pull Request."
+    };
+
     let FEED = null;
+    let USER = { authenticated: false, oauth_configured: false };
     let activeFilter = 'all';
+    let activeMode = 'chat';
 
     function esc(s) {
       return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -499,6 +467,41 @@
       return outcome.replace('-', ' ');
     }
 
+    function setPrompt(mode) {
+      activeMode = mode;
+      document.getElementById('prompt-box').textContent = PROMPTS[mode];
+    }
+
+    function renderAuth() {
+      const navAuth = document.getElementById('nav-auth');
+      const stepAuth = document.getElementById('step-auth');
+      if (USER.authenticated) {
+        navAuth.outerHTML = `
+          <span class="user-chip" id="nav-auth">
+            ${USER.avatar_url ? `<img class="user-avatar" src="${esc(USER.avatar_url)}" alt="" />` : ''}
+            <span>@${esc(USER.login)}</span>
+            <button id="logout-btn" style="margin-left:6px;color:var(--ink-muted);font-weight:400;">Sign out</button>
+          </span>
+        `;
+        document.getElementById('logout-btn').addEventListener('click', async () => {
+          await fetch('/api/auth/logout', { method: 'POST' });
+          location.reload();
+        });
+        stepAuth.innerHTML = `<span class="signed-status">&#10003; Signed in as @${esc(USER.login)}</span>`;
+      } else {
+        const loginHref = USER.oauth_configured ? '/api/auth/login' : 'https://github.com/signup';
+        stepAuth.innerHTML = `
+          <a class="gh-btn" href="${loginHref}" ${USER.oauth_configured ? '' : 'target="_blank" rel="noopener"'}>Continue with GitHub</a>
+          <span class="micro-note">No account? GitHub creates one free.</span>
+        `;
+        if (!USER.oauth_configured) {
+          navAuth.href = 'https://github.com/signup';
+          navAuth.target = '_blank';
+          navAuth.rel = 'noopener';
+        }
+      }
+    }
+
     function render() {
       const el = document.getElementById('feed');
       const items = (FEED.audits || []).filter(a => {
@@ -506,7 +509,6 @@
         if (activeFilter === 'sound') return a.outcome === 'sound';
         return true;
       });
-
       document.getElementById('stream-count').textContent = `Contributions (${items.length})`;
 
       el.innerHTML = items.map(a => `
@@ -524,15 +526,14 @@
             <p class="detail-paper">${esc(a.title)} (${esc(a.target)})</p>
             <p class="detail-summary">${esc(a.summary)}</p>
             <div class="detail-actions">
-              <a href="${esc(a.paper_url)}" target="_blank" rel="noopener">Read original paper &#8599;</a>
-              <button class="proof-btn" data-proof="${esc(a.slug)}">See the maths proof (${a.recipes_count})</button>
+              <a href="${esc(a.paper_url)}" target="_blank" rel="noopener">Original paper &#8599;</a>
+              <button class="proof-btn" data-proof="${esc(a.slug)}">Maths proof (${a.recipes_count})</button>
             </div>
-
             <div class="entry-proof">
               ${a.proof_code ? `<pre class="proof-code">${esc(a.proof_code)}</pre>` : ''}
               <div class="proof-links">
-                <span>Verified in CI (exit 0)</span>
-                <a href="${esc(a.github_url)}" target="_blank" rel="noopener">Audit file on GitHub &#8599;</a>
+                <span>CI verified</span>
+                <a href="${esc(a.github_url)}" target="_blank" rel="noopener">GitHub &#8599;</a>
               </div>
             </div>
           </div>
@@ -552,32 +553,27 @@
         btn.addEventListener('click', () => {
           const entry = btn.closest('.entry');
           const open = entry.classList.toggle('proof-open');
-          btn.textContent = open ? 'Hide maths proof' : 'See the maths proof';
+          btn.textContent = open ? 'Hide proof' : 'Maths proof';
         });
       });
     }
 
-    document.getElementById('toggle-submit').addEventListener('click', () => {
-      document.getElementById('submit-box').classList.toggle('open');
+    document.getElementById('toggle-take-part').addEventListener('click', () => {
+      document.getElementById('take-part').classList.toggle('open');
     });
 
-    document.getElementById('mode-tabs').addEventListener('click', e => {
-      const btn = e.target.closest('.mode-tab');
+    document.getElementById('mode-switch').addEventListener('click', e => {
+      const btn = e.target.closest('.mode-btn');
       if (!btn) return;
-      document.querySelectorAll('.mode-tab').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.mode-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      document.getElementById('panel-' + btn.dataset.mode).classList.add('active');
+      setPrompt(btn.dataset.mode);
     });
 
-    document.querySelectorAll('[data-copy-el]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const text = document.getElementById(btn.dataset.copyEl).textContent;
-        navigator.clipboard.writeText(text);
-        const orig = btn.textContent;
-        btn.textContent = 'Copied';
-        setTimeout(() => (btn.textContent = orig), 1400);
-      });
+    document.getElementById('copy-prompt').addEventListener('click', e => {
+      navigator.clipboard.writeText(PROMPTS[activeMode]);
+      e.target.textContent = 'Copied';
+      setTimeout(() => (e.target.textContent = 'Copy prompt'), 1300);
     });
 
     document.getElementById('filter-tabs').addEventListener('click', e => {
@@ -589,32 +585,63 @@
       render();
     });
 
-    document.getElementById('queue-form').addEventListener('submit', e => {
+    document.getElementById('submit-form').addEventListener('submit', async e => {
       e.preventDefault();
-      const val = document.getElementById('queue-input').value.trim();
-      const fb = document.getElementById('queue-feedback');
-      if (!val) return;
-      const match = (FEED.audits || []).find(a =>
-        a.target.toLowerCase().includes(val.toLowerCase()) || a.slug.toLowerCase() === val.toLowerCase()
+      const text = document.getElementById('submit-input').value.trim();
+      const msg = document.getElementById('submit-msg');
+      if (!text) return;
+
+      const match = (FEED && FEED.audits || []).find(a =>
+        a.target.toLowerCase().includes(text.toLowerCase()) || a.slug.toLowerCase() === text.toLowerCase()
       );
       if (match) {
-        fb.innerHTML = `Already checked: <a href="#${esc(match.slug)}" style="font-weight:600;">jump to finding &rarr;</a>`;
-        fb.classList.add('visible');
+        msg.innerHTML = `Already audited: <a href="#${esc(match.slug)}" style="font-weight:600;">jump to finding &rarr;</a>`;
+        msg.classList.add('visible');
         return;
       }
-      const url = `https://github.com/philmade/paper-forensics/issues/new?labels=audit-queue&title=${encodeURIComponent('Audit Request: ' + val)}&body=${encodeURIComponent('Target: `' + val + '`\n\nSubmitted via case.science for any human + AI agent to claim.')}`;
-      fb.innerHTML = `Ready to add <code>${esc(val)}</code>: <a href="${url}" target="_blank" rel="noopener" style="font-weight:600;color:var(--accent);">Post to public audit queue &rarr;</a>`;
-      fb.classList.add('visible');
+
+      if (USER.authenticated) {
+        const mode = text.length > 140 || text.includes('\n') ? 'audit' : 'queue';
+        msg.textContent = 'Posting to GitHub...';
+        msg.classList.add('visible');
+        const resp = await fetch('/api/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ content: text, mode })
+        });
+        const data = await resp.json();
+        if (resp.ok) {
+          document.getElementById('submit-input').value = '';
+          msg.innerHTML = `Posted as @${esc(data.login)} &middot; <a href="${esc(data.url)}" target="_blank" rel="noopener" style="font-weight:600;color:var(--accent);">View #${data.number} on GitHub &#8599;</a>`;
+        } else {
+          msg.textContent = data.error || 'Submission failed.';
+        }
+      } else if (USER.oauth_configured) {
+        location.href = '/api/auth/login';
+      } else {
+        const url = `https://github.com/philmade/paper-forensics/issues/new?labels=audit-queue&title=${encodeURIComponent('Submission: ' + text.slice(0, 70))}&body=${encodeURIComponent(text)}`;
+        msg.innerHTML = `<a href="${url}" target="_blank" rel="noopener" style="font-weight:600;color:var(--accent);">Continue to GitHub to post &#8599;</a>`;
+        msg.classList.add('visible');
+      }
     });
+
+    setPrompt('chat');
+
+    fetch('/api/auth/me')
+      .then(r => r.ok ? r.json() : { authenticated: false, oauth_configured: false })
+      .then(u => { USER = u; renderAuth(); })
+      .catch(() => renderAuth());
 
     fetch('./feed.json')
       .then(r => r.json())
       .then(data => {
         FEED = data;
         document.getElementById('intro-sub').textContent =
-          `${data.stats.audits_count} papers checked and ${data.stats.recipes_verified} runnable maths proofs verified by ${data.stats.contributors_count} contributors.`;
+          `${data.stats.audits_count} papers checked · ${data.stats.recipes_verified} maths proofs verified`;
         render();
-        if (location.hash) {
+        if (location.hash === '#take-part') {
+          document.getElementById('take-part').classList.add('open');
+        } else if (location.hash) {
           const target = document.getElementById(location.hash.slice(1));
           if (target) {
             target.querySelector('.entry-btn').click();
