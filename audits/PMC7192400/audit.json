@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "id": "PMC7192400",
+  "target": "10.1093/jpids/piz010",
+  "title": "Immunogenicity and Safety of a Measles-Mumps-Rubella Vaccine Administered as a First Dose to Children Aged 12 to 15 Months: A Phase III, Randomized, Noninferiority, Lot-to-Lot Consistency Study (PMC7192400, NCT01702428)",
+  "model": "claude",
+  "summary": "The paper, its supplement and the registry agree on flow, baseline, primary outcomes, deaths and SAE totals. All prespecified lot-consistency and noninferiority margins are met on the reported intervals. Enrolment of 5016 versus 5003 is explained in both sources: 13 children received a subject number but no study vaccine. One small fever difference is flagged and two wording points are listed for review; none affects the conclusions.",
+  "outcome": "sound",
+  "flags": [
+    {
+      "kind": "table-mismatch",
+      "severity": "low",
+      "claim": "The text gives fever during days 0-42 as 34.7% in the MMR-RIT group. The registry counts give 1,244 of 3,566, which is 34.9%, a gap of about 5 to 8 children. The MMR II figure agrees (412 of 1,243, 33.1%). A different population or fever definition could explain it, but the sources do not say. No conclusion is affected.",
+      "source": "Results, Safety ('The incidence of fever during D0 to D42 was 34.7% in the MMR-RIT group and 33.1% in the MMR II group'); NCT01702428, any fever, days 0-42",
+      "detail": {
+        "integrity": "moderate",
+        "impact": "low",
+        "recomputed": {
+          "statistic": "Any fever, days 0-42, MMR-RIT",
+          "reported": "34.7%",
+          "recomputed": "1244/3566 = 34.9%",
+          "method": "Sum of the three lot counts in the registry",
+          "recipe": "# Registry NCT01702428, any fever days 0-42, three MMR-RIT lots\nn = 404 + 422 + 418\nN = 1190 + 1176 + 1200\nassert (n, N) == (1244, 3566)\np = 100 * n / N\nassert round(p, 1) == 34.9 and round(p, 1) != 34.7\nassert abs(100 * 412 / 1243 - 33.1) < 0.06\nprint(f\"MMR-RIT fever {p:.2f}% against 34.7% printed\")\n"
+        }
+      }
+    }
+  ],
+  "needs_review": [
+    {
+      "reason": "Varicella vaccine manufacturer: Methods says 'varicella vaccine (VV [Varivax, GSK])', while the trademark statement says 'M-M-R II and Varivax are trademarks of Merck & Co, Inc.' Likely a wording slip; the registry also names Varivax, so the product given is not in doubt."
+    },
+    {
+      "reason": "Supplementary Figure 2 caption gives 'drowsiness and loss of appetite (Day 0–3)', while Methods gives days 0 to 14. The irritability rates the paper cites to this figure (63.3%, 65.9%) equal the registry day 0-14 counts (2258/3566, 819/1243), and the drowsiness and appetite bars look consistent with day 0-14 counts (read by eye), so the caption window appears to be the slip. The caption also gives no window for irritability."
+    }
+  ],
+  "method": [
+    {
+      "name": "flow_and_baseline",
+      "detail": "Checked registry participant flow, drop reasons and baseline against the paper text and Table 1. The registry's pooled MMR-RIT group was treated as the sum of the lots and never added to them. Figure 1 exclusions and cohort sizes also add up."
+    },
+    {
+      "name": "immunogenicity",
+      "detail": "Reproduced the exact CIs and seroresponse-difference CIs in Table 2 from back-derived counts. Checked lot, varicella, hepatitis A and PCV13 margins and matched primary results to the registry. GMC CIs were not recomputed because they need individual data. Paper GMCs are adjusted and registry GMCs are not, so only ratios were compared."
+    },
+    {
+      "name": "rubella_interpretation",
+      "detail": "The rubella intervals lie below no difference (seroresponse difference -2.00 to -0.15; GMC ratio 0.83 to 0.92) but within the margins. Table 2 shows this and the Discussion calls the point estimates 'slightly lower'; not flagged."
+    },
+    {
+      "name": "safety",
+      "detail": "Checked solicited events, rash, convulsions, unsolicited events, SAEs, ER visits, new chronic disease and deaths against the registry and Supplementary Tables 5 and 6. Related SAEs could not be checked: neither the paper, its supplement nor the registry record gives a count. Fever on days 5-12, related fever and grade 3 fever have no counts to check."
+    },
+    {
+      "name": "hepatitis_a_denominators",
+      "detail": "Supplementary Table 3 (88.8%, 87.1%) uses initially seronegative children (748, 271); the registry (88.9%, 87.4%) uses 783 and 285. The different denominators explain the difference."
+    },
+    {
+      "name": "design_and_disclosure",
+      "detail": "Funding, sponsor role, employment and shareholdings are disclosed; author disclosures were not checked against outside sources. The paper reports 92 centers and the registry lists 90 locations; site lists may be compiled differently."
+    },
+    {
+      "name": "not_checked",
+      "detail": "The full protocol, earlier registry versions and individual participant data were not available for this check."
+    }
+  ]
+}
