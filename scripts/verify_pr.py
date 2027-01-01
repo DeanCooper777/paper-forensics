@@ -52,10 +52,15 @@ def main() -> int:
             failures.append(f"{slug}: schema errors -> {errs}")
             continue
 
-        # Zero-intent check
+        # Zero-intent check across summary, flags[].claim, and needs_review[].reason
+        if _RE_INTENT.search(str(payload.get("summary", ""))):
+            failures.append(f"{slug}: zero-intent violation in summary")
         for fl in payload.get("flags", []):
-            if _RE_INTENT.search(fl.get("claim", "")):
+            if _RE_INTENT.search(str(fl.get("claim", ""))):
                 failures.append(f"{slug}: zero-intent violation in claim: {fl.get('claim')}")
+        for nr in payload.get("needs_review", []) or []:
+            if isinstance(nr, dict) and _RE_INTENT.search(str(nr.get("reason", ""))):
+                failures.append(f"{slug}: zero-intent violation in needs_review: {nr.get('reason')}")
 
         # Verify standalone recipe files under audits/<slug>/recipes/*.py
         for rf in sorted((af.parent / "recipes").glob("*.py")):

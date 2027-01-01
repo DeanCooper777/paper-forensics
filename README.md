@@ -28,8 +28,12 @@ uv run pytest -q
 uv run scripts/verify_pr.py
 ```
 
-Every PR is automatically checked by GitHub Actions:
+Every PR is automatically checked by GitHub Actions (in an isolated ephemeral runner):
 - Validates `audits/<slug>/audit.json` against `schema/audit-schema.json`.
-- Executes every attached Python verification Recipe in a sandbox.
-- Enforces factual, zero-intent reporting (observable math and design facts only).
-- Rebuilds `registry/audits.db` on merge so findings compound across contributors.
+- Executes every attached Python verification Recipe with a 10-second timeout.
+- Enforces factual, zero-intent reporting across `summary`, `flags[].claim`, and `needs_review[].reason`.
+- Rebuilds `AUDITS.md` and `site/feed.json` (live at [case.science](https://case.science)) on merge.
+
+> **Security note for local PR review:** `verify_pr.py` runs contributor Python recipes as normal local subprocesses (not an OS sandbox). Always inspect `audits/*/recipes/*.py` before running `verify_pr.py` locally on an untrusted PR, or let GitHub Actions run it in its ephemeral VM.
+
+Licensed under the [MIT License](LICENSE).

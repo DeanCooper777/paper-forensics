@@ -25,6 +25,20 @@ Read the relevant detector module directly (plus `skills/design-tricks/SKILL.md`
 - `engine/detectors/assumptions.py` & `engine/detectors/nose.py` — Load-bearing background premises, comparator-chain chasing, and market-blindspot checks.
 - `engine/detectors/ingestion.py` — Structured Source Data, JATS XML, ClinicalTrials.gov v2, and Crossref/OpenAlex loaders.
 
+## Verdicts and severity definitions
+
+Use consistent `outcome` values in `audit.json`:
+- **`flawed`**: Core arithmetic, confidence intervals, test statistics, or table counts fail recalculation in a way that affects headline findings.
+- **`unsupported`**: The paper's own data contradicts or never tests the headline claim (e.g., case-only comparison presented as case-control risk).
+- **`cannot-certify`**: Omitted denominators, uncollected safety buckets (e.g., `other_at_risk = 0`), or missing source records prevent certifying the headline safety/efficacy claim.
+- **`overstated`**: Core calculations largely hold up, but the abstract/conclusions reach beyond what the study design or validation supports.
+- **`inconclusive`**: Conflicting numbers, partial records, or ambiguous reporting leave the verdict open without raw source data.
+- **`sound`**: Checked tables, participant flow, registry filings, and primary statistics reconcile cleanly (equally valuable to record).
+
+Flag `severity`: **`high`** (changes a headline conclusion or decision threshold), **`moderate`** (material internal discrepancy or design bias that weakens interpretation), **`low`** (minor transcription/rounding slip that does not change conclusions).
+
+**Independent second check (recommended):** Before opening a PR, have a second model (ideally from a different provider) or human review the paper independently and try to disprove each flag. Record the exact model/version used in `model` and note what holds up alongside what broke.
+
 ## Submitting an audit PR
 
 ```bash
