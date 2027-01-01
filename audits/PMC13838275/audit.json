@@ -1,0 +1,166 @@
+{
+  "schema_version": "1.0",
+  "id": "PMC13838275",
+  "target": "10.1371/journal.pone.0364182",
+  "title": "Effectiveness of Home-Based Life-Saving Skills education delivered by women's groups on maternal health service use, birth preparedness and danger signs knowledge among pregnant women in Southwest Ethiopia: A cluster-randomized controlled trial",
+  "model": "claude",
+  "summary": "The education did not significantly improve institutional delivery, the primary outcome, and the Abstract and Conclusion say so correctly. The knowledge gains are less certain. In our refits of the authors' shared data, the printed adjusted effects are closely matched only when 210 women in a first pregnancy are left out, and with all 772 women they are not significant; why is an inference. The Discussion credits the intervention with non-significant service gains, and nine upper confidence limits are too small, though no significance verdict changes. The authors call the trial underpowered and disclose non-registration.",
+  "outcome": "overstated",
+  "flags": [
+    {
+      "kind": "effect-not-robust",
+      "claim": "With the listed covariates and all 772 women, the adjusted knowledge effects are not significant in our fits. The printed values are closely matched only when the 210 women in a first pregnancy are left out. The authors' code was not available, so this is an inference. The article does not report a smaller sample. Tables 5 and 6 are headed n = 387 and n = 385. All women: overall danger signs 3.90 (0.83-18.2), p=0.084; BPCR knowledge 5.50 (0.78-39.0), p=0.088. Without first pregnancies: 6.57 (1.38-31.3), p=0.018, against the printed 6.8 (1.43-32.5), p=0.016; and 7.15 (1.04-49.3), p=0.046, against 7.0 (1.0-47.4), p=0.047. One possible explanation is a covariate that is blank for first pregnancies, so that the software drops those women. The article's covariate list names gravidity, which is known for first pregnancies, so this would also need a coding step the article does not describe. Our fits used the authors' shared data and cannot be checked from the article alone. Danger-sign knowledge is still supported by a simple comparison of cluster-level changes in all women: +23.0 points (1.2 to 44.8), p=0.040. BPCR knowledge is not: +30.6 (-8.3 to 69.5), p=0.116.",
+      "severity": "moderate",
+      "source": "PMC13838275 :: Abstract; Table 5 and Table 6 (adjusted AOR columns, 'n = 387', 'n = 385'); Table 2 note",
+      "detail": {
+        "integrity": "weak",
+        "impact": "moderate",
+        "recomputed": {
+          "statistic": "Intervention x time odds ratio, adjusted",
+          "reported": "Danger signs 6.8 (1.43-32.5), p=0.016; BPCR knowledge 7.0 (1.0-47.4), p=0.047",
+          "recomputed": "All women: 3.90 (0.83-18.2), p=0.084; 5.50 (0.78-39.0), p=0.088. Without first pregnancies: 6.57 (1.38-31.3), p=0.018; 7.15 (1.04-49.3), p=0.046",
+          "method": "Random-intercept logistic model by kebele, 40-point quadrature (key fits repeated with 120), cluster-robust errors with the 20/19 factor, normal reference, the covariates in the Table 5 note. This is the auditor's Python code, not the authors' Stata model. The recipe checks the typed estimates, not the fit.",
+          "recipe": "import math\nfrom scipy.stats import norm\np=lambda o,u: 2*norm.sf(math.log(o)/(math.log(u/o)/1.96))\nfor name,pr,sub,full in [('danger signs',(6.8,32.5),(6.57,31.26),(3.90,18.20)),('BPCR',(7.0,47.4),(7.15,49.28),(5.50,38.98))]:\n    assert abs(math.log(pr[0]/sub[0]))<.06 and p(*pr)<.05 and p(*sub)<.05 and p(*full)>.05\n    print(name,[round(p(*x),3) for x in (pr,sub,full)])\n"
+        }
+      }
+    },
+    {
+      "kind": "overstatement",
+      "claim": "The Discussion opens by saying the intervention improved outcomes that its own analysis does not support: 'The intervention also improved institutional delivery, at least one ANC visit, four or more ANC visits, and initiation of ANC during the first trimester.' Institutional delivery rose less in the intervention arm (DiD -3.3 points; AOR 0.4, 0.14-1.2) and none of the four adjusted effects is significant. It later describes the rise as 'suggesting that the HBLSS intervention contributed to this improvement', followed by 'But the adjusted intervention effect was not statistically significant.' For first-trimester ANC there is also a timing problem: women were enrolled at '12–24 weeks gestation' and home visits came later, so for most of them the first trimester had already passed. The Discussion still says 'Early identification and timely provision of health messages may have encouraged women to start ANC visits during the first trimester.' The Abstract and Conclusion are correct on delivery: the education 'did not significantly improve institutional delivery'.",
+      "severity": "moderate",
+      "source": "PMC13838275 :: Discussion, first paragraph and institutional-delivery and first-trimester ANC paragraphs; Methods, Population; Table 3; Abstract; Conclusion",
+      "detail": {
+        "integrity": "moderate",
+        "impact": "moderate",
+        "recomputed": {
+          "statistic": "Institutional delivery DiD",
+          "reported": "'improved institutional delivery'",
+          "recomputed": "-3.3 points (8.2 minus 11.5)",
+          "method": "Difference of printed changes",
+          "recipe": "d=round((59.4-51.2)-(54.3-42.8),1)\nassert d==-3.3\nprint(d)\n"
+        }
+      }
+    },
+    {
+      "kind": "stat-error",
+      "claim": "Nine printed upper confidence limits do not fit their own odds ratio, lower limit and p-value. In each case the implied limit is above 100 and the printed one is below 100. Clearest: blood-donor practice adjusted 54.6 (0.41-72.2), implied about 7,271; blood-donor knowledge 35 (0.13-95.0) and 35 (0.13-96.0), implied about 9,400; at least one ANC visit adjusted 15.3 (0.55-40.1), implied about 426; blood-donor practice crude 12.8 (1.10-13.6), implied about 149. Also ANC 4+ 3.8 (0.09-95.6), ANC timing 3.4 (0.06-87.6), convulsion in pregnancy 10.2 (0.81-98) and foul discharge crude 8.1 (0.45-97.8), implied about 160, 193, 128 and 146. The three ANC limits are repeated in Table 8 and drawn in Fig 2, which makes those estimates look more precise than they are. The other method in Table 8 prints limits above 100 without trouble (174.8). Dropped digits would explain some but not all. No significance verdict changes. The paper does caution that 'estimates with wide confidence intervals should be interpreted cautiously'.",
+      "severity": "moderate",
+      "source": "PMC13838275 :: Tables 3, 4, 5, 6 and 8; Fig 2",
+      "detail": {
+        "integrity": "weak",
+        "impact": "moderate",
+        "recomputed": {
+          "statistic": "Upper 95% limit, at least one ANC visit, adjusted",
+          "reported": "40.1",
+          "recomputed": "about 426 (p from lower limit 0.108, as printed; from upper limit 0.00000003)",
+          "method": "Wald interval symmetric on the log scale: U = OR^2 / L",
+          "recipe": "import math\nfrom scipy.stats import norm\nrows=[(15.3,.55,40.1,.108),(3.8,.09,95.6,.478),(3.4,.06,87.6,.549),(12.8,1.1,13.6,.046),(54.6,.41,72.2,.109),(35,.13,95,.209),(35,.13,96,.210),(10.2,.81,98,.072),(8.1,.45,97.8,.156)]\nfor o,l,u,p in rows:\n    U=o*o/l; pl=2*norm.sf(math.log(o)/(math.log(o/l)/1.96))\n    assert U>100>u and abs(pl-p)<.01\n    print(o,l,u,'implied',round(U),'p',round(pl,3))\n"
+        }
+      }
+    },
+    {
+      "kind": "denominator-unexplained",
+      "claim": "Table 3 is headed n = 387 and n = 385, but its percentages use smaller groups. Institutional delivery, the primary outcome, and 'at least one ANC visit' use 269 (267 at endline for delivery) and 293 women, which leaves out all 210 women in a first pregnancy. The article states these denominators only for parity in Table 2. First pregnancies have no earlier birth to report at baseline, but these women did give birth during the trial, and a second question in the authors' shared dataset records delivery place for 205 of them. Using it for all women gives a DiD of -4.4 points, so the primary result does not change. ANC 4+ also changes denominator, from all 269/293 women at baseline to attenders only (221/279) at endline; on one denominator the DiD is 8.2, not 3.6. The effect remains non-significant. Table 4 component rows likewise use 159/287 and 172/308.",
+      "severity": "moderate",
+      "source": "PMC13838275 :: Table 3 (header and rows); Table 2 note; Table 4 component rows",
+      "detail": {
+        "integrity": "moderate",
+        "impact": "moderate",
+        "recomputed": {
+          "statistic": "Denominators behind Table 3",
+          "reported": "n = 387 and n = 385",
+          "recomputed": "Delivery 115/269, 145/267, 150/293, 174/293; ANC 4+ DiD 8.2 on one denominator",
+          "method": "Counts divided by candidate denominators, confirmed in the authors' shared dataset",
+          "recipe": "f=lambda x,n: 100*x/n\nassert [round(f(*x),1) for x in ((115,269),(145,267),(150,293),(174,293))]==[42.8,54.3,51.2,59.4]\nassert round(f(115,387),1)==29.7 and 118+92==210\nd=(f(119,293)-f(10,293))-(f(84,269)-f(6,269))\nassert round(d,1)==8.2\nprint(round(d,1))\n"
+        }
+      }
+    },
+    {
+      "kind": "table-mismatch",
+      "claim": "BPCR knowledge: the control arm fell from 48.8% to 48.1%, but Table 5 prints the change as '0.7' without a minus sign and the DiD as 28.1. It should be about 29.5. The figure 28.1 is repeated in the Abstract, Results and Discussion. The slip understates the authors' own effect.",
+      "severity": "low",
+      "source": "PMC13838275 :: Table 5, last row; Abstract; Results; Discussion",
+      "detail": {
+        "integrity": "moderate",
+        "impact": "low",
+        "recomputed": {
+          "statistic": "BPCR knowledge DiD (points)",
+          "reported": "28.1",
+          "recomputed": "29.5 from printed percentages (29.6 from counts)",
+          "method": "(51.7-22.9) - (48.1-48.8)",
+          "recipe": "d=round((51.7-22.9)-(48.1-48.8),1)\nassert d==29.5\nprint(d)\n"
+        }
+      }
+    },
+    {
+      "kind": "table-mismatch",
+      "claim": "Small slips in other cells. Postpartum headache prints 122 (39.9) and 144 (30.6), but the authors' shared dataset has 122/360 = 33.9% and 114/373 = 30.6%. The control change of 16.1 and the DiD of 4 follow from the misprinted 39.9; with 33.9 they would be 10.1 and 10.4. Two convulsion rows differ from the authors' shared dataset. Postpartum prints 50, 70, 39 and 100 (control baseline and endline, intervention baseline and endline); the dataset has 56, 69, 13 and 83. Delivery endline prints 83 and 111; the dataset has 73 and 100. The adjusted institutional-delivery p-value is 0.112 in Table 3 and 0.122 in Table 8. The printed 144 (30.6) cannot be right for this trial arm: 144 of all 385 women is 37.4%. None affects a conclusion.",
+      "severity": "low",
+      "source": "PMC13838275 :: Table 6 (postpartum headache and convulsion, delivery convulsion); Tables 3 and 8",
+      "detail": {
+        "integrity": "moderate",
+        "impact": "low",
+        "recomputed": {
+          "statistic": "Postpartum headache, endline",
+          "reported": "122 (39.9) and 144 (30.6)",
+          "recomputed": "122/360 = 33.9%; 114/373 = 30.6%",
+          "method": "Counts from the authors' shared dataset divided by women answering",
+          "recipe": "assert round(100*122/360,1)==33.9\nassert round(100*114/373,1)==30.6 and round(100*144/373,1)==38.6\nprint('ok')\n"
+        }
+      }
+    }
+  ],
+  "needs_review": [
+    {
+      "reason": "Overall danger-sign knowledge is defined as at least two signs in each phase (pregnancy, delivery and after birth). The variable in the authors' shared dataset counts women who met the threshold in two of the three phases. Requiring all three gives 42.9% to 67.7% (control) and 26.8% to 70.4% (intervention), DiD 18.8, against the printed 24. Our crude model then gives 2.98 (0.67-13.3), p=0.153. The coded rule's crude effect is also non-significant (p=0.082). The wording may simply be loose; the authors should say which rule was intended."
+    },
+    {
+      "reason": "First-visit ANC timing is coded 3 to 7 at baseline but 1 to 4 at endline, and last-visit timing 6 to 9 and then 1 to 4. Endline answers may therefore be in trimesters, with 4 possibly meaning 'don't know'. The printed endline figures count codes 1 to 3 as first trimester. If the codes are trimesters, first-trimester ANC at endline is 44.1% (97/220, control) and 47.7% (133/279, intervention), not 89.6% and 97.1%, and the DiD is about 9 rather than 13. If code 4 is also excluded as 'don't know', the figures are 49.2% (97/197) and 49.1% (133/271). The authors should confirm the coding."
+    },
+    {
+      "reason": "The Table 8 GEE results do not state how standard errors were computed. Only non-robust errors give intervals as narrow as those printed. With robust errors and first pregnancies excluded, the knowledge effects stay significant (p=0.034 for BPCR, 0.018 for danger signs) but BPCR practice does not (p=0.35). With all women, the robust GEE gives p=0.073 for BPCR knowledge and p=0.095 for danger signs. These are our own GEE fits with an exchangeable correlation; the authors' settings are unknown."
+    },
+    {
+      "reason": "Adjusted institutional delivery: transport type and cost exist only for women reporting transport, leaving 670 records if both are included. The model's sample size is not reported. Our fits gave odds ratios of 0.3 to 0.6."
+    }
+  ],
+  "method": [
+    {
+      "name": "counts_and_percentages",
+      "detail": "Reproduced every Table 2 row and the counts in Tables 3 to 6 from the authors' shared dataset, except the convulsion and headache cells flagged. Denominators were recovered for every row checked."
+    },
+    {
+      "name": "crude_models",
+      "detail": "Random-intercept logistic models with cluster-robust errors, written in Python. Crude odds ratios and intervals reproduced closely for ANC>=1, ANC timing, BPCR practice, BPCR knowledge and all danger-sign composites (for example BPCR knowledge 5.57, 0.74-41.9, against 5.6, 0.74-42.3). The two blood-donor rows did not reproduce and are unstable to the number of quadrature points because of very few baseline events; this is not flagged."
+    },
+    {
+      "name": "adjusted_models",
+      "detail": "Fitted with the covariates listed in the table notes, using the recoded variables in the authors' shared dataset, with and without first pregnancies. The authors' Stata commands were not available, so the reason for the smaller sample is inferred from the match."
+    },
+    {
+      "name": "cluster_level_test",
+      "detail": "Two-sample t-test and exact permutation test on the 20 kebele-level changes, as a check that does not depend on the logistic model. Kebele means are unweighted."
+    },
+    {
+      "name": "small_cluster_reference",
+      "detail": "With 20 clusters, normal-reference p-values are somewhat too small. A t reference with 18 degrees of freedom moves 0.047 to 0.062 and 0.045 to 0.060, and leaves 0.016 at 0.027. The paper discloses the small number of clusters."
+    },
+    {
+      "name": "supplements",
+      "detail": "This audit read both supplement files after repairing their line endings. They are letters responding to reviewers."
+    },
+    {
+      "name": "interval_scan",
+      "detail": "Every odds ratio, interval and p-value in Tables 3 to 6 and 8 was checked for log-scale symmetry."
+    },
+    {
+      "name": "reconcile_script",
+      "detail": "recipes/reconcile.py uses typed aggregates only. Model estimates are typed in from the fits and are not refitted there."
+    },
+    {
+      "name": "not_checked",
+      "detail": "The Table 7 variances were not refitted (nine of the ten intraclass correlations follow from the printed variance to within rounding; ANC 4+ gives 39.9%, printed 38.9%). Also not checked: the wealth index construction, and most adjusted item-level rows."
+    }
+  ],
+  "created_at": 1798737462.3018222
+}
