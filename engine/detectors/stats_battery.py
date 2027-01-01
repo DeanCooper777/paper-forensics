@@ -191,6 +191,40 @@ def statcheck_text(text: str, source_prefix: str = "Main text") -> list[dict[str
 
 # ---- 2. CI containment & log-scale symmetry ---------------------------------
 
+def _half_step(rec: dict[str, Any], key: str) -> float:
+    """Half a unit in the last reported decimal place.
+
+    `<key>_decimals` keeps trailing zeros ("1.10"); without it the precision is
+    inferred from the float, which can only widen the interval.
+    """
+    dec = rec.get(f"{key}_decimals")
+    if dec is None:
+        text = repr(float(rec[key]))
+        dec = 0 if text.endswith(".0") or "e" in text else _decimals_in_str(text)
+    return 0.5 * (10.0 ** (-int(dec)))
+
+
+def _min_log_asymmetry(
+    est: float, lo: float, hi: float, h_est: float, h_lo: float, h_hi: float
+) -> tuple[float, float]:
+    """Smallest (relative asymmetry, |left-right|) compatible with rounding.
+
+    left-right = 2*log(est) - log(lo) - log(hi) and its ratio to the CI width are
+    monotone in each argument, so the two extreme corners bound them exactly.
+    """
+    if est - h_est <= 0 or lo - h_lo <= 0:
+        return 0.0, 0.0
+    corners = (
+        (est - h_est, lo + h_lo, hi + h_hi),
+        (est + h_est, lo - h_lo, hi - h_hi),
+    )
+    diffs = [2 * math.log(e) - math.log(a) - math.log(b) for e, a, b in corners]
+    if diffs[0] <= 0 <= diffs[1]:
+        return 0.0, 0.0
+    ratios = [abs(d) / max(math.log(b / a), 1e-9) for d, (_, a, b) in zip(diffs, corners)]
+    return min(ratios), min(abs(d) for d in diffs)
+
+
 def check_ci_sanity(
     records: list[dict[str, Any]], source_prefix: str = "Effect estimates"
 ) -> list[dict[str, Any]]:
@@ -201,12 +235,14 @@ def check_ci_sanity(
         est = float(rec["estimate"])
         lo = float(rec["ci_low"])
         hi = float(rec["ci_high"])
+        h_est, h_lo, h_hi = (_half_step(rec, k) for k in ("estimate", "ci_low", "ci_high"))
 
-        # Containment check
-        if not (lo <= est <= hi) or lo > hi:
+        # Containment check (values that only miss through rounding are fine)
+        if lo > hi or est + h_est < lo - h_lo - 1e-9 or est - h_est > hi + h_hi + 1e-9:
             recipe = (
                 f"est, lo, hi = {est}, {lo}, {hi}\n"
-                "assert not (lo <= est <= hi), 'estimate unexpectedly inside CI'\n"
+                f"h_est, h_lo, h_hi = {h_est}, {h_lo}, {h_hi}  # half a unit in the last reported digit\n"
+                "assert lo > hi or est + h_est < lo - h_lo or est - h_est > hi + h_hi, 'estimate inside CI after rounding'\n"
                 "print(f'VERIFIED CI containment failure: {est} not in [{lo}, {hi}]')\n"
             )
             flags.append(
@@ -237,14 +273,19 @@ def check_ci_sanity(
             right = math.log(hi) - math.log(est)
             width = math.log(hi) - math.log(lo)
             asym_ratio = abs(left - right) / max(width, 1e-9)
-            # Allow rounding leeway (~0.08 on short intervals)
-            if asym_ratio > 0.15 and abs(left - right) > 0.05:
+            # Flag only if every value that rounds to the reported digits is asymmetric
+            min_ratio, min_diff = _min_log_asymmetry(est, lo, hi, h_est, h_lo, h_hi)
+            if min_ratio > 0.15 and min_diff > 0.05:
                 recipe = (
                     "import math\n"
                     f"left = math.log({est}) - math.log({lo})\n"
                     f"right = math.log({hi}) - math.log({est})\n"
                     "asym = abs(left - right) / (left + right)\n"
-                    "assert asym > 0.15, f'symmetric: {asym}'\n"
+                    "# Extreme values that round to the reported digits\n"
+                    f"corners = [({est} - {h_est}, {lo} + {h_lo}, {hi} + {h_hi}), ({est} + {h_est}, {lo} - {h_lo}, {hi} - {h_hi})]\n"
+                    "d = [2 * math.log(e) - math.log(a) - math.log(b) for e, a, b in corners]\n"
+                    "assert d[0] * d[1] > 0, 'rounding alone can explain the asymmetry'\n"
+                    "assert min(abs(x) / math.log(b / a) for x, (e, a, b) in zip(d, corners)) > 0.15\n"
                     "print(f'VERIFIED log-CI asymmetry: left={left:.4f}, right={right:.4f}, asym={asym:.3f}')\n"
                 )
                 flags.append(
@@ -574,6 +615,9 @@ def extract_ci_records_from_text(text: str) -> list[dict[str, Any]]:
                 "estimate": est,
                 "ci_low": lo,
                 "ci_high": hi,
+                "estimate_decimals": _decimals_in_str(m.group(2)),
+                "ci_low_decimals": _decimals_in_str(m.group(3)),
+                "ci_high_decimals": _decimals_in_str(m.group(4)),
             }
         )
     return records
