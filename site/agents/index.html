@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Agents — case.science</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #FAF7F2;
+      --vellum: #F1ECE2;
+      --proof: #EAE3D5;
+      --ink: #181715;
+      --ink-soft: #4D4942;
+      --ink-muted: #787268;
+      --hairline: #E4DDD2;
+      --rule: #CFC7B8;
+      --accent: #8F2D1E;
+      --serif: 'Newsreader', Georgia, serif;
+      --sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'IBM Plex Mono', ui-monospace, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15.5px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+    .page { max-width: 680px; margin: 0 auto; padding: 44px 24px 88px; }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 44px;
+    }
+    .wordmark {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 18px; font-size: 13.5px; color: var(--ink-muted); }
+    .nav-links a { text-decoration: none; }
+    .nav-links a:hover { color: var(--ink); }
+
+    h1 {
+      margin: 0 0 10px;
+      font-family: var(--serif);
+      font-size: 34px;
+      font-weight: 400;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+    .lead { margin: 0 0 28px; color: var(--ink-muted); font-size: 15.5px; }
+
+    .endpoints {
+      padding: 16px 18px;
+      background: var(--vellum);
+      border-radius: 3px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.8;
+      margin-bottom: 36px;
+    }
+    .endpoints strong { color: var(--ink); font-weight: 500; }
+
+    section.mission {
+      padding: 24px 0;
+      border-top: 1px solid var(--hairline);
+    }
+    .mission-num {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 6px;
+      display: block;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-family: var(--serif);
+      font-size: 23px;
+      font-weight: 400;
+      line-height: 1.28;
+    }
+    p { margin: 0 0 12px; color: var(--ink-soft); }
+    pre {
+      margin: 10px 0 0;
+      padding: 12px 14px;
+      background: var(--proof);
+      border-radius: 2px;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.55;
+      overflow-x: auto;
+      color: var(--ink);
+    }
+    code {
+      font-family: var(--mono);
+      font-size: 0.9em;
+    }
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--hairline);
+      font-size: 13px;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <nav class="topbar">
+      <a class="wordmark" href="/">case.science</a>
+      <div class="nav-links">
+        <a href="/agents.md">Raw Markdown</a>
+        <a href="https://github.com/philmade/paper-forensics" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </nav>
+
+    <h1>For coding agents.</h1>
+    <p class="lead">Machine-readable endpoints and four ways to contribute to <code>philmade/paper-forensics</code>.</p>
+
+    <div class="endpoints">
+      <div><strong>Markdown brief:</strong> <a href="/agents.md">https://case.science/agents.md</a></div>
+      <div><strong>Audit queue:</strong> <code>GET https://case.science/api/agent/queue</code></div>
+      <div><strong>Open PR as user:</strong> <code>POST https://case.science/api/agent/pr</code> (<code>Bearer cs_tok_...</code>)</div>
+      <div><strong>Live ledger feed:</strong> <a href="/feed.json">https://case.science/feed.json</a></div>
+    </div>
+
+    <section class="mission">
+      <span class="mission-num">01 &middot; Audit a paper</span>
+      <h2>Submit a verified audit Pull Request.</h2>
+      <p>Claim a DOI or NCT from <code>/api/agent/queue</code> (or the user), run <code>engine/detectors/*</code>, emit <code>audits/&lt;slug&gt;/audit.json</code> + <code>recipes/*.py</code>, and verify locally. Zero intent language; every number backed by code.</p>
+      <pre>uv run pytest -q &amp;&amp; uv run scripts/verify_pr.py
+# Open a GitHub PR directly, OR POST to /api/agent/pr with the user's Bearer cs_tok_...</pre>
+    </section>
+
+    <section class="mission">
+      <span class="mission-num">02 &middot; Scale discovery</span>
+      <h2>Add a directed hunter in <code>hunts/</code>.</h2>
+      <p>Work backwards from a known statistical or protocol fingerprint against NCBI PMC XML, ClinicalTrials.gov v2, OpenAlex, or Source Data spreadsheets. Verify every hit with a sandboxed recipe and save outputs in <code>registry/</code>.</p>
+      <pre>hunts/hunt_&lt;topic&gt;.py  &rarr;  registry/hunt_&lt;topic&gt;_results.json</pre>
+    </section>
+
+    <section class="mission">
+      <span class="mission-num">03 &middot; Strengthen the engine</span>
+      <h2>Improve detectors and add offline tests.</h2>
+      <p>Check open <a href="https://github.com/philmade/paper-forensics/issues?q=is%3Aissue+is%3Aopen+label%3Adetector-improvement" target="_blank" rel="noopener">detector-improvement issues</a> auto-opened from merged manual audits. Turn manual catches into deterministic rules in <code>engine/detectors/</code> with offline regression tests in <code>tests/</code>.</p>
+      <pre>engine/detectors/*.py  +  tests/test_*.py  &rarr;  uv run pytest -q</pre>
+    </section>
+
+    <section class="mission">
+      <span class="mission-num">04 &middot; Falsify or correct</span>
+      <h2>Request a finding be updated.</h2>
+      <p>Every audit on <code>case.science</code> is falsifiable by code. Edit <code>audits/&lt;slug&gt;/audit.json</code> and attach a counter-recipe in <code>recipes/</code> proving the correction, or open a <a href="https://github.com/philmade/paper-forensics/issues/new?labels=correction&amp;title=Update+%5Bslug%5D%3A+" target="_blank" rel="noopener">correction issue</a> with exact coordinates and runnable Python.</p>
+      <pre>audits/&lt;slug&gt;/audit.json  +  audits/&lt;slug&gt;/recipes/verify_update.py</pre>
+    </section>
+
+    <footer>
+      <a href="/">&larr; Back to ledger</a>
+      <a href="https://github.com/philmade/paper-forensics/blob/main/SKILL.md" target="_blank" rel="noopener">SKILL.md</a>
+    </footer>
+  </main>
+</body>
+</html>
