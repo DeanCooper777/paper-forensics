@@ -1,0 +1,864 @@
+{
+  "generated_at": "2027-01-01T10:06:06.592004+00:00",
+  "stats": {
+    "audits_count": 23,
+    "recipes_verified": 95,
+    "contributors_count": 4
+  },
+  "dispatches": [
+    {
+      "slug": "uk-childhood-vaccine-schedule-audit",
+      "date": "1 Jan 2027",
+      "kicker": "Cross-Trial Audit",
+      "headline": "0 out of 343 paediatric UK schedule vaccine trials used a pure inert saline placebo.",
+      "dek": "Sweeping all 11 NHS childhood vaccine slots on ClinicalTrials.gov v2 also showed 64.4% hide non-serious side effects below a 5% cutoff and 16,383 infants disappeared mid-table in GSK's COMPAS trial.",
+      "backed_by": "Backed by 14 verified audits",
+      "url": "https://thedigger.co/p/let-the-great-audit-of-science-begin"
+    },
+    {
+      "slug": "14-day-counting-windows",
+      "date": "31 Dec 2026",
+      "kicker": "Clinical Registries",
+      "headline": "How 14-day calendar rules manufacture apparent vaccine effectiveness out of saline.",
+      "backed_by": "Backed by 4 audits",
+      "url": "https://thedigger.co/p/let-the-great-audit-of-science-begin"
+    },
+    {
+      "slug": "linear-confidence-intervals",
+      "date": "29 Dec 2026",
+      "kicker": "Statistical Forensics",
+      "headline": "When straight plus-or-minus rulers break curved odds ratios and cross zero effect.",
+      "backed_by": "Backed by 3 audits",
+      "url": "https://thedigger.co/p/inside-the-great-ai-audit-of-medicine"
+    }
+  ],
+  "audits": [
+    {
+      "slug": "PMC13401309",
+      "target": "10.1186/s41479-026-00204-3",
+      "title": "Pneumococcal pneumonia in adults - re-emergence of vaccine serotypes: a prospective multicenter cohort study in Germany (PMC13401309)",
+      "one_liner": "Three pneumonia results marked 'statistically significant' have error bars that cross zero effect.",
+      "summary": "All headline Odds Ratio 95% confidence intervals are symmetric on the linear scale (OR +/- k) rather than the log scale, causing serotype ST8 to clamp at 0.00 (2.66, 0.00-8.02) and leaving significance stars on intervals that cross 1.00 (PCV13 0.89-2.89; PCV20 0.99-2.14; BINAX NOW 0.44-3.77). Authors declare lecture, advisory, consultancy, and grant ties across 8 pharma companies including Pfizer and Merck/MSD.",
+      "outcome": "flawed",
+      "domain": "General science",
+      "flags_count": 1,
+      "proof_rows": [
+        {
+          "check": "log(OR) CI symmetry",
+          "reported": "OR 1.84 (95% CI 1.01 to 2.67)",
+          "recomputed": "log_left=0.600, log_right=0.372 (linear +/- 0.83 exact)",
+          "source": "PMC13401309 :: Results & Table 1 ('OR 1.84, 95% CI 1.01-2.67')"
+        }
+      ],
+      "recipes_count": 1,
+      "proof_filename": "recipes/verify.py",
+      "proof_code": "import math\nest, lo, hi = 1.84, 1.01, 2.67\nassert abs((hi - est) - (est - lo)) < 1e-6, 'not linear symmetric'\nleft, right = math.log(est/lo), math.log(hi/est)\nasym = abs(left - right) / (left + right)\nassert asym > 0.15\nprint(f'VERIFIED linear-scale OR CI: +/-{hi-est:.2f}, log_asym={asym:.3f}')",
+      "paper_url": "https://doi.org/10.1186/s41479-026-00204-3",
+      "github_url": "https://github.com/philmade/paper-forensics/blob/main/audits/PMC13401309/audit.json",
+      "contributor": "phil harper",
+      "updated_at": "2026-12-18T14:11:56+00:00"
+    },
+    {
+      "slug": "NCT00811798",
+      "target": "NCT00811798",
+      "title": "Safety Study of GSK Biologicals' Human Papillomavirus Vaccine (GSK-580299) in Healthy Female Subjects",
+      "one_liner": "A 'Safety Study' of 92 women that recorded zero everyday side effects.",
+      "summary": "ClinicalTrials.gov v2 posted results for this single-arm Cervarix 'Safety Study' (N=92) report serious_at_risk=92 alongside other_at_risk=0. GSK's own adverseEventsModule note confirms that only serious adverse events were assessed and no non-serious symptoms were collected.",
+      "outcome": "cannot-certify",
+      "domain": "Clinical trials",
+      "flags_count": 1,
+      "proof_rows": [
+        {
+          "check": "CT.gov SAE vs Other-AE denominator parity",
+          "reported": "serious_at_risk=92, other_at_risk=0",
+          "recomputed": "abs_diff=92 (100.0% divergence)",
+          "source": "NCT00811798 :: ClinicalTrials.gov v2 adverseEventsModule ('Only serious advers events have been assessed during the stud"
+        }
+      ],
+      "recipes_count": 1,
+      "proof_filename": "recipes/verify.py",
+      "proof_code": "s_den, o_den = 92, 0\ndiff = abs(s_den - o_den)\nassert diff == 92 and o_den == 0\nprint('VERIFIED CT.gov Safety Study non-serious AE omission: 92 vs 0')",
+      "paper_url": "https://clinicaltrials.gov/study/NCT00811798",
+      "github_url": "https://github.com/philmade/paper-forensics/blob/main/audits/NCT00811798/audit.json",
+      "contributor": "phil harper",
+      "updated_at": "2026-12-18T14:11:56+00:00"
+    },
+    {
+      "slug": "PMC13901416",
+      "target": "10.3390/biology15242333",
+      "title": "Sex-Specific Associations of SNVs rs324981 NPSR1 and rs10914456 HCRTR1 with Eating Disorders in Pakistani Adults: A Case-Control Study",
+      "one_liner": "An eating-disorder genetics study compared female patients against male patients instead of healthy controls.",
+      "summary": "The data do not support the claimed sex-specific genetic risk of eating disorders: the genotype odds ratios compare female with male cases, not cases with controls, and the only case-control models adjust for the score that defines a case. The psychosocial and total EAT-26 sex differences largely reproduce. The authors call the study 'exploratory in nature', state that its cross-sectional design 'precludes causal inference', and acknowledge the modest sample and need for replication.",
+      "outcome": "unsupported",
+      "domain": "General science",
+      "flags_count": 5,
+      "proof_rows": [
+        {
+          "check": "Odds ratios rebuilt from Table 5 case counts",
+          "reported": "4.86 (1.46-16.17); 3.25 (1.59-6.66), the latter printed for ",
+          "recomputed": "4.86 (1.46-16.20) female vs male cases; 3.25 (1.58-6.67) in both readings",
+          "source": "Table 5 title: 'between male and female cases'; Section 3.6: 'female cases had substantially higher odds of being TT tha"
+        },
+        {
+          "check": "Logistic slope for EAT-26 when outcome = (EAT-26 >= 20)",
+          "reported": "OR 1.08 (female), 1.05 (male) per unit; upper CI limits 7.72",
+          "recomputed": "log-likelihood keeps rising toward 0 as the slope grows; no finite maximum; implied upper CI li",
+          "source": "Section 2.2.4: 'participants scoring >= 20 were classified as likely having an eating disorder'; Section 3.2: 'classifie"
+        },
+        {
+          "check": "conclusion-unsupported",
+          "reported": "See source",
+          "recomputed": "The ANOVA found no genotype or interaction effect on EAT-26 score, as the authors report. It do",
+          "source": "Section 3.7: 'neither genotype (p = 0.6988) nor the sex x genotype interaction (p = 0.7793) reached significance'; 'neit"
+        },
+        {
+          "check": "Pooled EAT-26 means under each split",
+          "reported": "cases 32.18; controls 13.10",
+          "recomputed": "Methods split 32.17 and 13.10; Results split 31.74 and 13.02",
+          "source": "Sections 2.1.2 and 2.2.4: '76 females and 68 males were classified as probable eating disorder cases'; Section 3.2: '(co"
+        }
+      ],
+      "recipes_count": 5,
+      "proof_filename": "recipes/reconcile.py",
+      "proof_code": "\"\"\"PMC13901416 (10.3390/biology15242333): recompute the printed numbers. scipy/numpy only; no files, no network.\"\"\"\nimport numpy as np\nfrom scipy import stats as s\n\ndef chi2(t):\n    r = s.chi2_contingency(np.array(t), correction=False)\n    return r[0], r[1]\n\ndef odds(a, b, c, d):\n    o = a * d / (b * c); e = np.sqrt(1/a + 1/b + 1/c + 1/d)\n    return o, o * np.exp(-1.96 * e), o * np.exp(1.96 * e)\n\n# 1. Table 5: genotype counts, CASES ONLY (female n=68, male n=76)\nF_H, M_H = (28, 24, 16), (34, 38, 4)    # HCRTR1 CC, TC, TT\nF_N, M_N = (52, 12, 4), (38, 26, 12)    # NPSR1 AA, AT, TT\nassert sum(F_H) == sum(F_N) == 68 and sum(M_H) == sum(M_N) == 76\n# Section 3.6 ORs all come from female cases vs male cases\nfor name, got, rep in [\n    (\"HCRTR1 TT vs CC, F vs M\", odds(16, 28, 4, 34), (4.86, 1.46, 16.17)),\n    (\"HCRTR1 TT vs rest, F vs M\", odds(16, 52, 4, 72), (5.54, 1.75, 17.49)),\n    (\"NPSR1 TT vs AA, M vs F\", odds(12, 38, 4, 52), (4.11, 1.23, 13.68)),\n    (\"NPSR1 AT+TT vs AA, M vs F\", odds(38, 38, 16, 52), (3.25, 1.59, 6.66)),\n    (\"NPSR1 AA vs AT+TT, F vs M ('within females')\", odds(52, 16, 38, 38), (3.25, 1.59, 6.66)),\n]:\n    print(name, \"got %.2f (%.2f-%.2f)\" % got, \"printed\", rep)\n    assert abs(got[0] - rep[0]) < 0.011 and abs(got[1] - rep[1]) < 0.02 and abs(got[2] / rep[2] - 1) < 0.01\nxh, ph = chi2([F_H, M_H]); xn, pn = chi2([F_N, M_N])\nxa, pa = chi2([[80, 56], [106, 46]])    # HCRTR1 alleles from the genotype counts\nprint(f\"genotype chi2 HCRTR1 {xh:.2f} p={ph:.4f}; NPSR1 {xn:.2f} p={pn:.4f}; HCRTR1 allele {xa:.2f} p={pa:.4f}\")\nassert abs(xh - 10.53) < .01 and abs(xn - 10.92) < .01 and 0.004 < pn < ph < 0.006 and pa > 0.05\n\n# 2. Which sex split of cases/controls? Table 4 subgroup means\nm_case, f_case, m_ctl, f_ctl = 28.05, 35.86, 13.37, 12.75\ndef pooled(a, b, na, nb): r",
+      "paper_url": "https://doi.org/10.3390/biology15242333",
+      "github_url": "https://github.com/philmade/paper-forensics/blob/main/audits/PMC13901416/audit.json",
+      "contributor": "DeanCooper777",
+      "updated_at": "2026-12-31T14:51:36-07:00"
+    },
+    {
+      "slug": "ACI-2025-0003",
+      "target": "10.14293/aci.2025.0003",
+      "title": "A Tunguska Sized Airburst Destroyed Tall el-Hammam a Middle Bronze Age City in the Jordan Valley Near the Dead Sea (Expanded)",
+      "one_liner": "Evidence of a 1650 BCE fire at Tall el-Hammam holds up, while the cosmic airburst claim outruns its mineral data.",
+      "summary": "The evidence that Tall el-Hammam was destroyed and burned around 1650 BCE holds up: the published date reproduces, and melted material, soot and iron-rich spherules are concentrated in that layer. The claim that a cosmic airburst did it goes further than the evidence shown. It rests mainly on quartz and melt evidence that specialists dispute, and a comparison that never scores combined causes. The only hydrocode run shown for this site is smaller than the event proposed, though larger events are considered by other means. Temperatures above 2000\u00b0C and simultaneous destruction of Jericho are stated more firmly than the data allow. The body does not tell readers that the 2021 version was retracted; only one reference carries the tag. None of this shows that an airburst did not happen.",
+      "outcome": "overstated",
+      "domain": "Archaeology",
+      "flags_count": 9,
+      "proof_rows": [
+        {
+          "check": "Union of Table 3 marks for pairs of causes",
+          "reported": "Airburst 12 of 12; every non-impact cause 3 to 7 of 12",
+          "recomputed": "Tornado + city fire 10 of 12; tornado + lightning 12 of 12, although the paper argues against l",
+          "source": "10.14293/aci.2025.0003 :: Abstract (p. 2); section 12 (pp. 65-67); Table 3 (p. 66, read from image); Conclusions (p. 75)"
+        },
+        {
+          "check": "Table 1 counts and the highest heating-test bound",
+          "reported": "74%, 45% and 18% of 38 materials; exposure above 2000\u00b0C",
+          "recomputed": "The counts are right (28, 17, 7 of 38); heating-test bounds for zircon, chromite and quartz rea",
+          "source": "10.14293/aci.2025.0003 :: Abstract (pp. 1-2); Table 1 (p. 15); p. 12; section 8 (pp. 35, 47); Conclusions (p. 75)"
+        },
+        {
+          "check": "Gap between the two destructions",
+          "reported": "1653 \u00b1 18 BCE, coeval with 1661 \u00b1 21 BCE",
+          "recomputed": "Six grain dates: 82 years (31 to 144) combined, or 91 years (29 to 182) from the pooled mean; p",
+          "source": "10.14293/aci.2025.0003 :: Section 3.4 (p. 14); section 11 (p. 64); Figure 58; SI Tables S8 and S9 (SI p. 13, read from i"
+        },
+        {
+          "check": "Energy of each modelled impactor",
+          "reported": "3.68, ~12 and ~23 Mt; \"several times larger\" than Tunguska",
+          "recomputed": "3.68, 11.7 and 22.9 Mt; the hydrocode case is 0.74 of the ~5 Mt used for Tunguska in section 5.",
+          "source": "10.14293/aci.2025.0003 :: Abstract (p. 2); section 5.2 (p. 24); section 14 (pp. 70-75); SI Tables S10 and S11"
+        }
+      ],
+      "recipes_count": 7,
+      "proof_filename": "recipes/reconcile.py",
+      "proof_code": "\"\"\"Reconciliation for 10.14293/aci.2025.0003 (LeCompte et al. 2025, Expanded). Inputs are typed from the paper, its SI and IntCal20.\"\"\"\nimport numpy as np\nfrom scipy.stats import chi2\n# IntCal20 (Reimer et al. 2020), every calendar year 3350-3850 cal BP: 14C age, then sigma\nmu=np.array('3102 3103 3104 3105 3107 3108 3110 3112 3114 3116 3118 3121 3123 3126 3128 3131 3133 3136 3139 3141 3143 3146 3148 3150 3152 3154 3155 3157 3159 3160 3162 3164 3165 3167 3168 3169 3171 3172 3174 3176 3177 3179 3181 3182 3184 3186 3188 3190 3192 3193 3195 3197 3199 3201 3202 3204 3205 3207 3208 3210 3211 3212 3213 3214 3214 3215 3215 3215 3215 3214 3214 3213 3212 3210 3209 3207 3204 3202 3200 3197 3195 3193 3191 3189 3188 3187 3187 3187 3188 3189 3191 3194 3197 3200 3203 3207 3211 3215 3219 3223 3227 3231 3236 3240 3244 3249 3253 3257 3261 3263 3264 3264 3264 3263 3264 3266 3268 3271 3275 3279 3281 3282 3282 3279 3275 3270 3267 3266 3267 3271 3276 3282 3287 3291 3294 3296 3297 3299 3301 3303 3305 3307 3309 3311 3314 3316 3318 3321 3322 3323 3322 3321 3319 3317 3314 3311 3310 3310 3311 3314 3316 3318 3320 3321 3322 3322 3323 3324 3325 3325 3325 3324 3323 3321 3318 3316 3314 3313 3313 3313 3312 3312 3312 3311 3310 3309 3308 3308 3309 3309 3308 3307 3305 3302 3301 3301 3303 3305 3308 3310 3311 3312 3313 3312 3311 3311 3311 3312 3314 3317 3320 3323 3326 3329 3333 3336 3339 3342 3344 3347 3350 3354 3357 3361 3364 3367 3370 3372 3373 3374 3375 3376 3377 3377 3378 3379 3380 3380 3381 3381 3381 3382 3384 3386 3389 3391 3393 3393 3392 3390 3388 3385 3382 3380 3378 3377 3376 3376 3375 3374 3373 3373 3373 3373 3374 3375 3377 3378 3379 3380 3381 3381 3381 3381 3382 3382 3382 3382 3382 3383 3383 3383 3384 3385 3386 3388 3390 3393 3397 3401 3405 3409 3413 3417 3420 3422 3425 3428 3431 3433 3436 3438 34",
+      "paper_url": "https://doi.org/10.14293/aci.2025.0003",
+      "github_url": "https://github.com/philmade/paper-forensics/blob/main/audits/ACI-2025-0003/audit.json",
+      "contributor": "DeanCooper777",
+      "updated_at": "2026-12-31T14:51:32-07:00"
+    },
+    {
+      "slug": "NATURE-337611A0",
+      "target": "10.1038/337611a0",
+      "title": "Radiocarbon dating of the Shroud of Turin",
+      "one_liner": "The 1989 radiocarbon dating of the Shroud sample holds up mathematically, though its broader conclusion reaches past the swatch.",
+      "summary": "The medieval date for the piece of linen that was sampled is well supported, and the numbers I could check hold together. The headline claim is wider: 'conclusive evidence that the linen of the Shroud of Turin is mediaeval'. All the samples came from one site, which the paper states, and one site is weak evidence for a whole cloth. The paper does not discuss that limit. This verdict concerns the wording, not the laboratories' work, and it does not point to any other date. The three laboratories differ on the Shroud by more than their quoted errors explain (chi-squared 6.35, p = 0.042). The paper reports this and widens its error; the cause is unknown. The largest gap is about 1.3% in carbon-14, while making linen from AD 30 look this young would take about 17% extra. An effect that was the same in every sample would not show up as scatter, so this comparison does not exclude one. The 'at least 95%' label depends on an estimated 5 degrees of freedom. With 2, the range is about AD 1220-1405 on the modern calibration curve, still medieval. The text was read in a web reprint, not the Nature original.",
+      "outcome": "overstated",
+      "domain": "Archaeology",
+      "flags_count": 2,
+      "proof_rows": [
+        {
+          "check": "overstatement",
+          "reported": "See source",
+          "recomputed": "The paper says its results 'provide conclusive evidence that the linen of the Shroud of Turin i",
+          "source": "10.1038/337611a0 :: Abstract; Removal of samples from the shroud; Conclusions (read in the shroud.com reprint)"
+        },
+        {
+          "check": "95% range for the Shroud under different degrees of freedom",
+          "reported": "t5, multiplier 2.6: AD 1262-1312 or 1353-1384, rounded to AD",
+          "recomputed": "t5: 611-771 BP, IntCal20 outer limits AD 1270-1390. t2: 558-824 BP, AD 1222-1404",
+          "source": "10.1038/337611a0 :: Results (degrees of freedom); Table 3; Conclusions (read in the shroud.com reprint)"
+        }
+      ],
+      "recipes_count": 2,
+      "proof_filename": "recipes/reconcile.py",
+      "proof_code": "\"\"\"Damon et al. 1989, Nature 337:611-615. Inputs typed from the authorised web reprint (Tables 1-3).\"\"\"\nimport numpy as np\nfrom scipy import stats as S\n\n# Table 2: laboratory means (yr BP) and errors, order Arizona, Oxford, Zurich\nT2 = {1: ([646, 750, 676], [31, 30, 24]), 2: ([927, 940, 941], [32, 30, 23]),\n      3: ([1995, 1980, 1940], [46, 35, 30]), 4: ([722, 755, 685], [43, 30, 34])}\nPRINTED = {1: (691, 31, 689, 16, 6.4, 5), 2: (936, 5, 937, 16, .1, 90),\n           3: (1972, 16, 1964, 20, 1.3, 50), 4: (721, 20, 724, 20, 2.4, 30)}\ndef combine(x, e):\n    x = np.array(x, float); w = 1 / np.array(e, float) ** 2\n    m = (w * x).sum() / w.sum(); q = (w * (x - m) ** 2).sum()\n    return m, w.sum() ** -.5, q, S.chi2.sf(q, len(x) - 1)\nfor k, (x, e) in T2.items():\n    m, s, q, p = combine(x, e); u = np.mean(x); us = np.std(x, ddof=1) / 3 ** .5\n    print(f\"sample {k}: unweighted {u:.1f}+/-{us:.1f}, weighted {m:.1f}+/-{s:.1f}, chi2 {q:.2f}, p {p:.3f}; printed {PRINTED[k]}\")\n    P = PRINTED[k]\n    assert abs(u - P[0]) < 1 and abs(us - P[1]) < 1 and abs(m - P[2]) < 1 and abs(s - P[3]) < 1 and abs(q - P[4]) < .06\n\n# Table 1, sample 1: do the individual results give the Table 2 means?\nT1 = {'Arizona': ([591, 690, 606, 701], [30, 35, 41, 33], 646), 'Oxford': ([795, 730, 745], [65, 45, 55], 750),\n      'Zurich': ([733, 722, 635, 639, 679], [61, 56, 57, 45, 51], 676)}\nfor n, (x, e, t) in T1.items():\n    m, s, q, p = combine(x, e); print(f\"{n}: {m:.1f}+/-{s:.1f}, within-laboratory chi2 {q:.2f} p {p:.3f}\"); assert abs(m - t) < 1\nassert round(combine(*T1['Arizona'][:2])[1]) == 17          # Table 2 prints 31\nq17 = combine([646, 750, 676], [17, 30, 24]); print('Arizona error 17 instead of 31: chi2 %.2f p %.3f' % q17[2:])\n\n# \"none of the measurements differs from its appropriate mean value b",
+      "paper_url": "https://doi.org/10.1038/337611a0",
+      "github_url": "https://github.com/philmade/paper-forensics/blob/main/audits/NATURE-337611A0/audit.json",
+      "contributor": "DeanCooper777",
+      "updated_at": "2026-12-31T14:51:32-07:00"
+    },
+    {
+      "slug": "PMC10127610",
+      "target": "10.1128/mbio.00499-23",
+      "title": "Exploiting Real-Time Genomic Surveillance Data To Assess 4CMenB Meningococcal Vaccine Performance in Scotland, 2015 to 2022",
+      "one_liner": "Scotland's seven-year meningitis B evaluation uses efficacy language that outruns a study containing only cases.",
+      "summary": "The conclusions go further than the design: every subject is a case, and no incidence or adjusted effectiveness is calculated, yet the paper closes by claiming 'a real-world demonstration of vaccine efficacy'. The counts largely reconcile. The finding of zero known vaccine-preventable cases among 19 fully vaccinated children is robust to exclusions, and the authors disclose that 17 were undetermined. Two statements need correcting: the abstract's '\u22652 times' overlooks four other two-dose children, and the Discussion's no-CC41/44 claim conflicts with Table 2.",
+      "outcome": "overstated",
+      "domain": "Clinical trials",
+      "flags_count": 5,
+      "proof_rows": [
+        {
+          "check": "Share of cases in the first three epidemiological years",
+          "reported": "No adjustment for period reported",
+          "recomputed": "Unvaccinated 43/48 (89.6%); fully vaccinated 11/19 (57.9%)",
+          "source": "Discussion, closing paragraph and paras 1-2; Results para 2; Table 1"
+        },
+        {
+          "check": "Vaccine-preventable cases among children with >=2 doses",
+          "reported": "0/19",
+          "recomputed": "3/23 (13.0%), using the count stated in Results",
+          "source": "Abstract; Results para 8; Table 3; Discussion para 3"
+        },
+        {
+          "check": "CC41/44 cases among fully vaccinated children",
+          "reported": "0",
+          "recomputed": "1 of 13 with an assigned clonal complex",
+          "source": "Discussion para 4 vs Table 2 final row and Results para 9"
+        },
+        {
+          "check": "2x2 chi-square",
+          "reported": "0/19 vs 20/48 [22.7%], chi2 = 14.08, P = 0.0002",
+          "recomputed": "As printed: 41.7%, chi2 = 11.29 (9.38 corrected). With 0/17 vs 20/34 corrected: 14.08, P = 0.00",
+          "source": "Abstract; Results paras 5, 7 and 9; Table 2; Fig. 4a"
+        }
+      ],
+      "recipes_count": 6,
+      "proof_filename": "recipes/reconcile.py",
+      "proof_code": "\"\"\"PMC10127610 (10.1128/mbio.00499-23): recompute the tests and reconcile the counts. scipy only.\"\"\"\nfrom scipy.stats import chi2_contingency, fisher_exact\n\ndef chi(t, yates):\n    r = chi2_contingency(t, correction=yates)\n    return float(r[0]), float(r[1])\ndef fis(t):\n    return float(fisher_exact(t)[1])\ndef pct(a, b):\n    return 100 * a / b\n\n# --- Table 1: rows as unvaccinated, partial, full, total ---\nT1 = {\n 'year': [(24,1,1,26),(9,1,6,16),(10,3,4,17),(2,3,2,7),(0,3,2,5),(1,1,2,4),(2,3,2,7)],\n 'age': [(14,12,12,38),(8,1,5,14),(13,0,0,13),(9,1,1,11),(4,1,1,6)],\n 'presentation': [(21,5,9,35),(16,3,5,24),(9,6,2,17),(0,0,1,1),(2,1,2,5)],\n 'microbiology': [(17,11,11,39),(31,4,8,43)]}\nP1 = {\n 'year': [(50.0,6.7,5.3,31.7),(18.8,6.7,31.6,19.5),(20.8,20.0,21.1,20.7),(4.2,20.0,10.5,8.5),(0,20.0,10.5,6.1),(2.1,6.7,10.5,4.9),(4.2,20.0,10.5,8.5)],\n 'age': [(29.2,80.0,63.2,46.3),(16.7,6.7,26.3,17.1),(27.1,0,0,15.9),(18.8,6.7,5.3,13.4),(8.3,6.7,5.3,7.3)],\n 'presentation': [(43.8,33.3,47.4,42.7),(33.3,20.0,26.3,29.3),(18.8,40.0,10.5,20.7),(0,0,5.3,1.2),(4.2,6.7,10.5,6.1)],\n 'microbiology': [(35.4,73.3,57.9,47.6),(64.6,26.7,42.1,52.4)]}\nN = (48, 15, 19, 82)\nfor k, rows in T1.items():\n    assert tuple(map(sum, zip(*rows))) == N, k\n    for r, p in zip(rows, P1[k]):\n        assert sum(r[:3]) == r[3]\n        assert all(abs(pct(a, n) - q) < 0.06 for a, n, q in zip(r, N, p)), (k, r)\nprint('Table 1: all totals and percentages reconcile')\n\n# --- MenDeVAR status: Results text, Table 2, Fig 2, Fig 4 ---\n# (match, no match, insufficient data, inadequate DNA)\nun = (20, 0, 14, 14)   # text: 20 and 14; Fig 4a: no red segment, 'inadequate DNA' segment = remainder\npa = (7, 2, 6, 0)      # text; Fig 4b\nfu = (0, 2, 15, 2)     # text; Table 2 rows; Fig 4c\nassert (sum(un), sum(pa), sum(fu)) == (48, 15,",
+      "paper_url": "https://doi.org/10.1128/mbio.00499-23",
+      "github_url": "https://github.com/philmade/paper-forensics/blob/main/audits/PMC10127610/audit.json",
+      "contributor": "DeanCooper777",
+      "updated_at": "2026-12-31T14:51:33-07:00"
+    },
+    {
+      "slug": "PMC12132927",
+      "target": "10.1371/journal.pone.0322905",
+      "title": "Critical biblical studies via word frequency analysis: Unveiling text authorship",
+      "one_liner": "A biblical authorship classifier relies mostly on Priestly chapters and mislabels four chapters of the Book of Joshua.",
+      "summary": "Much of this holds up. The method separates Priestly (P) chapters from the other two groups very well, each chapter was held out when tested, the 84% accuracy is counted correctly, and our rerun on public data gave similar scores. But most of that accuracy comes from recognising P; the related groups D and DtrH are only partly told apart. Several conclusions about disputed texts are firmer than the tests allow, especially for the Ark narrative and Esther. Four Joshua chapters are also mislabelled in the main table, so the paper explains two errors its method did not make.",
+      "outcome": "overstated",
+      "domain": "Archaeology",
+      "flags_count": 5,
+      "proof_rows": [
+        {
+          "check": "Joshua chapter labels",
+          "reported": "Josh 5 and Josh 23 assigned to P",
+          "recomputed": "Josh 12 and Josh 6 assigned to P; Josh 5 and Josh 23 assigned to DtrH",
+          "source": "Table 1; Table 2 rows 7-8; Section 3.1 ('Joshua 23 was misclassified as P'); Discussion ('Josh 5 and Josh 23'); Table S3"
+        },
+        {
+          "check": "Texts excluded from all three corpora",
+          "reported": "6 of 10 at 0.05, uncorrected",
+          "recomputed": "2 of 10 after Holm, over the ten texts or over all 30 tests",
+          "source": "Algorithmic apparatus step 5 ('Otherwise, we remain undecided'); Section 3.1, Analysis 1; Section 3.2 items (B)-(D); Tab"
+        },
+        {
+          "check": "Attribution accuracy and baselines",
+          "reported": "41/49 (84%); D precision 0.89; 4 of 28 D/DtrH errors",
+          "recomputed": "41/49; P or not P 46/49; D+DtrH 20/27; always DtrH 18/27; book-of-origin rule 44/49; D precisio",
+          "source": "Abstract ('high accuracy in attributing authorship'); Section 3.1; Discussion; Table 1; Tables S5-S7. Disclosed: per-cor"
+        },
+        {
+          "check": "Same-corpus blocks tested against their own corpus",
+          "reported": "Not tested; Table 3 applies 0.05 to texts of 569 to 7,063 le",
+          "recomputed": "Exod 25-27 p = 0.003, Exod 35-37 p = 0.003, Lev 1-4 p = 0.001 against the rest of P",
+          "source": "Section 3.2 and Table 3; Discussion (Ark 1 and Ark 2, 'we showed distance between its two parts'; the two were not compa"
+        }
+      ],
+      "recipes_count": 6,
+      "proof_filename": "recipes/reconcile.py",
+      "proof_code": "\"\"\"Reconcile PMC12132927 (10.1371/journal.pone.0322905). Self-contained: numpy and scipy only, no files or network.\"\"\"\n\ndef part1():\n    import numpy as np\n    # HC values vs (D, DtrH, P). \"printed\": Table S3 (S1 Appendix). \"mine\": TYPED IN from reproduce/reproduce.py (lemma splitting).\n    printed = {\"5\":(2.86,2.89,2.99), \"6\":(1.10,.28,4.13), \"12\":(2.04,.06,3.54), \"23\":(3.82,3.47,4.83)}\n    mine    = {\"5\":(2.90,1.33,3.69), \"6\":(4.95,4.72,5.82), \"12\":(3.57,3.51,3.79), \"23\":(1.47,2.01,4.84)}\n    # p-values as headed in the raw-output block of the workbook embedded in the S1 Appendix (sheet knowen_HC, row 8, exp(-x))\n    raw     = {\"5\":(.32,.99,.51), \"6\":(.05,.10,.12), \"12\":(.20,.31,.74), \"23\":(.58,.98,.30)}\n    table1  = {\"5\":(.20,.31,.74), \"6\":(.58,.98,.30), \"12\":(.32,.99,.51), \"23\":(.05,.10,.12)}\n    match = {c: min(table1, key=lambda k: np.abs(np.subtract(table1[k], raw[c])).sum()) for c in raw}\n    assert match == {\"5\":\"12\", \"6\":\"23\", \"12\":\"5\", \"23\":\"6\"}\n    d = lambda m: sum(np.abs(np.subtract(mine[c], printed[m[c]])).sum() for c in mine)\n    same, swap = d({c:c for c in mine}), d(match); assert swap < same/2\n    # Fig 2: label pixel positions read from the published image; affine fit of (HC_D, HC_DtrH, HC_P) -> pixels on 13 non-Joshua anchors\n    A = np.array([(2.13,3.96,8.00,413,90),(3.99,3.92,6.75,480,220),(3.53,3.56,5.30,482,280),(3.54,3.63,4.27,480,350),(2.70,2.46,1.70,350,527),(5.67,6.95,2.37,672,478),(6.61,7.01,4.06,718,380),(6.02,5.80,4.63,641,362),(4.98,5.13,2.99,567,459),(3.62,3.76,2.85,463,442),(2.91,1.72,4.38,342,378),(-.40,.94,4.22,145,370),(5.59,6.14,2.77,641,463)])\n    B = np.linalg.lstsq(np.c_[A[:,:3], np.ones(len(A))], A[:,3:], rcond=None)[0]\n    fig = {\"5\":(245,433), \"6\":(486,316), \"12\":(371,460)}\n    dist = {c: (round(float(np.hypot(*(np.r_[printe",
+      "paper_url": "https://doi.org/10.1371/journal.pone.0322905",
+      "github_url": "https://github.com/philmade/paper-forensics/blob/main/audits/PMC12132927/audit.json",
+      "contributor": "DeanCooper777",
+      "updated_at": "2026-12-31T14:51:33-07:00"
+    },
+    {
+      "slug": "PMC12136314",
+      "target": "10.1371/journal.pone.0323185",
+      "title": "Dating ancient manuscripts using radiocarbon and AI-based writing style analysis",
+      "one_liner": "A Dead Sea Scrolls handwriting dating model claims broader precision than its own validation experiments support.",
+      "summary": "The radiocarbon part holds up: all 26 calibrations reconcile with IntCal20, and 9 of 26 accepted ranges are wholly older than the earlier palaeographic estimates, none wholly younger. The paper says openly that palaeography was used to choose between two-peaked ranges; that choice almost always favoured the younger peak, so it does not inflate the 'older' finding. The claims for the AI model are stated more strongly than its tests allow. The 79% agreement is scored by any overlap with windows set by the authors, and one constant answer (100-1 BCE) would score 85%. The 13 'unseen' test images come from training manuscripts, and an indicative rerun, which did not reproduce the published pipeline, gave larger errors when whole manuscripts were left out, though still better than guessing the mean date. The claim to have 'established' two fragments as contemporary with their authors goes beyond the evidence.",
+      "outcome": "overstated",
+      "domain": "Archaeology",
+      "flags_count": 5,
+      "proof_rows": [
+        {
+          "check": "Overlap rate against chance and constant-answer baselines",
+          "reported": "107/135 (79.26%); 5% prior hit rate; p = 4.44e-12",
+          "recomputed": "Model 109/135 (80.7%) by overlap alone; shuffled 78.1/135 (57.8%); constant 100-1 BCE 115/135 (",
+          "source": "Abstract ('aligning with 79% in palaeographic post-hoc evaluation'); Section 4 and Table 2; S7 Appendix S7.4 and Table S"
+        },
+        {
+          "check": "Mean absolute error by left-out unit",
+          "reported": "MAE 27.9-30.7 years; 85.14% overlap on 13 test images",
+          "recomputed": "13/13 test images share a training manuscript; rerun MAE 39-46 (image out), 50-58 (manuscript o",
+          "source": "Section 3 ('passed as unseen test data'; 'the validation samples (rows) are in no way present in the training data'); S5"
+        },
+        {
+          "check": "Overlap of blind Enoch reading with accepted 14C range",
+          "reported": "Both scored realistic",
+          "recomputed": "4Q27: -30..20 vs -200..-50; 4Q375: -30..20 vs -205..-50; no overlap in 2 of 6",
+          "source": "Abstract ('135 non-dated scrolls'); S9 Tables S15, S16; S7 Table S11; S5 Table S7. Tables S15 and S16 list the six, and "
+        },
+        {
+          "check": "Midpoint MAE by period",
+          "reported": "MAE 27.9-30.7 years overall; overlap 88.8%",
+          "recomputed": "18 earlier manuscripts 15 years; 6 later manuscripts 78 years (mean error -60; mean-date baseli",
+          "source": "Section 3; S8 Figs S26, S27. The text discloses that for 5/6Hev1b, Mas1k and XHev/Se2 'the style-based estimate is earli"
+        }
+      ],
+      "recipes_count": 6,
+      "proof_filename": "recipes/reconcile.py",
+      "proof_code": "\"\"\"Self-contained checks for PMC12136314 (10.1371/journal.pone.0323185). No files, no network.\"\"\"\n\n\ndef validation_unit():\n    import numpy as np\n    # (a) split: Table S15 training images vs Table S19 \"13 images that are split from training manuscripts\"\n    train = {\"4Q27\":6, \"4Q161\":2, \"4Q267\":2, \"4Q375\":2, \"5/6Hev1b\":1, \"11Q5\":9}\n    test  = {\"4Q27\":2, \"4Q161\":2, \"4Q267\":2, \"4Q375\":1, \"5/6Hev1b\":1, \"11Q5\":5}\n    assert sum(test.values()) == 13 and all(train[k] > 0 for k in test)   # every test image has a training sibling\n    # (b) accepted 2-sigma range (Table S7, incl. minor peaks) and the auditor's OWN rerun estimates (years, negative = BCE):\n    #     mean predicted date with one IMAGE left out, and with the whole MANUSCRIPT left out. Rerun needs the public deposit.\n    D = {\"4Q23\":(-230,-55,-165,-164), \"4Q47\":(-210,-100,-130,-126), \"4Q70\":(-320,-200,-202,-149), \"4Q161\":(-90,60,-57,-60), \"4Q176\":(-210,-60,-163,-164), \"4Q201\":(-165,-1,-117,-132), \"4Q255_4Q433a\":(-170,-50,-104,-103), \"4Q504\":(-230,-150,-162,-151), \"4Q521\":(-230,-100,-155,-153), \"4Q541\":(-210,-55,-96,-96), \"11Q5\":(-35,120,1,-69), \"Mas1k\":(-50,65,-68,-110), \"5_6Hev1b\":(10,205,-131,-131), \"Xhev_Se2\":(-45,75,-62,-62), \"4Q2\":(-155,10,-110,-110), \"4Q3\":(-200,-50,-71,-71), \"4Q27\":(-200,-50,-136,-157), \"4Q30\":(-260,-165,-139,-136), \"4Q114\":(-230,-160,-166,-166), \"4Q206\":(-235,-120,-130,-121), \"4Q259\":(-210,-55,-137,-126), \"4Q267\":(-210,-55,-129,-128), \"4Q375\":(-205,-50,-96,-82), \"4Q416\":(-205,-50,-153,-158)}\n    v = np.array(list(D.values()), float); assert len(v) == 24\n    mid = v[:,:2].mean(1)\n    base = np.array([np.delete(mid, i).mean() for i in range(24)])\n    mae = lambda p: float(np.abs(p-mid).mean())\n    img, ms, b = mae(v[:,2]), mae(v[:,3]), mae(base)\n    assert abs(img-43.4) < 0.5 and abs(ms-54.2",
+      "paper_url": "https://doi.org/10.1371/journal.pone.0323185",
+      "github_url": "https://github.com/philmade/paper-forensics/blob/main/audits/PMC12136314/audit.json",
+      "contributor": "DeanCooper777",
+      "updated_at": "2026-12-31T14:51:34-07:00"
+    },
+    {
+      "slug": "PMC13350843",
+      "target": "10.1038/s41598-026-60684-7",
+      "title": "DNA signatures preserved in the official 1978 sample collection of the Shroud of Turin",
+      "one_liner": "DNA conclusions drawn from the Shroud of Turin go well beyond what its dates and contaminated samples support.",
+      "summary": "The paper reports its contamination openly, shows results for every sample, finds no sign that its animal or plant DNA is old, and says plainly that this method cannot date the Shroud. A few conclusions go further than that. It says radiocarbon dating 'confirms' that two reliquary threads were used in repairs in 1534 and 1694, but neither year is inside the likely date ranges in its own Figure 3. Those ranges mark when the flax grew, so older linen could have been used; the authors do not discuss this. The dates allow the repairs but do not confirm them. The 'Mediterranean origins or transit' reading rests on DNA of unknown age, and nearly all the coral comes from one dust sample. The suggestion that the yarn may have been made in India rests on earlier work, not the new data. None of this says how old the Shroud is or where it was made.",
+      "outcome": "overstated",
+      "domain": "Archaeology",
+      "flags_count": 4,
+      "proof_rows": [
+        {
+          "check": "Do the dates confirm use in 1534 and 1694?",
+          "reported": "Ranges 1451-1622 and 1642-1800 said to overlap the events",
+          "recomputed": "Neither year is in a 95.4% range; probability the flax grew by then 0.73 and 0.53. Flax grown i",
+          "source": "10.1038/s41598-026-60684-7 :: Abstract (p. 1); Radiocarbon dating (pp. 4-5); Figure 3; Conclusions (p. 12); Dataset S1C"
+        },
+        {
+          "check": "Locus of the 2015 sequences assigned to M39, M56, R7 and R8",
+          "reported": "Hypervariable segment I",
+          "recomputed": "7 of 8 come from ND5; 1 from the D-loop",
+          "source": "10.1038/s41598-026-60684-7 :: Introduction (p. 2); Reappraisal (p. 11, second-last sentence); compare 10.1038/srep14484,"
+        },
+        {
+          "check": "overstatement",
+          "reported": "See source",
+          "recomputed": "The Conclusions say red coral, livestock, cats and dogs 'suggest Mediterranean origins or trans",
+          "source": "10.1038/s41598-026-60684-7 :: Plant and animal taxa (pp. 6-7); Reappraisal (p. 10); Conclusions (pp. 11-12); Figures S4 "
+        },
+        {
+          "check": "Share of coral contigs by sample",
+          "reported": "33.3% of animal contigs",
+          "recomputed": "99.7% of coral is in one sample; about 0.2% of listed animal contigs in the other six together",
+          "source": "10.1038/s41598-026-60684-7 :: Abstract (p. 1); Plant and animal taxa (p. 6); Figure 5; Table S1; Dataset S8"
+        }
+      ],
+      "recipes_count": 4,
+      "proof_filename": "recipes/reconcile.py",
+      "proof_code": "# Recomputes the numeric points in audit PMC13350843. No files or network.\nfrom math import exp\n# Fig. 3 / Dataset S1C: 14C ages and 95.4% ranges. IntCal20 (Reimer et al. 2020): curve and sigma at the repair years\nS={'R58-1':dict(age=382,sd=18,ranges=[(1451,1518),(1588,1622)],year=1534,curve=298,csd=10),'R58-2':dict(age=230,sd=17,ranges=[(1642,1673),(1777,1800)],year=1694,curve=129,csd=9)}\n# IntCal20 14C age for every year AD 1400-1950 (curve sigma taken as 10 throughout)\nC=dict(zip(range(1400,1951),map(int,'568 566 564 561 558 555 551 546 542 538 534 531 529 527 526 526 526 526 525 524 522 518 514 509 504 500 496 493 491 490 489 488 486 484 482 478 475 471 468 465 463 460 457 454 450 446 443 439 435 432 429 427 425 423 420 416 411 406 401 397 393 392 391 392 393 394 395 394 393 392 391 391 390 388 386 383 380 377 375 373 371 370 369 368 368 368 368 368 367 366 365 364 363 361 360 358 357 356 356 355 355 355 354 353 352 351 350 349 348 346 345 343 342 341 341 341 341 341 340 339 336 334 331 328 325 321 317 313 309 306 303 301 299 298 298 299 300 302 304 306 308 309 310 311 310 309 308 307 307 307 309 311 313 315 316 317 318 320 321 323 325 326 327 326 325 323 322 321 321 321 323 324 326 327 329 330 332 333 334 334 335 335 335 335 335 334 334 335 336 338 340 343 345 347 349 351 351 352 353 354 355 357 360 363 365 366 366 364 362 360 358 357 357 357 357 356 355 352 348 345 341 337 333 331 330 329 329 330 330 328 326 324 320 315 311 306 302 298 295 291 287 282 278 274 270 267 264 261 257 254 252 250 248 247 245 244 242 239 236 233 229 225 221 217 214 210 206 201 196 192 187 183 179 177 176 176 176 176 175 173 171 168 166 163 159 156 153 150 147 144 141 138 135 132 129 125 122 118 115 112 110 108 107 107 108 108 108 108 107 105 103 101 99 98 97 96 96 97 100 103 107 111 115 ",
+      "paper_url": "https://doi.org/10.1038/s41598-026-60684-7",
+      "github_url": "https://github.com/philmade/paper-forensics/blob/main/audits/PMC13350843/audit.json",
+      "contributor": "DeanCooper777",
+      "updated_at": "2026-12-31T14:51:34-07:00"
+    },
+    {
+      "slug": "PMC13821350",
+      "target": "10.1001/jamanetworkopen.2026.44110",
+      "title": "World Health Organization Emergency Care Toolkit Implementation in Ethiopian Hospitals",
+      "one_liner": "A ten-hospital Ethiopian trial claims sustained benefits despite conflicting six-month results across its own tables.",
+      "summary": "Stepped-wedge trial in 10 Ethiopian hospitals. Table 3 supports three nominally significant results among 14 primary tests: oxygen at 3 months, and bay placement and mental status documentation at 6 months. None is significant at both time points, so the abstract's 'sustained effects' goes too far. The main Conclusions are more cautious than the abstract. Five 6-month odds ratios differ between text and Table 3; all are nonsignificant. The authors disclose late registration, an exploratory, underpowered mortality analysis, and possible confounding by COVID-19 and conflict.",
+      "outcome": "overstated",
+      "domain": "Epidemiology",
+      "flags_count": 5,
+      "proof_rows": [
+        {
+          "check": "6-month OR, text vs Table 3",
+          "reported": "Text: oxygen 1.54 (0.92-2.58; P = .01), airway 1.68 (0.67-4.",
+          "recomputed": "Each set is internally consistent, so these appear to be two sets of estimates. The exception i",
+          "source": "Results, 'Oxygen Administration' paragraph, vs Table 3 (6 mo rows)"
+        },
+        {
+          "check": "Outcomes with CI excluding 1 at 3 mo and at 6 mo",
+          "reported": "'sustained effects at 6 months'",
+          "recomputed": "3 months: oxygen only (1.88, 1.17-3.01). 6 months: resuscitation bay (4.81, 1.26-18.39) and AVP",
+          "source": "Abstract, Conclusions; Table 3; Discussion, 'Process Outcomes as Primary Indicators of Success'"
+        },
+        {
+          "check": "P values for the three significant results",
+          "reported": "oxygen 3 mo .01; resuscitation bay 6 mo .02; AVPU 6 mo .03",
+          "recomputed": "Bonferroni threshold for 14 tests is .0036 and none meets it; none passes Benjamini-Hochberg at",
+          "source": "Statistical Analysis; Table 3; Limitations; protocol 'Data analysis' (Supplement 1)"
+        },
+        {
+          "check": "assumption-contradicted",
+          "reported": "See source",
+          "recomputed": "The paper says all eligible hospitals were included with none excluded; the protocol says 12 me",
+          "source": "Methods, 'Study Design'; Figure ('10 Hospitals included (0 excluded)'); Supplement 1, 'Study setting' and 'Study design'"
+        }
+      ],
+      "recipes_count": 5,
+      "proof_filename": "recipes/reconcile.py",
+      "proof_code": "\"\"\"PMC13821350: recompute printed numbers. Inputs were typed from the article XML, the Figure and the eFigure.\"\"\"\nfrom math import log, sqrt\nfrom itertools import product\nfrom scipy.stats import norm, t\n\nZ = norm.ppf(0.975)\n\ndef wald(o, lo, hi):\n    se = log(hi / lo) / (2 * Z)\n    z = log(o) / se\n    return se, z, 2 * norm.sf(abs(z))\n\n# Table 3: OR, CI low, CI high, P\nT3 = {\n    \"AVPU 3\": (1.21, .27, 5.42, .80), \"AVPU 6\": (9.01, 1.32, 61.73, .03),\n    \"glucose 3\": (.80, .52, 1.20, .31), \"glucose 6\": (2.5, .87, 7.47, .09),\n    \"resus 3\": (.93, .42, 2.08, .86), \"resus 6\": (4.81, 1.26, 18.39, .02),\n    \"triage 3\": (.66, .09, 4.53, .68), \"triage 6\": (.26, .03, 1.96, .19),\n    \"oxygen 3\": (1.88, 1.17, 3.01, .01), \"oxygen 6\": (1.69, .93, 3.11, .09),\n    \"airway 3\": (2.52, .67, 9.40, .17), \"airway 6\": (3.03, .73, 12.66, .13),\n    \"fluids 3\": (.83, .57, 1.21, .32), \"fluids 6\": (1.08, .49, 2.37, .85),\n}\n# Results text, \"Oxygen Administration\" paragraph, 6 months\nTX = {\n    \"oxygen 6\": (1.54, .92, 2.58, .01), \"airway 6\": (1.68, .67, 4.18, .27),\n    \"fluids 6\": (1.38, .80, 2.39, .24), \"glucose 6\": (2.13, .85, 5.34, .11),\n    \"triage 6\": (1.14, .69, 1.88, .60),\n}\n\n# 1. Table 3 is internally consistent (Wald P from OR and CI, tolerance for rounding)\nfor k, (o, lo, hi, p) in T3.items():\n    assert abs(wald(o, lo, hi)[2] - p) < .02, k\nsig = sorted(k for k, v in T3.items() if v[1] > 1 or v[2] < 1)\nassert sig == [\"AVPU 6\", \"oxygen 3\", \"resus 6\"]\nprint(\"Table 3 consistent; CIs excluding 1:\", sig)\n\n# 2. Text 6-month set differs from Table 3 but is internally consistent, except oxygen P\nfor k, (o, lo, hi, p) in TX.items():\n    a, b = wald(o, lo, hi), wald(*T3[k][:3])\n    assert T3[k][0] != o and lo < 1 < hi and T3[k][1] < 1 < T3[k][2]\n    assert a[0] < b[0]                     # every text",
+      "paper_url": "https://doi.org/10.1001/jamanetworkopen.2026.44110",
+      "github_url": "https://github.com/philmade/paper-forensics/blob/main/audits/PMC13821350/audit.json",
+      "contributor": "DeanCooper777",
+      "updated_at": "2026-12-31T14:51:34-07:00"
+    },
+    {
+      "slug": "PMC13825779",
+      "target": "10.1186/s12887-026-07625-5",
+      "title": "Prophylactic administration of caffeine reduces bronchopulmonary dysplasia in very preterm infants: a single center, randomized controlled trial",
+      "one_liner": "A neonatal clinical trial holds up on its primary outcome, while secondary results diverge between prose and figures.",
+      "summary": "The primary result (BPD or death 37.1% vs 47.3%, RR 0.77, P=0.013) agrees across abstract, text and figure; an unadjusted chi-square test gives P=0.046 and Fisher's exact test P=0.059. Three secondary results are significant in the text but not in Figure 3, and some subgroup claims exceed Figure 2. The authors disclose retrospective registration, unblinding after 24 hours, the single centre, missed infants and no multiplicity adjustment.",
+      "outcome": "overstated",
+      "domain": "Epidemiology",
+      "flags_count": 5,
+      "proof_rows": [
+        {
+          "check": "P value implied by each printed MD and 95% CI",
+          "reported": "Text P=0.043, 0.021, 0.027; Figure 3 P=0.066, 0.199, 0.804",
+          "recomputed": "Both sets reproduce from their own CIs; all three cross from P<0.05 in text to P>0.05 in figure",
+          "source": "PMC13825779 :: Abstract Results; Results, Secondary outcomes; Figure 3 (read from image, same in the published PDF); Sup"
+        },
+        {
+          "check": "P values implied by best- and worst-case RRs and CIs",
+          "reported": "Best case: text P=0.015, figure P=0.056. Worst case: text P=",
+          "recomputed": "Each P agrees with its own CI within rounding; only the figure's best-case interval includes 1",
+          "source": "PMC13825779 :: Abstract Results; Results, Primary outcome; Figure 2, Sensitivity analyses 2, 4 and 5 (read from image)"
+        },
+        {
+          "check": "Approximate interaction P between paired subgroups",
+          "reported": "No interaction tests reported",
+          "recomputed": "From printed RRs: sex 0.83; mechanical ventilation 0.45; gestational age 0.86; antenatal steroi",
+          "source": "PMC13825779 :: Abstract Results; Results, Primary outcome; Discussion; Figure 2 subgroup rows (read from image)"
+        },
+        {
+          "check": "overstatement",
+          "reported": "See source",
+          "recomputed": "The implications summary calls prophylaxis 'a feasible and safe approach'. Deaths were 15/185 v",
+          "source": "PMC13825779 :: Study implications summary; Discussion; Figure 4"
+        }
+      ],
+      "recipes_count": 5,
+      "proof_filename": "recipes/reconcile.py",
+      "proof_code": "\"\"\"PMC13825779 reconciliation. Self-contained; inputs typed from the article text, Table 1 and Figures 1-4.\"\"\"\nimport math\nfrom scipy.stats import chi2_contingency, fisher_exact, norm\n\nZ = 1.959964\n\ndef p_range(est, lo, hi, dec, log):\n    \"\"\"Smallest and largest Wald P compatible with the printed (rounded) estimate and CI.\"\"\"\n    h = 0.5 * 10 ** -dec\n    f = math.log if log else (lambda x: x)\n    ps = []\n    for e in (est - h, est, est + h):\n        for l in (lo - h, lo + h):\n            for u in (hi - h, hi + h):\n                se = (f(u) - f(l)) / (2 * Z)\n                ps.append(2 * norm.sf(abs(f(e)) / se))\n    return min(ps), max(ps)\n\ndef rr(a, n, c, m):\n    r = (a / n) / (c / m)\n    se = math.sqrt(1/a - 1/n + 1/c - 1/m)\n    return r, r * math.exp(-Z*se), r * math.exp(Z*se), chi2_contingency([[a, n-a], [c, m-c]], correction=False)[1]\n\ndef interaction(a, b):\n    \"\"\"Two-subgroup z test on log RR from printed RR and CI.\"\"\"\n    s = [(math.log(x[2]) - math.log(x[1])) / (2 * Z) for x in (a, b)]\n    return 2 * norm.sf(abs(math.log(a[0] / b[0])) / math.hypot(*s))\n\n# --- flow (Results; Fig 1)\nassert 1107 - 483 - 135 == 489 and 98 + 6 + 4 + 9 == 117 and 489 - 117 == 372\nassert 186 - 3 == 183 and 186 - 4 == 182\n\n# --- primary (Fig 2)\nr, l, u, p = rr(69, 186, 88, 186)\nprint(f\"primary crude RR {r:.3f} ({l:.3f}-{u:.3f}) chi2 P={p:.4f}; reported GEE 0.77 (0.62-0.95) P=0.013\")\nassert abs(p - 0.046) < 0.001\nfe = fisher_exact([[69, 117], [88, 98]])[1]\nprint(f'Fisher exact P={fe:.4f}'); assert abs(fe - 0.059) < 0.001\n# ILLUSTRATION ONLY: reported/crude variance of log RR, against what family clustering could do.\nv = ((math.log(.95/.62)) / math.log(u/l)) ** 2\nprint(f\"reported/crude variance ratio {v:.2f}\")\n# Table 1 lists 85 + 99 = 184 singletons, so about 188 multiples, treated here",
+      "paper_url": "https://doi.org/10.1186/s12887-026-07625-5",
+      "github_url": "https://github.com/philmade/paper-forensics/blob/main/audits/PMC13825779/audit.json",
+      "contributor": "DeanCooper777",
+      "updated_at": "2026-12-31T14:51:35-07:00"
+    },
+    {
+      "slug": "PMC13838275",
+      "target": "10.1371/journal.pone.0364182",
+      "title": "Effectiveness of Home-Based Life-Saving Skills education delivered by women's groups on maternal health service use, birth preparedness and danger signs knowledge among pregnant women in Southwest Ethiopia: A cluster-randomized controlled trial",
+      "one_liner": "Claimed knowledge gains from a maternal education trial rest on an unreported smaller subset of participants.",
+      "summary": "The education did not significantly improve institutional delivery, the primary outcome, and the Abstract and Conclusion say so correctly. The knowledge gains are less certain. In our refits of the authors' shared data, the printed adjusted effects are closely matched only when 210 women in a first pregnancy are left out, and with all 772 women they are not significant; why is an inference. The Discussion credits the intervention with non-significant service gains, and nine upper confidence limits are too small, though no significance verdict changes. The authors call the trial underpowered and disclose non-registration.",
+      "outcome": "overstated",
+      "domain": "Epidemiology",
+      "flags_count": 6,
+      "proof_rows": [
+        {
+          "check": "Intervention x time odds ratio, adjusted",
+          "reported": "Danger signs 6.8 (1.43-32.5), p=0.016; BPCR knowledge 7.0 (1",
+          "recomputed": "All women: 3.90 (0.83-18.2), p=0.084; 5.50 (0.78-39.0), p=0.088. Without first pregnancies: 6.5",
+          "source": "PMC13838275 :: Abstract; Table 5 and Table 6 (adjusted AOR columns, 'n = 387', 'n = 385'); Table 2 note"
+        },
+        {
+          "check": "Institutional delivery DiD",
+          "reported": "'improved institutional delivery'",
+          "recomputed": "-3.3 points (8.2 minus 11.5)",
+          "source": "PMC13838275 :: Discussion, first paragraph and institutional-delivery and first-trimester ANC paragraphs; Methods, Popul"
+        },
+        {
+          "check": "Upper 95% limit, at least one ANC visit, adjusted",
+          "reported": "40.1",
+          "recomputed": "about 426 (p from lower limit 0.108, as printed; from upper limit 0.00000003)",
+          "source": "PMC13838275 :: Tables 3, 4, 5, 6 and 8; Fig 2"
+        },
+        {
+          "check": "Denominators behind Table 3",
+          "reported": "n = 387 and n = 385",
+          "recomputed": "Delivery 115/269, 145/267, 150/293, 174/293; ANC 4+ DiD 8.2 on one denominator",
+          "source": "PMC13838275 :: Table 3 (header and rows); Table 2 note; Table 4 component rows"
+        }
+      ],
+      "recipes_count": 7,
+      "proof_filename": "recipes/reconcile.py",
+      "proof_code": "\"\"\"PMC13838275 (10.1371/journal.pone.0364182): checks from typed aggregates only. No files, no network.\n\nSources: [T2]..[T8] = printed tables; [DS] = arm-by-time counts from the authors' shared dataset;\n[FIT] = output of the auditor's random-intercept logistic models on that dataset (typed in, NOT refitted here).\n\"\"\"\nimport math\nfrom scipy.stats import norm, t as tdist\n\nZ = 1.959964\ndef p_from(or_, bound):            # two-sided Wald p using one confidence limit\n    return 2 * norm.sf(abs(math.log(or_)) / (abs(math.log(or_ / bound)) / Z))\ndef did(c0, c1, i0, i1):           # each (events, n); percentage points\n    f = lambda x: 100 * x[0] / x[1]\n    return (f(i1) - f(i0)) - (f(c1) - f(c0))\n\n# 1. Upper limits: (label, OR, lower, printed upper, printed p) [T3, T4, T5, T6]\nbad = [(\"ANC>=1 adj T3/T8\", 15.3, .55, 40.1, .108), (\"ANC4+ adj T3/T8\", 3.8, .09, 95.6, .478),\n       (\"ANC timing adj T3/T8\", 3.4, .06, 87.6, .549), (\"donor practice crude T4\", 12.8, 1.10, 13.6, .046),\n       (\"donor practice adj T4\", 54.6, .41, 72.2, .109), (\"donor knowledge crude T5\", 35, .13, 95.0, .209),\n       (\"donor knowledge adj T5\", 35, .13, 96.0, .210), (\"convulsion pregnancy adj T6\", 10.2, .81, 98, .072),\n       (\"foul discharge crude T6\", 8.1, .45, 97.8, .156)]\nprint(\"1. Upper limits\")\nfor n, o, l, u, p in bad:\n    U, pl, pu = o * o / l, p_from(o, l), p_from(o, u)\n    print(f\"  {n:28s} printed {u:6} implied {U:7.0f} | p printed {p} from lower {pl:.3f} from upper {pu:.4f}\")\n    assert U > 100 > u and abs(pl - p) < .01 and abs(pu - p) > abs(pl - p)\ngood = [(\"ANC>=1 crude\", 3.6, .22, 59.1), (\"skilled provider know crude\", 5.5, .35, 86.3),\n        (\"BPCR practice crude\", 6.2, .59, 64.5), (\"BPCR knowledge crude\", 5.6, .74, 42.3), (\"GEE ANC>=1\", 21.8, 2.7, 174.8)]\nfor n, o, l, u in good:          ",
+      "paper_url": "https://doi.org/10.1371/journal.pone.0364182",
+      "github_url": "https://github.com/philmade/paper-forensics/blob/main/audits/PMC13838275/audit.json",
+      "contributor": "DeanCooper777",
+      "updated_at": "2026-12-31T14:51:35-07:00"
+    },
+    {
+      "slug": "PMC13849962",
+      "target": "10.1186/s12879-026-14450-9",
+      "title": "Determinants of tuberculosis treatment outcomes among TB/HIV co-infected patients in Gambella refugee camps, Western Ethiopia: a case\u2013control study",
+      "one_liner": "Published occupation risk estimates in a tuberculosis study contradict the raw patient counts printed in the same table.",
+      "summary": "Crude ORs for CD4 count, ART adherence and TB drug resistance, the main conclusion's factors, match or closely match the counts. The abstract reports about 12 times higher odds of poor outcomes in daily labourers, but the printed counts give a crude OR of 0.17. Swapped table columns with two count slips could explain this, but those slips would conflict with Table 1's printed totals, so the direction is unresolved. The authors disclose wide intervals, possible selection and information bias, and that these are associations, not causal effects.",
+      "outcome": "overstated",
+      "domain": "Epidemiology",
+      "flags_count": 5,
+      "proof_rows": [
+        {
+          "check": "Crude OR, daily labourer vs housewife",
+          "reported": "COR 15.41 (95% CI 5.2-45.9)",
+          "recomputed": "0.173 from the printed counts (inverse 5.78); inverse 15.42 with 6 cases instead of 16",
+          "source": "Table 1 and Table 5 (occupation rows); Abstract Results; Discussion paragraph 3"
+        },
+        {
+          "check": "Crude ORs against the stated reference",
+          "reported": "Male 1.99; extra-pulmonary TB 0.64; married 1.30",
+          "recomputed": "0.51 (inverse 1.96); 1.58 (inverse 0.64); 1.75 (single vs married 1.30)",
+          "source": "Table 5 (sex, type of TB, marital status)"
+        },
+        {
+          "check": "Upper 95% limits",
+          "reported": "22.2 (no formal education COR); 21.06 (daily labourer AOR)",
+          "recomputed": "52.2; about 41.5",
+          "source": "Table 5; Abstract Results"
+        },
+        {
+          "check": "Crude OR and p, treatment delay yes vs no",
+          "reported": "92/153 cases, 125/153 controls; no OR given",
+          "recomputed": "OR 0.34, p < 0.001",
+          "source": "Methods, Data processing and analysis; Table 2; Table 3; Table 5"
+        }
+      ],
+      "recipes_count": 6,
+      "proof_filename": "recipes/reconcile.py",
+      "proof_code": "\"\"\"PMC13849962 (10.1186/s12879-026-14450-9): recompute what the printed tables allow.\nInputs typed from the JATS XML, Tables 1-5. Adjusted ORs need individual data and are not recomputed.\"\"\"\nfrom math import exp, log, sqrt\nfrom scipy.stats import chi2_contingency, norm\n\nZ = norm.ppf(0.975)\n\n\ndef crude(a, b, c, d):\n    \"\"\"OR of being a case: exposed (a cases, b controls) vs reference (c, d); Woolf 95% CI; Wald p.\"\"\"\n    o, se = a * d / (b * c), sqrt(1 / a + 1 / b + 1 / c + 1 / d)\n    return o, o * exp(-Z * se), o * exp(Z * se), 2 * norm.sf(abs(log(o)) / se)\n\n\ndef near(x, y, tol):\n    return abs(x - y) <= tol\n\n\ndef show(name, r, printed):\n    print(f\"{name:34s} OR {r[0]:6.3f} ({r[1]:.2f}-{r[2]:.2f})  inverse {1/r[0]:6.3f}  p={r[3]:.2g}  printed {printed}\")\n\n\n# Table 5, rows whose crude OR reproduces in the stated direction\nok = {\n    \"No formal education vs tertiary\": ((26, 4, 7, 14), 13.0),\n    \"Secondary vs tertiary\": ((64, 92, 7, 14), 1.39),\n    \"Primary vs tertiary\": ((56, 43, 7, 14), 2.67),\n    \"Single vs divorced/widowed\": ((83, 69, 10, 19), 2.29),\n    \"Good vs poor ART adherence\": ((45, 123, 108, 30), 0.10),\n    \"TB drug resistance yes vs no\": ((45, 16, 108, 137), 3.65),\n    \"CD4 201-499 vs >=500\": ((60, 65, 39, 72), 1.70),\n    \"CD4 <200 vs >=500\": ((54, 16, 39, 72), 6.23),\n}\nprint(\"Reproduce (within 3%)\")\nfor k, (t, pr) in ok.items():\n    r = crude(*t)\n    show(k, r, pr)\n    assert near(r[0], pr, 0.03 * pr)\n\n# Table 5, rows where the printed OR is on the other side of 1\nprint(\"Opposite direction to the printed counts\")\ninv = {\n    \"Male vs female\": ((83, 107, 70, 46), 1.99),\n    \"Extra-pulmonary vs pulmonary\": ((32, 22, 121, 131), 0.64),\n    \"Unemployed vs housewife\": ((58, 63, 30, 12), 2.32),\n    \"Student vs housewife\": ((49, 41, 30, 12), 2.09),\n    \"Daily labour",
+      "paper_url": "https://doi.org/10.1186/s12879-026-14450-9",
+      "github_url": "https://github.com/philmade/paper-forensics/blob/main/audits/PMC13849962/audit.json",
+      "contributor": "DeanCooper777",
+      "updated_at": "2026-12-31T14:51:35-07:00"
+    },
+    {
+      "slug": "PMC7597180",
+      "target": "10.3390/e22090926",
+      "title": "Statistical and Proactive Analysis of an Inter-Laboratory Comparison: The Radiocarbon Dating of the Shroud of Turin",
+      "one_liner": "A statistical critique of the 1989 Shroud dating cannot separate laboratory differences from sample position on the cloth.",
+      "summary": "The paper's basic point holds: the three laboratories' 1988 results for the Shroud differ by more than their quoted errors explain, and one site is weak evidence for a whole cloth. It is careful about what follows. It says the trend 'does not show that the Shroud is mediaeval or is not mediaeval' and makes no claim of a first-century date. Two statements go further than the evidence. It says a laboratory effect 'is to be excluded' and names a trend along the strip as the source of the differences, but each laboratory had its own section, so position and laboratory cannot be separated. It also says the 1989 paper 'did not consider differences in means', although that paper tested this and reported the excess scatter. A smaller point is that the lowest p-value, 0.0043, comes from comparing age divided by error, not age. The paper does not say how large a dating error the trend could imply. The largest gap between laboratories is 104 radiocarbon years, but an effect that was the same in every sample would not show up as a gap or a trend, so these data do not exclude one.",
+      "outcome": "overstated",
+      "domain": "Archaeology",
+      "flags_count": 3,
+      "proof_rows": [
+        {
+          "check": "Slope along the strip and what it rests on",
+          "reported": "About 50 years/cm, negative; laboratory effect 'to be exclud",
+          "recomputed": "-45 years/cm with each laboratory at one point. Over 17,280 within-section orders: -53 to -27, ",
+          "source": "10.3390/e22090926 :: Sections 3 and 3.1; Section 6.1; Conclusions (c); Figure 2"
+        },
+        {
+          "check": "What the 1989 Table 2 test compares",
+          "reported": "Homogeneity of the standard errors",
+          "recomputed": "Chi-squared on the three laboratory means = 6.35, p = 0.042, matching the 6.4 printed in 1989",
+          "source": "10.3390/e22090926 :: Sections 3.1 and 3.2; compare 10.1038/337611a0 :: Results and Table 2 (read in a web reprint); 10.1"
+        },
+        {
+          "check": "ANOVA p-value for difference in means, original weights",
+          "reported": "0.0043",
+          "recomputed": "0.0043 from age/error ratios (0.0013 if all twelve ages were 700); 0.089 from inverse-variance ",
+          "source": "10.3390/e22090926 :: Table 2, 'Original Weights'; Section 3.1. Method: 10.1007/s11222-012-9329-5 :: Appendix, item 2 and"
+        }
+      ],
+      "recipes_count": 4,
+      "proof_filename": "recipes/reconcile.py",
+      "proof_code": "\"\"\"Di Lazzaro et al. 2020, Entropy 22:926. Inputs typed from its Tables 1-3, Figure 2 and Section 2.\"\"\"\nimport numpy as np\nfrom itertools import permutations\nfrom scipy import stats as S\n# Table 1: Arizona, Oxford, Zurich\ny = [np.array(a, float) for a in ([591, 690, 606, 701], [795, 730, 745], [733, 722, 635, 639, 679])]\ne = [np.array(a, float) for a in ([30, 35, 41, 33], [65, 45, 55], [61, 56, 57, 45, 51])]\ndef wls(e):\n    w = [1 / s ** 2 for s in e]; W = np.array([a.sum() for a in w]); m = np.array([(a * b).sum() / a.sum() for a, b in zip(w, y)])\n    B = (W * (m - (W * m).sum() / W.sum()) ** 2).sum(); R = sum((a * (b - c) ** 2).sum() for a, b, c in zip(w, y, m))\n    return S.f.sf(B / 2 / (R / 9), 2, 9), S.chi2.sf(B, 2)\npu = S.f_oneway(*y).pvalue; pr = S.f_oneway(*[a / s for a, s in zip(y, e)]).pvalue; pw, pc = wls(e)\nprint(f\"Table 2 means: unweighted {pu:.4f} (0.0400); age/error ANOVA {pr:.4f} (0.0043)\")\nprint(f\"inverse-variance ANOVA {pw:.3f}; known-error chi2 on the weighted laboratory means {pc:.4f}\")\nassert abs(pu - .0400) < 5e-5 and abs(pr - .0043) < 5e-5 and .088 < pw < .091\n# the ratio test when every true age is the same: it responds to the size of the errors\ng = np.random.default_rng(2)\nrej = np.mean([S.f_oneway(*[g.normal(690, s) / s for s in e]).pvalue < .05 for _ in range(3000)])\nprint(f\"equal true ages, age/error ANOVA rejects in {rej:.1%} of simulations\"); assert rej > .99\nsame = S.f_oneway(*[700 / s for s in e]).pvalue; print(f\"twelve identical ages of 700: age/error ANOVA p {same:.4f}\"); assert abs(same - .0013) < 5e-5\n# Riani et al. 2013, Appendix: z = y/v; Arizona errors x 1.77 (from a variance ratio of 3.13) for the modified weights\npm = S.f_oneway(y[0] / e[0] / 1.77, y[1] / e[1], y[2] / e[2]).pvalue; print(f\"modified weights {pm:.4f} (0.0497)\"); as",
+      "paper_url": "https://doi.org/10.3390/e22090926",
+      "github_url": "https://github.com/philmade/paper-forensics/blob/main/audits/PMC7597180/audit.json",
+      "contributor": "DeanCooper777",
+      "updated_at": "2026-12-31T14:51:37-07:00"
+    },
+    {
+      "slug": "S40494-023-00920-9",
+      "target": "10.1186/s40494-023-00920-9",
+      "title": "\u201cYou are Cursed by the God YHW:\u201d an early Hebrew inscription from Mt. Ebal",
+      "one_liner": "The reading and early date of the Mount Ebal folded lead tablet are stated more firmly than the tomography allows.",
+      "summary": "The paper reports a folded lead tablet whose inside was read by X-ray tomography as a 48-letter Hebrew curse. Its basic bookkeeping is good: the letter tallies, word divisions and numbering all agree, every letter has its own image crop and drawing, and uncertain letters and disagreement between the authors are disclosed. The title and conclusion are firmer than that evidence. The conclusion says the divine name 'leaves no doubt that the text is Hebrew', while the body says more cautiously that the name 'suggests' this. Separately, the body marks some letters, none of them in the divine name, as uncertain. The paper reports no blinding, independent readings or control test of the reading. The only dated inscription it cites for its long spelling of 'cursed' is from the seventh century BCE, centuries later, which the paper does not present as a difficulty. The date rests on a find from an excavation dump, on letter forms taken from the same reading, and on a lead analysis whose author has since published it and says it can neither support nor rule out that date. The conclusion's limit, 'no later than ca. 1250 BCE', is earlier than one author's own date, the end of the thirteenth century BCE. This verdict concerns how firmly the claims are put. It does not decide whether any mark is a letter, how old the tablet is, or what the site was.",
+      "outcome": "overstated",
+      "domain": "Archaeology",
+      "flags_count": 8,
+      "proof_rows": [
+        {
+          "check": "overstatement",
+          "reported": "See source",
+          "recomputed": "The title quotes the reading as established, and the conclusion says 'The use of the divine nam",
+          "source": "10.1186/s40494-023-00920-9 :: Title; Abstract; The script of the \u201cInner B\u201d inscription; Lamed; footnotes 9, 12, 14 and 1"
+        },
+        {
+          "check": "assumption-unverified",
+          "reported": "See source",
+          "recomputed": "The paper does not report an independent test of how reliable the reading is. It reports no bli",
+          "source": "10.1186/s40494-023-00920-9 :: Methodology; Reconstruction of the tablet; Translation of the \u201cInner B\u201d inscription; He; T"
+        },
+        {
+          "check": "latest date in the Conclusion against the date one author compar",
+          "reported": "'no later than ca. 1250 BCE'; Galil: end of the thirteenth c",
+          "recomputed": "The stele date is about 42 years later than the stated limit",
+          "source": "10.1186/s40494-023-00920-9 :: Abstract; Introduction; The archaeological context; footnote 6; Terminology and chronology"
+        },
+        {
+          "check": "uses of the long spelling of 'cursed' in the reading",
+          "reported": "'rwr in the printed transliteration; eight waws in Table 4",
+          "recomputed": "6 uses of 'rwr, accounting for 6 of the 8 waws; the other 2 are in YHW",
+          "source": "10.1186/s40494-023-00920-9 :: transliteration; \u2019Arur, \u2019atah \u2019arur, \u2019arur \u2019atah; Table 4; footnotes 23-29; Maeir and Roll"
+        }
+      ],
+      "recipes_count": 7,
+      "proof_filename": "recipes/reconcile.py",
+      "proof_code": "\"\"\"Checks for 10.1186/s40494-023-00920-9. Standard library only; values typed from the paper.\"\"\"\n\n\ndef internal_counts():\n    # Checks that agree, plus the sherd percentages\n    words = [\"Ath\",\"ArwR\",\"lAl\",\"yhw\",\"ArwR\",\"tmt\",\"ArwR\",\"ArwR\",\"mt\",\"tmt\",\"ArwR\",\"Ath\",\"lyhw\",\"ArwR\"]\n    t = \"\".join(words).lower()\n    tally = {c: t.count(c) for c in \"ahwylmrt\"}\n    print(len(words), len(t), tally)\n    assert len(words) == 14 and len(t) == 48\n    assert tally == dict(a=9, h=4, w=8, y=2, l=3, m=3, r=12, t=7)\n    i = 1; spans = []\n    for w in words:\n        spans.append((i, i + len(w) - 1)); i += len(w)\n    assert spans == [(1,3),(4,7),(8,10),(11,13),(14,17),(18,20),(21,24),(25,28),(29,30),(31,33),(34,37),(38,40),(41,44),(45,48)]\n    assert 65 + 21 + 10 == 96 and 96 + 4 == 100     # bones\n    assert round(0.2 / 11 * 1000) == 18             # pixel size, micrometres\n    assert round(110 * 35 / 1000, 1) in (3.8, 3.9)  # enclosure, dunams\n    assert 8 + 6 == 14 and 12 + 4 == 16             # biblical phrase counts as printed\n    assert 2 + 7 + 1 + 1 + 1 == 12                  # five resh forms\n    # video depth labels: first -3.10, last 1.15, 0.05 mm steps, 86 frames\n    assert round((1.15 + 3.10) / 0.05) + 1 == 86\n    # sherds: 95 + 4.75 + 0.25 per cent of 268\n    s = [268 * p / 100 for p in (95, 4.75, 0.25)]\n    print([round(x, 2) for x in s], \"one sherd =\", round(100 / 268, 2), \"%\")\n    assert 95 + 4.75 + 0.25 == 100 and s[2] < 1 and round(100 / 268, 2) == 0.37\n\n\ndef uncertain_letters():\n    # Brackets in the transliteration vs in the captions of Tables 2-9\n    translit = \"'th 'rwr l'l yhw 'rwr tmt 'rwr 'rwr mt t[m][t] ['] rwr 'th lyhw ['] rwr\".replace(\"] r\", \"]r\")\n    assert translit.count(\"[\") == 4                 # footnote 9: \"Four letters are faint\"\n    tables = {\"aleph 7\",",
+      "paper_url": "https://doi.org/10.1186/s40494-023-00920-9",
+      "github_url": "https://github.com/philmade/paper-forensics/blob/main/audits/S40494-023-00920-9/audit.json",
+      "contributor": "DeanCooper777",
+      "updated_at": "2026-12-31T20:03:58-07:00"
+    },
+    {
+      "slug": "SCHMIDT-2025-CH4",
+      "target": "10.1093/9780191957697.003.0006",
+      "title": "T. C. Schmidt, Josephus and Jesus (Oxford University Press, 2025), chapter 4: word-frequency analysis of the Testimonium Flavianum (Tables 1-6)",
+      "one_liner": "A word-frequency comparison linking an ancient text to Josephus provides weaker statistical evidence than stated.",
+      "summary": "This audit covers only the word-frequency tables (Tables 1-6) and what is inferred from them. It does not judge whether Josephus wrote the passage. The tables are accurate, and an independent tagged text of Josephus gives nearly the same counts. The defensive conclusion is well supported: on these counts the passage is ordinary for Josephus, so they give no ground for suspicion. The further claim, that a scribe's text would not show this match because 'no scribe would possess Josephus' own frequency rate', goes beyond the evidence, because the chapter never checks how often other writers would match too. We checked six. For common words, 88-96% of their 90-word passages fall inside Josephus' own normal range. Rare words carry some information and favour Josephus, but many passages by other writers still fit. The book itself says the result may not 'conclusively prove' authorship.",
+      "outcome": "overstated",
+      "domain": "Archaeology",
+      "flags_count": 1,
+      "proof_rows": [
+        {
+          "check": "Share of other authors' 90-word passages inside Josephus' centra",
+          "reported": "No comparison with other writers in the chapter. TF against ",
+          "recomputed": "Common words (top 5, 10, 25): 88-96% inside, AUC 0.29-0.68. Rare words, up to 4 / up to 15 uses",
+          "source": "p. 119: 'None of these results is what would be expected if a scribe had composed or significantly altered the TF, for n"
+        }
+      ],
+      "recipes_count": 2,
+      "proof_filename": "recipes/reconcile.py",
+      "proof_code": "\"\"\"Self-contained checks for SCHMIDT-2025-CH4 (10.1093/9780191957697.003.0006), Tables 1-6. No files, no network.\"\"\"\n\n\ndef tables():\n    # A few printed values only (pp. 116-121). The audit also checked every other row of Tables 3, 4 and 6 this way.\n    N = 467209                                   # words in Josephus, Table 2\n    Y = [5365, 1997, 1102, 717]                  # Table 3: lexemes used 1, 2, 3 and 4 times\n    F = [71244, 25845, 15812, 13771, 5995]       # Table 5: the five commonest lexemes\n    e4, e5 = 90*sum(x*y for x, y in enumerate(Y, 1))/N, 90*sum(F)/N\n    assert abs(e4-2.99) < .0051 and abs(e5-25.56) < .0051 and abs(N/Y[0]-87.08) < .0051\n    print(f\"expected in 90 words: used 1-4 times {e4:.2f} (printed 2.99, TF 3); five commonest {e5:.2f} (printed 25.56, TF 24)\")\n\n\ndef other_writers():\n    import numpy as np\n    # Counts adapted from GLAUx lemma-tagged texts (Keersmaekers 2021), CC BY-SA 4.0; reproduce/rebuild_counts.py regenerates them. Each list is a histogram: item i = number of 90-word windows holding i such words.\n    # Author order: Josephus (TF removed), Herodotus, Dionysius Hal., Cassius Dio, Polybius, Appian, Clement of Alexandria.\n    # topN = the N commonest lemmas in Josephus; rareN = lemmas used at most N times by Josephus, the instance itself included.\n    # A Josephus window never counts itself. nonames = capitalised lemmas dropped. War_out, Ant11_20_out = that part (the second holds the TF)\n    # is tested against the rest of Josephus.\n    H = {\"top5\":[[0,0,1,0,0,0,0,1,0,1,0,2,3,2,6,15,31,51,75,114,190,259,323,425,488,530,488,500,429,389,300,218,143,93,59,31,21,9,3],[0,0,0,0,0,0,0,0,0,3,4,3,6,20,30,24,67,65,101,133,136,151,181,195,195,176,146,118,108,59,57,24,23,15,9,2,1,0,3,0,1],[0,0,0,0,0,0,1,0,1,0,2,7,14,15,29,42,58,93,128,203,245,3",
+      "paper_url": "https://doi.org/10.1093/9780191957697.003.0006",
+      "github_url": "https://github.com/philmade/paper-forensics/blob/main/audits/SCHMIDT-2025-CH4/audit.json",
+      "contributor": "DeanCooper777",
+      "updated_at": "2026-12-31T13:20:48-07:00"
+    },
+    {
+      "slug": "PMC12607173",
+      "target": "10.1186/s12879-025-11990-4",
+      "title": "Changing epidemiology of SARS-CoV-2 positivity rates in a diverse population of children and adults during variant evolution (PMC12607173)",
+      "one_liner": "A key COVID-19 risk estimate prints confidence bounds that are mathematically lopsided around its own headline number.",
+      "summary": "Headline adjusted Odds Ratio for unvaccinated status (aOR 1.548, 95% CI 1.38 to 1.58) is severely asymmetric on both the linear scale (+0.032 vs -0.168) and the log scale (0.020 vs 0.115), pointing to an uncorrected transcription error next to two cleanly symmetric 2-decimal aORs.",
+      "outcome": "inconclusive",
+      "domain": "Epidemiology",
+      "flags_count": 1,
+      "proof_rows": [
+        {
+          "check": "log(aOR) CI symmetry",
+          "reported": "aOR 1.548 (95% CI 1.38 to 1.58)",
+          "recomputed": "log_left=0.115, log_right=0.020 (ratio 5.6x)",
+          "source": "PMC12607173 :: Results ('unvaccinated status (aOR 1.548, 95% CI 1.38, 1.58)')"
+        }
+      ],
+      "recipes_count": 1,
+      "proof_filename": "recipes/verify.py",
+      "proof_code": "import math\nest, lo, hi = 1.548, 1.38, 1.58\nleft, right = math.log(est/lo), math.log(hi/est)\nasym = abs(left - right) / (left + right)\nassert asym > 0.50\nprint(f'VERIFIED impossible aOR CI: left={left:.4f}, right={right:.4f}, asym={asym:.3f}')",
+      "paper_url": "https://doi.org/10.1186/s12879-025-11990-4",
+      "github_url": "https://github.com/philmade/paper-forensics/blob/main/audits/PMC12607173/audit.json",
+      "contributor": "phil harper",
+      "updated_at": "2026-12-18T14:11:56+00:00"
+    },
+    {
+      "slug": "PMC4129836",
+      "target": "10.5847/wjem.j.issn.1920-8642.2013.02.004",
+      "title": "Emergency department rectal temperatures in over 10 years: A retrospective observational study",
+      "one_liner": "An emergency-department fever study prints conflicting patient counts and percentages across its abstract, text, and tables.",
+      "summary": "Later fever after afebrile triage occurred in 5,093/27,130 (18.8%). The time gap leaves fever status at triage uncertain. Several counts and rates conflict across sections.",
+      "outcome": "inconclusive",
+      "domain": "Epidemiology",
+      "flags_count": 4,
+      "proof_rows": [
+        {
+          "check": "Initially afebrile and later febrile",
+          "reported": "18.1% in abstract and limitations, 18.8% in Table 4 and conc",
+          "recomputed": "18.8% overall. Assuming complete paired classifications, 6,668 febrile at either reading minus ",
+          "source": "Abstract p. 107, Results pp. 108\u2013109, Tables 2 and 4, limitations and conclusion pp. 110\u2013111"
+        },
+        {
+          "check": "Antipyretics before rectal temperature",
+          "reported": "2,829 (7.6%) in prose vs 2,070 (7.6%) in Table 2",
+          "recomputed": "10.4% vs 7.6% using 27,130. Source records would be needed to resolve the count.",
+          "source": "Results and Table 2, p. 109"
+        },
+        {
+          "check": "Initial temperature route totals",
+          "reported": "Oral, axillary, temporal counts differ across sections",
+          "recomputed": "27,184 in Table 3 vs 27,130 in Results",
+          "source": "Results and Table 3, p. 109"
+        },
+        {
+          "check": "overstatement",
+          "reported": "See source",
+          "recomputed": "The abstract gives a higher subgroup ICU/OR rate than Results (12.5% vs 8.1%). Results assigns ",
+          "source": "Abstract p. 107, Table 1 p. 109, Results p. 110"
+        }
+      ],
+      "recipes_count": 4,
+      "proof_filename": "recipes/reconcile.py",
+      "proof_code": "\"\"\"Reconcile published aggregates in Walker et al. (PMC4129836), pp. 107-111.\"\"\"\n\n\ndef pct(count, total):\n    return f\"{100 * count / total:.1f}%\"\n\n\nn = 27130\n# Results and Table 4. Patients febrile at either reading (Table 2)\n# partition into initially febrile and newly febrile, assuming complete pairs.\nlater_only = 5093\nassert sum([4714, 160, 219]) == later_only\ninitially_afebrile = n - (6668 - later_only)\nassert initially_afebrile == 25555\nassert pct(later_only, n) == \"18.8%\"\nassert pct(later_only, initially_afebrile) == \"19.9%\"\nprint(\"Later fever only, full and initially afebrile denominators:\",\n      pct(later_only, n), pct(later_only, initially_afebrile))\n\n# Results vs Table 2, before rectal measurement.\nassert pct(2829, n) == \"10.4%\"\nassert pct(2070, n) == \"7.6%\"\nprint(\"Antipyretics, prose and table:\", pct(2829, n), pct(2070, n))\n\n# Oral, axillary, temporal, in that order (Results vs Table 3).\nassert sum([25513, 634, 983]) == n\ntable_total = sum([25558, 638, 988])\nassert table_total == 27184 and table_total - n == 54\nprint(\"Route totals, prose and table:\", n, table_total)\n\n# Table 1 and Results. No exact subgroup ICU/OR count is supplied.\nassert pct(1575, n) == \"5.8%\"\nassert pct(636, later_only) == \"12.5%\"\nprint(\"Full ICU/OR and subgroup early antipyretic rates:\",\n      pct(1575, n), pct(636, later_only))\n\n# Table 2 means and Results threshold counts.\nassert round(99.5 - 98.2, 1) == 1.3\nassert [pct(k, n) for k in (7025, 1344, 243)] == [\"25.9%\", \"5.0%\", \"0.9%\"]",
+      "paper_url": "https://doi.org/10.5847/wjem.j.issn.1920-8642.2013.02.004",
+      "github_url": "https://github.com/philmade/paper-forensics/blob/main/audits/PMC4129836/audit.json",
+      "contributor": "ubergraham",
+      "updated_at": "2026-12-31T01:47:04-08:00"
+    },
+    {
+      "slug": "klein-jama-2021",
+      "target": "10.1001/jama.2021.15072",
+      "title": "Surveillance for Adverse Events After COVID-19 mRNA Vaccination (PMC8511971)",
+      "one_liner": "A major mRNA vaccine surveillance paper swaps population counts for dose counts and misses 871 doses in its age totals.",
+      "summary": "Partial fallback audit: engine/runner.py is absent from repository commit bcb36b2. The available repository detectors were run by a locally written script. They produced two confidence-interval asymmetry flags, neither affecting interpretation. Separate manual checks found minor descriptive discrepancies in Table 2 and its accompanying text.",
+      "outcome": "inconclusive",
+      "domain": "Clinical trials",
+      "flags_count": 2,
+      "proof_rows": [
+        {
+          "check": "log(RR) CI symmetry",
+          "reported": "0.67 (95% CI 0.03 to 5.64)",
+          "recomputed": "log_left=3.1061, log_right=2.1304, asym=0.186",
+          "source": "PMC8511971 tables :: Table 4: days 15-21, dose 2"
+        },
+        {
+          "check": "log(RR) CI symmetry",
+          "reported": "2.17 (95% CI 0.06 to 29.95)",
+          "recomputed": "log_left=3.5881, log_right=2.6248, asym=0.155",
+          "source": "PMC8511971 tables :: eTable 5: Dose13 1 3 2.17 (0.06-29.95) 0.60"
+        }
+      ],
+      "recipes_count": 6,
+      "proof_filename": "recipes/detector_flag_1.py",
+      "proof_code": "import math\nleft = math.log(0.67) - math.log(0.03)\nright = math.log(5.64) - math.log(0.67)\nasym = abs(left - right) / (left + right)\nassert asym > 0.15, f'symmetric: {asym}'\nprint(f'VERIFIED log-CI asymmetry: left={left:.4f}, right={right:.4f}, asym={asym:.3f}')",
+      "paper_url": "https://doi.org/10.1001/jama.2021.15072",
+      "github_url": "https://github.com/philmade/paper-forensics/blob/main/audits/klein-jama-2021/audit.json",
+      "contributor": "Cursor Agent",
+      "updated_at": "2027-01-01T04:19:46+00:00"
+    },
+    {
+      "slug": "PMC10651010",
+      "target": "10.1371/journal.pone.0293119",
+      "title": "The chronology of Gezer from the end of the late bronze age to iron age II: A meeting point for radiocarbon, archaeology egyptology and the Bible",
+      "one_liner": "All 35 radiocarbon dates at Gezer reproduce within one year when recalibrated from raw laboratory counts.",
+      "summary": "The dates and tables reconcile. All 35 calibrated ranges in Table 3 were reproduced with IntCal20 (outer limits within 1 year), the same ages are in the published OxCal code, and all 17 rows of Table 4 match S1 Table. A 9th century BC start for Stratum 8 is excluded at 95.4% in every model the authors report, with or without the two outliers. Historical links are mostly worded as chronological compatibility, not proof. Two low-severity points remain: 'firmly rule out' for Hazael and Stratum 7 is stronger than the authors' own offset test, and a few labels and values differ between text, table and figures. The full stratigraphic phase model was not reproduced.",
+      "outcome": "sound",
+      "domain": "Archaeology",
+      "flags_count": 2,
+      "proof_rows": [
+        {
+          "check": "Whether the End 7 95.4% range contains 830 BC, by model",
+          "reported": "Firmly ruled out; Model B 970\u2013857 BC",
+          "recomputed": "Excluded in Models A, B and C; included in Model B with offset (925\u2013827 BC)",
+          "source": "PMC10651010 :: Discussion, Stratum 7 paragraph; Conclusion; S1 Table, End 7, 'Model B with 19\u00b15 yr offset'; S2 Fig"
+        },
+        {
+          "check": "Chi-square test for GrM-10990 and OZV272",
+          "reported": "Asterisked as the same seed; not combined in the model",
+          "recomputed": "Chi-square 3.42, df 1, P=0.064 (5% critical value 3.84); combined age 2892.5 BP",
+          "source": "PMC10651010 :: Table 3; Results, 14C data before modelling; Methods, Bayesian modelling; Figs 9, 10 and 11 (read from im"
+        }
+      ],
+      "recipes_count": 3,
+      "proof_filename": "recipes/reconcile.py",
+      "proof_code": "\"\"\"PMC10651010 (Gezer chronology): self-contained checks. The stratigraphic phase model is NOT rebuilt.\"\"\"\nimport numpy as np\nfrom scipy.stats import chi2\n\n# Table 3: stratum, lab number, 14C age, 1 sigma\nT3 = [(\"7\",\"Beta-436536\",2730,30),(\"7\",\"GrM-13324\",2761,15),(\"7\",\"GrM-13325\",2762,15),(\"7\",\"OZX993\",2815,20),\n (\"7\",\"OZZ478\",2850,25),(\"7\",\"Beta-436537\",2830,30),(\"7\",\"OZZ479\",2840,25),(\"7\",\"OZX994\",2845,20),(\"7\",\"OZV267\",2860,20),\n (\"8\",\"OZZ477\",2785,25),(\"8\",\"OZX995\",2815,25),(\"8\",\"Beta-436539\",2800,30),(\"8\",\"Beta-436538\",2940,30),(\"8\",\"Beta-436540\",2980,30),\n (\"9\",\"Beta-436533\",2830,30),\n (\"10A\",\"Beta-436535\",2900,30),(\"10A\",\"Beta-436534\",2910,30),(\"10A\",\"OZZ480\",2895,25),(\"10A\",\"OZX996\",2945,25),\n (\"10B\",\"GrM-10988\",2875,18),(\"10B\",\"OZZ481\",2865,25),(\"10B\",\"OZX997\",2940,25),\n (\"11\",\"GrM-10990\",2873,18),(\"11\",\"OZV272\",2930,25),(\"11\",\"OZV273\",2955,20),(\"11\",\"OZV270\",2990,20),(\"11\",\"OZV275\",2990,20),\n (\"12B\",\"GrM-13322\",2961,15),(\"12B\",\"Beta-436532\",2970,30),(\"12B\",\"GrM-10986\",2979,17),(\"12B\",\"SANU-60015\",3005,32),\n (\"12B\",\"ETH-92839\",2977,22),(\"12B\",\"GrM-13319\",3005,15),(\"12B\",\"GrM-13317\",3092,15),(\"12B\",\"GrM-13321\",3090,15)]\nd = {r[1]: r[2:] for r in T3}\nn = lambda p: sum(r[1].startswith(p) for r in T3)\n# Methods, Radiocarbon dating: 35 dates; ANSTO 15, Groningen 9, Beta 9\nassert (len(T3), n(\"OZ\"), n(\"GrM\"), n(\"Beta\")) == (35, 15, 9, 9)\n\ndef combine(*ks):\n    a = np.array([d[k][0] for k in ks], float); w = 1/np.array([d[k][1] for k in ks], float)**2\n    m = (a*w).sum()/w.sum(); q = ((a-m)**2*w).sum()\n    return m, w.sum()**-.5, q, chi2.sf(q, len(ks)-1)\n\n# Five same-seed pairs combined in the S1 Appendix code, then the sixth asterisked pair\nfor p in ((\"OZX993\",\"OZZ478\"),(\"OZX994\",\"OZZ479\"),(\"OZX995\",\"OZZ477\"),(\"OZX996\",\"OZZ480\"),(\"GrM-10988\",\"OZZ481\"),(\"GrM-10990\",\"O",
+      "paper_url": "https://doi.org/10.1371/journal.pone.0293119",
+      "github_url": "https://github.com/philmade/paper-forensics/blob/main/audits/PMC10651010/audit.json",
+      "contributor": "DeanCooper777",
+      "updated_at": "2026-12-31T12:27:02-07:00"
+    },
+    {
+      "slug": "PMC12688245",
+      "target": "10.1080/21645515.2025.2588874",
+      "title": "A Phase 3 study to assess the safety and immunogenicity of a quadrivalent meningococcal conjugate vaccine (MenACYW-TT) co-administered with routine pediatric vaccines in healthy infants in the USA and Puerto Rico (PMC12688245, NCT03537508)",
+      "one_liner": "A 2,594-infant meningitis vaccine trial reconciles with its public registry, with two minor transcription slips in supplementary tables.",
+      "summary": "Both co-primary noninferiority results, all routine-vaccine noninferiority comparisons, and the SAE, AESI, related-SAE and death counts reconcile across article, supplement and registry. Two supplementary entries do not: an anti-polio 3 row in Table S13 and one group size in Figure S2. Neither affects a reported conclusion.",
+      "outcome": "sound",
+      "domain": "Clinical trials",
+      "flags_count": 2,
+      "proof_rows": [
+        {
+          "check": "Anti-polio 3 responders 30 days after the 15-month vaccinations,",
+          "reported": "296/297 (99.7%) and 124/125 (99.2%)",
+          "recomputed": "289/289 (100%) and 122/122 (100%) per Table S6 and registry",
+          "source": "Supplementary Table S13, row 'Anti-polio 3 | >=8 (1/dil) | 296/297 | 99.7 (98.1; 100) | 124/125 | 99.2 (95.6; 100)'; Sup"
+        },
+        {
+          "check": "SafAS5 size, Group 2b",
+          "reported": "425",
+          "recomputed": "At most 293 (number randomized)",
+          "source": "Supplementary Figure S2, Group 2b: 'Randomized, N=293'; V06: 'Blood collected, N=201 ... Included in SafAS5, N=425'. Gro"
+        }
+      ],
+      "recipes_count": 3,
+      "proof_filename": "recipes/reconcile.py",
+      "proof_code": "\"\"\"Reconciliation for 10.1080/21645515.2025.2588874 (PMC12688245) / NCT03537508.\nAll inputs are typed in from the named source. No network or file access.\"\"\"\nimport math\nfrom scipy.stats import beta\n\nTOL = 0.0501  # one-decimal rounding\n\n\ndef cp(k, n):  # Clopper-Pearson, the paper's stated method for proportions\n    lo = 0.0 if k == 0 else 100 * beta.ppf(0.025, k, n - k + 1)\n    hi = 100.0 if k == n else 100 * beta.ppf(0.975, k + 1, n - k)\n    return lo, hi\n\n\ndef wilson(k, n, z=1.959964):\n    p, d = k / n, 1 + z * z / n\n    c = (p + z * z / (2 * n)) / d\n    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d\n    return c - h, c + h\n\n\ndef newcombe(a, m, b, n):  # Wilson score difference, no continuity correction (stated method)\n    p, q = a / m, b / n\n    (l1, u1), (l2, u2) = wilson(a, m), wilson(b, n)\n    d = p - q\n    return (100 * d, 100 * (d - math.hypot(p - l1, u2 - q)), 100 * (d + math.hypot(u1 - p, q - l2)))\n\n\n# 1. Co-primary results. Counts: Supp Table S17 (dose 4), S16 (dose 3).\n#    Differences and CIs: registry primary outcome analyses; Figures 1 and 2 print them to 1 decimal.\nprimary = {\n    \"dose4 A\": (398, 501, 173, 223, 1.86, -4.38, 8.64),\n    \"dose4 C\": (514, 530, 210, 238, 8.75, 4.80, 13.60),\n    \"dose4 Y\": (504, 523, 215, 233, 4.09, 0.68, 8.44),\n    \"dose4 W\": (527, 540, 241, 250, 1.19, -1.18, 4.45),\n    \"dose3 A\": (664, 852, 277, 409, 10.21, 4.98, 15.59),\n    \"dose3 C\": (827, 835, 384, 421, 7.83, 5.31, 10.96),\n    \"dose3 Y\": (846, 861, 388, 423, 6.53, 4.01, 9.62),\n    \"dose3 W\": (871, 883, 407, 438, 5.72, 3.44, 8.57),\n}\nfor name, (a, m, b, n, *rep) in primary.items():\n    got = newcombe(a, m, b, n)\n    assert all(abs(x - y) < 0.0051 for x, y in zip(got, rep)), (name, got)\n    assert rep[1] > -10, name  # margin: Statistical methods\nprint(\"OK ",
+      "paper_url": "https://doi.org/10.1080/21645515.2025.2588874",
+      "github_url": "https://github.com/philmade/paper-forensics/blob/main/audits/PMC12688245/audit.json",
+      "contributor": "DeanCooper777",
+      "updated_at": "2026-12-31T09:44:40-07:00"
+    },
+    {
+      "slug": "PMC7192400",
+      "target": "10.1093/jpids/piz010",
+      "title": "Immunogenicity and Safety of a Measles-Mumps-Rubella Vaccine Administered as a First Dose to Children Aged 12 to 15 Months: A Phase III, Randomized, Noninferiority, Lot-to-Lot Consistency Study (PMC7192400, NCT01702428)",
+      "one_liner": "An 8,717-child measles-mumps-rubella lot trial reconciles cleanly between its published paper, supplement, and federal registry.",
+      "summary": "The paper, its supplement and the registry agree on flow, baseline, primary outcomes, deaths and SAE totals. All prespecified lot-consistency and noninferiority margins are met on the reported intervals. Enrolment of 5016 versus 5003 is explained in both sources: 13 children received a subject number but no study vaccine. One small fever difference is flagged and two wording points are listed for review; none affects the conclusions.",
+      "outcome": "sound",
+      "domain": "Clinical trials",
+      "flags_count": 1,
+      "proof_rows": [
+        {
+          "check": "Any fever, days 0-42, MMR-RIT",
+          "reported": "34.7%",
+          "recomputed": "1244/3566 = 34.9%",
+          "source": "Results, Safety ('The incidence of fever during D0 to D42 was 34.7% in the MMR-RIT group and 33.1% in the MMR II group')"
+        }
+      ],
+      "recipes_count": 2,
+      "proof_filename": "recipes/reconcile.py",
+      "proof_code": "\"\"\"PMC7192400 / NCT01702428: paper vs registry reconciliation. All inputs typed from the sources named in comments.\"\"\"\nfrom scipy.optimize import brentq\nfrom scipy.stats import beta, norm\n\n\ndef cp(x, n):\n    \"\"\"Clopper-Pearson exact 95% CI, percent.\"\"\"\n    lo = 0.0 if x == 0 else beta.ppf(.025, x, n - x + 1)\n    hi = 1.0 if x == n else beta.ppf(.975, x + 1, n - x)\n    return 100 * lo, 100 * hi\n\n\ndef score_ci(x1, n1, x2, n2, corr):\n    \"\"\"Score CI for p1-p2, percent. corr=1: Miettinen-Nurminen; corr=0: Mee (no N/(N-1) factor).\"\"\"\n    p1, p2, z2 = x1 / n1, x2 / n2, norm.ppf(.975) ** 2\n    N = n1 + n2\n\n    def stat(d):\n        # constrained MLE of p2 by maximising the likelihood through its score root\n        def score(q):\n            return x1/(q+d) - (n1-x1)/(1-q-d) + x2/q - (n2-x2)/(1-q)\n        lo, hi = max(0, -d) + 1e-10, min(1, 1 - d) - 1e-10\n        q = brentq(score, lo, hi)\n        v = (q+d)*(1-q-d)/n1 + q*(1-q)/n2\n        return (p1 - p2 - d) ** 2 / (v * (N/(N-1) if corr else 1)) - z2\n    d0 = p1 - p2\n    return 100*brentq(stat, d0-.2, d0-1e-9), 100*brentq(stat, d0+1e-9, d0+.2)\n\n\ndef near(a, b, dp):\n    \"\"\"a rounds to b at dp decimals (either tie direction).\"\"\"\n    return abs(a - b) <= 0.5 * 10 ** -dp + 1e-9\n\n\ndef counts(n, pct, lo, hi):\n    \"\"\"Integer counts whose rounded percentage and exact CI both match the printed values.\"\"\"\n    c = [x for x in range(round(n*(pct-.1)/100), min(n, round(n*(pct+.1)/100)) + 1)\n         if near(100*x/n, pct, 1) and near(cp(x, n)[0], lo, 1) and near(cp(x, n)[1], hi, 1)]\n    assert c, (n, pct, lo, hi)\n    return c\n\n\n# --- Flow. Registry participant flow (STARTED/COMPLETED, lots 1-3 then MMR II); paper Results para 1.\nstart, done = [1239, 1232, 1243, 1289], [1175, 1162, 1190, 1232]\nassert sum(start) == 5003 and sum(start[:3]) == 371",
+      "paper_url": "https://doi.org/10.1093/jpids/piz010",
+      "github_url": "https://github.com/philmade/paper-forensics/blob/main/audits/PMC7192400/audit.json",
+      "contributor": "DeanCooper777",
+      "updated_at": "2026-12-31T14:51:36-07:00"
+    },
+    {
+      "slug": "PMC8826015",
+      "target": "10.1093/ofid/ofab605",
+      "title": "Immunogenicity, Safety, and Tolerability of V114, a 15-Valent Pneumococcal Conjugate Vaccine, in Immunocompetent Adults Aged 18-49 Years With or Without Risk Factors for Pneumococcal Disease (PNEU-DAY) (PMC8826015, NCT03547167)",
+      "one_liner": "A pneumococcal vaccine trial reproduces cleanly across its primary tables, with one narrow range slip in an antibody ratio.",
+      "summary": "The paper's checked counts, percentages and exact confidence intervals reproduce, and its safety and immunogenicity results largely match NCT03547167. One text statement differs from the paper's own supplement: the lowest shared-serotype OPA GMT ratio at Day 30 is 0.55 (serotype 4), not 0.75 (serotype 7F). One wording point about serotype 6A is left for review. Neither point changes the main descriptive conclusions.",
+      "outcome": "sound",
+      "domain": "Clinical trials",
+      "flags_count": 1,
+      "proof_rows": [
+        {
+          "check": "Lowest Day 30 OPA GMT ratio (V114/PCV13), shared serotypes",
+          "reported": "0.75 (serotype 7F) in the text",
+          "recomputed": "0.55 (serotype 4)",
+          "source": "Results, 'Following PCV Vaccination': 'OPA GMT ratios (V114/PCV13) for the 13 shared serotypes varied between serotypes,"
+        }
+      ],
+      "recipes_count": 2,
+      "proof_filename": "recipes/reconcile.py",
+      "proof_code": "\"\"\"PMC8826015 / NCT03547167: recompute reported numbers. Values are typed from the sources named in comments.\"\"\"\nimport math\nfrom scipy.stats import beta\n\n\ndef cp(x, n):\n    \"\"\"Clopper-Pearson 95% CI in percent; one-sided 95% upper limit when x = 0 (matches the zero cells).\"\"\"\n    if x == 0:\n        return 0.0, 100 * (1 - 0.05 ** (1 / n))\n    return 100 * beta.ppf(.025, x, n - x + 1), 100 * beta.ppf(.975, x + 1, n - x)\n\n\ndef near(a, b, d=1):\n    return abs(a - b) <= 0.5 * 10 ** -d + 1e-6\n\n\n# --- Paper Tables 2 and 3: (count, %, CI low, CI high) for V114 then PCV13; None = no CI printed\nT2 = [  # n = 1134, 378\n    (960, 84.7, 82.4, 86.7, 312, 82.5, 78.3, 86.2),      # any AE\n    (893, 78.7, None, None, 272, 72.0, None, None),      # injection site\n    (707, 62.3, None, None, 238, 63.0, None, None),      # systemic\n    (925, 81.6, 79.2, 83.8, 293, 77.5, 73.0, 81.6),      # vaccine-related AE\n    (555, 48.9, None, None, 176, 46.6, None, None),      # related systemic\n    (49, 4.3, 3.2, 5.7, 12, 3.2, 1.7, 5.5),              # any SAE\n    (0, 0, 0, .3, 0, 0, 0, .8),                          # related SAE\n    (3, .3, .1, .8, 2, .5, .1, 1.9),                     # deaths\n    (860, 75.8, 73.2, 78.3, 260, 68.8, 63.8, 73.4),      # pain\n    (246, 21.7, 19.3, 24.2, 84, 22.2, 18.1, 26.8),       # swelling\n    (171, 15.1, 13.0, 17.3, 53, 14.0, 10.7, 17.9),       # erythema\n    (389, 34.3, 31.5, 37.1, 139, 36.8, 31.9, 41.9),      # fatigue\n    (327, 28.8, 26.2, 31.6, 100, 26.5, 22.1, 31.2),      # myalgia\n    (300, 26.5, 23.9, 29.1, 94, 24.9, 20.6, 29.5),       # headache\n    (144, 12.7, 10.8, 14.8, 44, 11.6, 8.6, 15.3),        # arthralgia\n]\nT3 = [  # n = 1036, 345\n    (787, 76.0, 73.2, 78.5, 264, 76.5, 71.7, 80.9),\n    (739, 71.3, None, None, 241, 69.9, None, None),\n    (528, 51.0,",
+      "paper_url": "https://doi.org/10.1093/ofid/ofab605",
+      "github_url": "https://github.com/philmade/paper-forensics/blob/main/audits/PMC8826015/audit.json",
+      "contributor": "DeanCooper777",
+      "updated_at": "2026-12-31T09:43:45-07:00"
+    }
+  ]
+}

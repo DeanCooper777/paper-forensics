@@ -1,0 +1,58 @@
+name: Self-Improve Detectors & Rebuild Feed
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "audits/**/audit.json"
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  update-feed-and-propose-upgrades:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - uses: astral-sh/setup-uv@v5
+
+      - name: Verify all audits & rebuild AUDITS.md + site/feed.json
+        run: |
+          uv run scripts/verify_pr.py
+          uv run scripts/build_site_feed.py
+
+      - name: Commit updated AUDITS.md and site/feed.json if changed
+        run: |
+          git config user.name "paper-forensics-bot"
+          git config user.email "bot@case.science"
+          git add AUDITS.md site/feed.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(bot): auto-rebuild AUDITS.md and site/feed.json"
+            git push
+          fi
+
+      - name: Analyze merged audit for missing deterministic detectors
+        id: analyze
+        run: |
+          BODY=$(uv run scripts/analyze_merged_audit.py)
+          if [ "$BODY" != "NO_NEW_DETECTOR_PROPOSALS" ]; then
+            echo "$BODY" > /tmp/proposal.md
+            echo "has_proposal=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_proposal=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open Detector Upgrade Proposal Issue
+        if: steps.analyze.outputs.has_proposal == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh label create "detector-improvement" --color "0E8A16" --description "Proposed deterministic detector upgrade from merged audit" 2>/dev/null || true
+          gh issue create \
+            --title "Detector upgrade opportunity from newly merged audit ($(git rev-parse --short HEAD))" \
+            --label "detector-improvement" \
+            --body-file /tmp/proposal.md
