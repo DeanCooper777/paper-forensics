@@ -1,0 +1,247 @@
+{
+ "schema_version": "1.0",
+ "id": "ACI-2025-0003",
+ "target": "10.14293/aci.2025.0003",
+ "title": "A Tunguska Sized Airburst Destroyed Tall el-Hammam a Middle Bronze Age City in the Jordan Valley Near the Dead Sea (Expanded)",
+ "model": "claude",
+ "outcome": "overstated",
+ "summary": "The evidence that Tall el-Hammam was destroyed and burned around 1650 BCE holds up: the published date reproduces, and melted material, soot and iron-rich spherules are concentrated in that layer. The claim that a cosmic airburst did it goes further than the evidence shown. It rests mainly on quartz and melt evidence that specialists dispute, and a comparison that never scores combined causes. The only hydrocode run shown for this site is smaller than the event proposed, though larger events are considered by other means. Temperatures above 2000°C and simultaneous destruction of Jericho are stated more firmly than the data allow. The body does not tell readers that the 2021 version was retracted; only one reference carries the tag. None of this shows that an airburst did not happen.",
+ "flags": [
+  {
+   "kind": "conclusion-unsupported",
+   "claim": "The paper says other causes were 'systematically evaluated and rejected as sole or combined causes'. Table 3 scores each cause only on its own, and I found no test of a combination. By the table's own marks, a tornado plus a city fire covers 10 of the 12 lines of evidence. The two left over, melted chromite/zircon/quartz and shock-fractured quartz, are the kind of evidence specialists dispute. Five of the 12 lines describe one thing, displaced debris. The paper says earlier earthquakes at the site left N/S debris, and that known city fires show no comparable melting, although Table 3 marks city fire Y for melted pottery. Best innocent reading: the authors see the last two lines as decisive, so scoring combinations seemed unnecessary. The case against ordinary causes then rests on the disputed minerals, not on the table. This does not show that a combination of ordinary causes did happen.",
+   "severity": "high",
+   "source": "10.14293/aci.2025.0003 :: Abstract (p. 2); section 12 (pp. 65-67); Table 3 (p. 66, read from image); Conclusions (p. 75)",
+   "detail": {
+    "integrity": "weak",
+    "impact": "high",
+    "recomputed": {
+     "statistic": "Union of Table 3 marks for pairs of causes",
+     "reported": "Airburst 12 of 12; every non-impact cause 3 to 7 of 12",
+     "recomputed": "Tornado + city fire 10 of 12; tornado + lightning 12 of 12, although the paper argues against lightning on other grounds",
+     "method": "Set union of the printed Y marks",
+     "recipe": "# Table 3 (p. 66): rows 0-4 displaced debris, 5-7 burning, 8-9 melted pottery/brick and spherules, 10 melted chromite/zircon/quartz, 11 shock-fractured quartz\nS={'tornado':set(range(5)),'earthquake':{5,6,7},'city fire':set(range(5,10)),'warfare':set(range(5,10)),'lightning':set(range(5,12)),'airburst':set(range(12))}\nprint({k:len(v) for k,v in S.items()}); assert [len(S[k]) for k in S]==[5,3,5,5,7,12]\nu=S['tornado']|S['city fire']; print('tornado + city fire:',len(u),'of 12; rows left:',S['airburst']-u); assert len(u)==10\nprint('tornado + lightning:',len(S['tornado']|S['lightning'])); assert len(S['tornado']|S['lightning'])==12\n"
+    }
+   }
+  },
+  {
+   "kind": "overstatement",
+   "claim": "The Conclusions call the evidence 'diagnostic of intense shock metamorphism and thermal exposure exceeding 2000°C'. The heating tests the paper relies on point lower: zircon melts at about 1400-1500°C, chromite at 1600-1700°C and larger quartz grains at 1700-1850°C. The paper also infers ≥~2230°C from bubbles and apparent dissociation in quartz (p. 35). The heating tests stopped near 1850°C, so they give minimums and do not rule out 2000°C. The '74%', '45%' and '18%' figures count melting points in a list; they are not measured temperatures. The paper says these are equilibrium values, 'usually a few hundred degrees higher than non-equilibrium temperatures commonly associated with oxygen-deficient (reducing) conditions present during impact events' (p. 12), which would lower the estimates. Best innocent reading: the authors treat the quartz bubbles and metal melts as direct signs of the highest temperatures. Heat well above an ordinary house fire is a fair inference if the melted grains are correctly identified; 'exceeding 2000°C' is possible but not established.",
+   "severity": "moderate",
+   "source": "10.14293/aci.2025.0003 :: Abstract (pp. 1-2); Table 1 (p. 15); p. 12; section 8 (pp. 35, 47); Conclusions (p. 75)",
+   "detail": {
+    "integrity": "moderate",
+    "impact": "moderate",
+    "recomputed": {
+     "statistic": "Table 1 counts and the highest heating-test bound",
+     "reported": "74%, 45% and 18% of 38 materials; exposure above 2000°C",
+     "recomputed": "The counts are right (28, 17, 7 of 38); heating-test bounds for zircon, chromite and quartz reach 1850°C, where the tests stopped",
+     "method": "Count of Table 1; ranges typed from pp. 35 and 47",
+     "recipe": "# Table 1 (p. 15), listed melting points\nT1=[770,801,825,961,1064,1085,1100,1194,1250,1250,1400,1414,1420,1455,1538,1540,1550,1565,1590,1590,1590,1600,1630,1670,1676,1687,1713,1768,1780,1907,1945,2130,2190,2315,2334,2400,2466,2572]\nn=[sum(x>=t for x in T1) for t in (1300,1600,2000)]; print(len(T1),n,[round(100*k/38) for k in n]); assert (len(T1),n)==(38,[28,17,7])\ncasio3=(1540,2130); print('CaSiO3 is listed twice, at',casio3)\nown={'zircon (p. 47)':(1400,1500),'chromite (p. 47)':(1600,1700),'quartz >50 um (p. 35)':(1700,1850)}   # ranges the paper takes from heating tests\nprint('highest bound from heating tests:',max(b for a,b in own.values()),'C, against \">2000\"'); assert max(b for a,b in own.values())<2000\n"
+    }
+   }
+  },
+  {
+   "kind": "effect-not-robust",
+   "claim": "Jericho's destruction is called 'statistically coeval' with Tall el-Hammam's. The published Jericho date (1653 ± 18 BCE) reproduces, but only after 11 of 27 dates are set aside. Those include 5 of the 6 dates on grain, although the paper calls short-lived material 'among the most desirable for accurate dating'. Most of the dates kept are on charcoal. Using all six grain dates instead, Jericho was destroyed about 80-90 years after Tall el-Hammam (95% roughly 30-180, depending on method). The grain dates also disagree with each other (T=24.1, P=0.0002), so that answer is not secure either. Even the published dates allow a gap of roughly 50 years either way: they fit one event but cannot show one. Best innocent reading: the same statistical rule was applied to every date. The main text does not mention the rejected grain dates, but does say 'The causes of the destruction of Jericho are unclear'.",
+   "severity": "moderate",
+   "source": "10.14293/aci.2025.0003 :: Section 3.4 (p. 14); section 11 (p. 64); Figure 58; SI Tables S8 and S9 (SI p. 13, read from image)",
+   "detail": {
+    "integrity": "weak",
+    "impact": "moderate",
+    "recomputed": {
+     "statistic": "Gap between the two destructions",
+     "reported": "1653 ± 18 BCE, coeval with 1661 ± 21 BCE",
+     "recomputed": "Six grain dates: 82 years (31 to 144) combined, or 91 years (29 to 182) from the pooled mean; published selection: 7 years (-40 to 60)",
+     "method": "Full annual IntCal20 curve; medians and 95% ranges from combined calibrated dates and from the pooled mean",
+     "recipe": "import numpy as np\nfrom scipy.stats import chi2\n# IntCal20 (Reimer et al. 2020), every calendar year 3350-3850 cal BP: 14C age, then sigma\nmu=np.array('3102 3103 3104 3105 3107 3108 3110 3112 3114 3116 3118 3121 3123 3126 3128 3131 3133 3136 3139 3141 3143 3146 3148 3150 3152 3154 3155 3157 3159 3160 3162 3164 3165 3167 3168 3169 3171 3172 3174 3176 3177 3179 3181 3182 3184 3186 3188 3190 3192 3193 3195 3197 3199 3201 3202 3204 3205 3207 3208 3210 3211 3212 3213 3214 3214 3215 3215 3215 3215 3214 3214 3213 3212 3210 3209 3207 3204 3202 3200 3197 3195 3193 3191 3189 3188 3187 3187 3187 3188 3189 3191 3194 3197 3200 3203 3207 3211 3215 3219 3223 3227 3231 3236 3240 3244 3249 3253 3257 3261 3263 3264 3264 3264 3263 3264 3266 3268 3271 3275 3279 3281 3282 3282 3279 3275 3270 3267 3266 3267 3271 3276 3282 3287 3291 3294 3296 3297 3299 3301 3303 3305 3307 3309 3311 3314 3316 3318 3321 3322 3323 3322 3321 3319 3317 3314 3311 3310 3310 3311 3314 3316 3318 3320 3321 3322 3322 3323 3324 3325 3325 3325 3324 3323 3321 3318 3316 3314 3313 3313 3313 3312 3312 3312 3311 3310 3309 3308 3308 3309 3309 3308 3307 3305 3302 3301 3301 3303 3305 3308 3310 3311 3312 3313 3312 3311 3311 3311 3312 3314 3317 3320 3323 3326 3329 3333 3336 3339 3342 3344 3347 3350 3354 3357 3361 3364 3367 3370 3372 3373 3374 3375 3376 3377 3377 3378 3379 3380 3380 3381 3381 3381 3382 3384 3386 3389 3391 3393 3393 3392 3390 3388 3385 3382 3380 3378 3377 3376 3376 3375 3374 3373 3373 3373 3373 3374 3375 3377 3378 3379 3380 3381 3381 3381 3381 3382 3382 3382 3382 3382 3383 3383 3383 3384 3385 3386 3388 3390 3393 3397 3401 3405 3409 3413 3417 3420 3422 3425 3428 3431 3433 3436 3438 3439 3439 3439 3438 3437 3435 3433 3430 3428 3425 3421 3418 3415 3411 3408 3405 3402 3400 3398 3396 3395 3394 3393 3393 3393 3393 3394 3395 3397 3399 3401 3404 3407 3410 3414 3418 3422 3427 3431 3435 3440 3444 3448 3452 3456 3459 3461 3464 3465 3466 3467 3467 3467 3466 3465 3465 3464 3463 3462 3462 3462 3462 3463 3464 3465 3468 3470 3473 3476 3479 3483 3486 3490 3493 3496 3500 3503 3505 3508 3509 3511 3512 3512 3513 3512 3512 3511 3510 3509 3508 3506 3504 3503 3501 3499 3497 3495 3494 3492 3491 3489 3488 3487 3486 3486 3485 3485 3485 3485 3485 3486 3487 3488 3489 3490 3492 3494 3496 3499 3502 3504 3507 3510 3513 3515 3517 3519 3521 3523 3524 3524 3524 3523 3522 3520 3517 3514 3511 3508 3504 3500 3496 3492 3489 3485 3481 3478 3475 3472 3470 3468 3466 3465 3464 3463 3463 3463 3463 3463 3464 3465 3467 3469 3471 3473 3475 3478 3481 3484 3488 3491 3495 3498 3502 3506 3509 3513 3517 3521 3524 3528 3531 3534 3538 3541 3544 3547 3549 3552 3554 3557 3559 3561 3562 3564 3566 3567 3568 3569'.split(),float)\nsg=np.array('17 17 17 18 18 18 18 18 18 18 17 17 17 17 17 17 17 18 18 19 19 19 19 19 19 19 18 18 17 17 16 16 16 16 16 16 17 17 17 17 17 17 17 17 16 16 15 15 15 15 15 15 15 16 16 16 17 17 17 17 17 17 17 17 17 16 17 17 17 17 18 18 18 18 17 17 16 16 16 16 16 16 16 16 15 15 15 15 15 15 15 15 14 14 14 14 13 13 13 12 12 12 12 12 12 12 12 12 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 13 13 13 13 13 13 13 13 13 13 13 13 13 13 14 14 14 15 15 16 16 16 16 17 17 17 17 17 17 18 18 19 19 20 20 20 20 19 19 19 18 18 17 17 17 17 18 18 18 19 19 19 19 18 18 18 18 17 17 17 18 18 18 18 19 19 19 18 18 18 17 17 17 17 17 17 17 17 18 18 18 18 18 18 17 17 17 16 16 16 16 16 16 17 17 17 18 18 18 18 17 17 17 17 16 16 16 16 16 16 17 17 18 18 18 18 18 18 18 18 17 17 17 16 16 16 16 17 17 17 18 18 18 19 19 19 18 18 18 18 18 18 18 18 19 19 19 20 20 20 20 20 19 19 19 18 18 18 18 18 18 19 19 19 19 19 19 19 18 18 18 18 18 18 18 18 19 19 19 19 19 19 19 18 18 17 17 17 16 16 16 17 17 18 18 18 19 19 19 19 18 18 18 17 17 17 17 17 17 17 18 18 19 19 19 20 20'.split(),float)\nbce=np.arange(3350,3851)-1949\ndef cal(a,s):\n    v=s*s+sg**2; p=np.exp(-.5*(a-mu)**2/v)/np.sqrt(v); return p/p.sum()\ndef combine(d):   # OxCal 'Combine': product of the individual calibrated likelihoods\n    q=np.sum([np.log(cal(a,s)+1e-300) for a,s in d],0); q=np.exp(q-q.max()); q/=q.sum()\n    m=(q*bce).sum(); return q,m,np.sqrt((q*(bce-m)**2).sum())\ndef agree(a,s,q): p=cal(a,s); return 100*(p*q).sum()/(p*p).sum()\ndef pooled(d):    # weighted mean 14C age, chi-square T, 5% critical value\n    a=np.array(d,float); w=a[:,1]**-2; m=(a[:,0]*w).sum()/w.sum(); return m,(((a[:,0]-m)/a[:,1])**2).sum(),chi2.ppf(.95,len(a)-1)\ndef gap(p,q):    # P older than Q: median, 2.5% and 97.5% points, in years\n    k=np.arange(-(len(p)-1),len(p)); c=np.convolve(p,q[::-1]).cumsum(); return tuple(int(k[c.searchsorted(x)]) for x in (.5,.025,.975))\ndef single(d):   # calibrate the pooled mean 14C age instead\n    s=np.array(d,float)[:,1]; q=cal(pooled(d)[0],(s**-2).sum()**-.5); return q,(q*bce).sum()\n\nteh=[(a,30) for a in [3420]*2+[3410]+[3400]*3+[3390]*4+[3380]*2+[3370]*5+[3350]*2+[3330]]   # SI Table S2, accepted\n# SI Table S9 (p. 13), read from the page image: material, 14C, sigma, kept in Table S8\nJ=[('charcoal',3614,20,0),('wood',3510,110,1),('charcoal',3393,17,1),('charcoal',3388,16,1),('charcoal',3385,20,1),('charcoal',3384,15,1),('charcoal',3380,25,1),('grain',3375,25,1),('human',3370,115,1),('charcoal',3368,17,1),('charcoal',3365,25,1),('charcoal',3360,25,1),('human',3360,150,1),('charcoal',3350,20,1),('charcoal',3350,16,1),('human',3330,90,1),('charcoal',3330,60,1),('charcoal',3342,17,0),('grain',3331,18,0),('grain',3312,14,0),('grain',3312,15,0),('grain',3288,20,0),('wood',3270,110,0),('grain',3240,18,0),('human',3220,50,0),('charcoal',3110,60,0),('charcoal',3080,40,0)]\nkeep=[x for x in J if x[3]]; g=[x for x in J if x[0]=='grain']; d=lambda L:[x[1:3] for x in L]\nassert (len(J),len(keep),len(g),sum(x[3] for x in g))==(27,16,6,1); print('kept 16 of 27 (caption says 15); grain dates kept 1 of 6')\nP=combine(teh); K=combine(d(keep)); G=combine(d(g)); assert abs(P[1]-1661)<3 and abs(K[1]-1653)<3\nprint('Tall el-Hammam %.0f +- %.0f BCE (paper 1661 +- 21); Jericho kept dates %.0f +- %.0f (paper 1653 +- 18); six grain dates %.0f +- %.0f'%(P[1:]+K[1:]+G[1:]))\na=gap(P[0],G[0]); b=gap(single(teh)[0],single(d(g))[0]); k=gap(P[0],K[0])\nprint('gap to grain dates, median and 95%% range: combined %d (%d to %d), pooled mean %d (%d to %d)'%(a+b)); print('gap to kept dates: %d (%d to %d)'%k)\nT=pooled(d(g))[1]; print('grain dates against each other: T=%.1f, P=%.4f'%(T,chi2.sf(T,5)))\nassert 78<a[0]<95 and 78<b[0]<95 and a[1]>25 and b[2]<190 and k[1]<0<k[2] and T>11.1\nh=d([x for x in g if x[1]!=3240]); print('without the youngest grain date: T=%.1f, gap %d (%d to %d)'%((pooled(h)[1],)+gap(P[0],combine(h)[0])))\n"
+    }
+   }
+  },
+  {
+   "kind": "assumption-contradicted",
+   "claim": "The abstract proposes an airburst 'several times larger than the 1908 Tunguska event' and says hydrocode simulations were run 'to test this hypothesis'. The only hydrocode run shown for this site is 3.68 megatons, below the ~5 megatons section 5.2 uses for Tunguska. The paper also gives 12 and 23 megaton results from an online impact calculator, and cites Boslough's 15 megaton model, so larger events are considered, but not with a hydrocode run for this site. Page 70 says the calculator results were input to the hydrocode program, Autodyn, but the listed inputs differ: 60 and 75 m at 17 km/s and 45° in the calculator, 55 m at 11 km/s and 90° in Autodyn. The summary's 'best-fit' speed of 4-6 km/s matches neither entry speed. It could mean the speed left after break-up, which is about 4.8 km/s in SI Table S10 and 3.5 km/s in S11, but the summary does not say so and no fitting is described. Best innocent reading: the run shows that even a smaller, lower burst could do the damage, and a separate calculator run may have supplied its inputs. The authors call the temperatures 'semiquantitative'. This illustrates what is possible; it does not test the larger event proposed.",
+   "severity": "moderate",
+   "source": "10.14293/aci.2025.0003 :: Abstract (p. 2); section 5.2 (p. 24); section 14 (pp. 70-75); SI Tables S10 and S11",
+   "detail": {
+    "integrity": "moderate",
+    "impact": "moderate",
+    "recomputed": {
+     "statistic": "Energy of each modelled impactor",
+     "reported": "3.68, ~12 and ~23 Mt; \"several times larger\" than Tunguska",
+     "recomputed": "3.68, 11.7 and 22.9 Mt; the hydrocode case is 0.74 of the ~5 Mt used for Tunguska in section 5.2",
+     "method": "Kinetic energy of a sphere",
+     "recipe": "import math\ndef mt(d,v,rho): return math.pi/6*d**3*rho*v*v/2/4.184e15\na=mt(55,11e3,2920); b=mt(60,17e3,3000); c=mt(75,17e3,3000); print('Autodyn %.2f Mt; EIEP %.1f and %.1f Mt'%(a,b,c)); assert abs(a-3.68)<.02 and round(b)==12 and round(c)==23\nprint('Autodyn / the ~5 Mt the paper uses for Tunguska: %.2f'%(a/5)); assert a<5\nlo,hi=mt(55,4e3,2920),mt(75,6e3,3000); print('\"Best-fit 55-75 m, 4-6 km/s\" would be %.1f to %.1f Mt'%(lo,hi)); assert hi<a\nprint('surface winds 255 and 330 m/s against the paper\\'s sound speed of 343 m/s'); assert max(255,330)<343\n"
+    }
+   }
+  },
+  {
+   "kind": "overstatement",
+   "claim": "The abstract says microscopy found 'high-pressure mineral phases diagnostic of shock metamorphism'. I searched the whole text and SI and viewed the page images, and found no such mineral, for example coesite or stishovite, reported from Tall el-Hammam. The body reports fine parallel bands and glass-filled fractures in quartz. It also says these grains 'differ from classically shocked quartz grains produced in typical cratering impacts', which the abstract leaves out. Best innocent reading: the phrase may loosely mean glass or crystal damage. Whether the quartz features themselves show shock is disputed and is listed under needs_review.",
+   "severity": "moderate",
+   "source": "10.14293/aci.2025.0003 :: Abstract (p. 1); section 6 (pp. 27-35)",
+   "detail": {
+    "integrity": "moderate",
+    "impact": "moderate"
+   }
+  },
+  {
+   "kind": "table-mismatch",
+   "claim": "Several summary statements do not match the paper's own data. (1) Iridium is said to peak 'at or near the top of the destruction layer'. The highest value (1.0 ppb) is in the sample below the layer; the layer has 0.7, and three of four sites had none detectable, as the paper says. (2) Carbonate spherules are 'few to none above or below', but three of the four other palace samples hold 49,000-64,000 per kg, against 240,000 in the layer. (3) Pt/Pd ratios are said to be ~4× to 14× higher than background; against mean background they are 2.6 to 10 times higher. The range matches the layer's raw ratios (3.8-13.5), so it may be mislabelled. (4) '~98% of materials' lay SW-to-NE, but that is 187 of 191 'uniquely identifiable potsherds'; for charred grain and charcoal it is 'an estimated 80%'. The listed images are described by that direction, so they cannot show how many items lay otherwise. Best innocent reading: 'near' may cover the next sample down, and the summaries were shortened. Iron-rich spherules, meltglass, platinum and shocked-quartz counts do peak in the layer as stated.",
+   "severity": "moderate",
+   "source": "10.14293/aci.2025.0003 :: Sections 5.1 (pp. 21-27), 8.3 (p. 43), 8.7 (p. 52), 10 (pp. 61-64); SI Table S3 (SI p. 10, read from image)",
+   "detail": {
+    "integrity": "moderate",
+    "impact": "moderate",
+    "recomputed": {
+     "statistic": "Peaks in SI Table S3 and share of aligned items",
+     "reported": "Ir peaks with the layer; few to no carbonate spherules outside it; Pt/Pd ~4-14x; ~98% of materials aligned",
+     "recomputed": "Ir 0.7 in the layer, 1.0 below; 49-64 thousand/kg outside it; Pt/Pd 2.6-10x mean background; 97.9% of 191 potsherds only",
+     "method": "Direct comparison with the table image and p. 21",
+     "recipe": "# SI Table S3 (p. 10), top to bottom; index = position of the destruction-layer sample\nir=[0.05,.5,.7,1.0]; dest=2   # wadi WAR02 (<0.1), WAR03, WAR04 (destruction), WAR05 (20 cm below)\nassert ir.index(max(ir))==3!=dest; print('wadi Ir peaks at 1.0 ppb in the sample below the destruction layer, which has 0.7')\npal=[0,64,49,55]; print('palace CaCO3 spherules outside the layer (thousand/kg):',pal,'against 240'); assert min(pal[1:])==49\npd={'palace':(10,[1,1,1,1]),'temple':(5.3,[2.7,.7,.8,1.8]),'ring road':(13.5,[2.6,2.6,2.6,4.0,3.0]),'wadi':(3.8,[3.3,1.7,.5,.4])}\nr={k:round(a/(sum(b)/len(b)),1) for k,(a,b) in pd.items()}; print('Pt/Pd, layer over mean background:',r); assert r=={'palace':10.0,'temple':3.5,'ring road':4.6,'wadi':2.6}\nrr=[.5,2.7,2.6,2.8,2.9,2.9]; print('ring-road salinity, top to bottom (first <1):',rr); assert min(rr[1:])>2.5\ns=187/191; print('potsherds %.1f%%; charred grain/charcoal streaks: an estimated 80%%'%(100*s)); assert round(100*s)==98\nphotos=[32,8,16,7,4,12]; print('photo/drawing count',sum(photos)); assert sum(photos)==79\n"
+    }
+   }
+  },
+  {
+   "kind": "assumption-contradicted",
+   "claim": "Section 5.2 answers Boslough and Bruno but leaves some of their points unanswered. (1) They wrote that a fireball 'exceeding 300,000 °C', 'based on atomic testing and Tunguska', is incorrect. Page 74 repeats it without mentioning the objection. (2) The 2023 correction said the 2021 article 'inaccurately described the work of Dr Mark Boslough' by suggesting a simulation was of Tunguska. Page 74 again describes 'a hypothetical 15-megaton airburst at Tunguska' from his work. (3) The paper says the critics called speeds of '25 m/s (917 km/h) to 33 m/s (1200 km/h)' impossible. Their comment does not mention those speeds. It does reject '> 1000 °C' and '> 3 km/s' for a Tunguska-sized burst. The m/s figures are also ten times too small. In the paper's favour, the reply that it proposes a larger event than Tunguska is fair, and the criticised tree-size claim is gone. Best innocent reading: older text was carried over when papers were merged.",
+   "severity": "moderate",
+   "source": "10.14293/aci.2025.0003 :: Section 5.2 (p. 24); section 14 (p. 74); compared with the 2023 correction and Boslough & Bruno 2025",
+   "detail": {
+    "integrity": "moderate",
+    "impact": "moderate"
+   }
+  },
+  {
+   "kind": "assumption-unverified",
+   "claim": "The body never says that the 2021 article was retracted. The Editor's Note calls this a 'revised article, initially published by Bunch et al. (2021) [1] in Scientific Reports', and says 'a small but vocal group of scientists has actively sought to stifle discussion on the Tall el-Hammam airburst'. The only sign is the tag '[Retracted]' in reference [1]. Reference [7], the same article, is cited for the supporting tables and has no tag. The paper does not explain the difference between the two references. The retraction note says the claims 'appear to not be sufficiently supported by the data in the Article', citing concerns raised by Jaret & Harris about errors in 'methodology, analyses, and interpretation', and Tunguska comparisons that are 'not adequately substantiated'. It also records that eleven authors disagree. The paper does argue with both critiques. A retraction does not by itself make the new paper wrong, but readers need to know of it.",
+   "severity": "moderate",
+   "source": "10.14293/aci.2025.0003 :: Editor's Note (p. 2); references [1] and [7] (p. 76); whole text searched, page images viewed",
+   "detail": {
+    "integrity": "moderate",
+    "impact": "moderate"
+   }
+  },
+  {
+   "kind": "table-mismatch",
+   "claim": "Small mismatches that do not change the conclusions. Dates: three samples were rejected as 'a few decades too young', but they are about 102, 302 and 372 radiocarbon years younger than the accepted average. The three 'too old' dates did not have to be removed on a standard test. The main date still reproduces, and keeping them moves it by only about 30 years. The key findings credit 'short-lived organics (e.g., seeds, twigs)'; 3 of the 20 accepted dates are on grain or seeds, and the 11 wood dates include an unstated number of twigs. Slips: 'no single arrow point' (p. 12) but 'only one arrowhead' (p. 66); palace weight loss on heating is 43.7% in the text and 42.7% in the SI; a '100×' ratio should be 10×, and '1000 times' should be 100 times; the Table 2 caption says 2 shared features where the table shows 3; SI Table S8 lists 16 dates where its caption says 15; SI Tables S10 and S11 both print a break-up altitude of '54000 meters (540 km)', which should be 54 km. Best innocent reading: later burning or disturbance explains the young samples, and the rest are copying errors, several carried over from 2021.",
+   "severity": "low",
+   "source": "10.14293/aci.2025.0003 :: Section 2 (pp. 8-10) with SI Tables S1 and S2; pp. 12, 48, 50, 66, 71; p. 29 with SI Figure S6; SI Table S8",
+   "detail": {
+    "integrity": "moderate",
+    "impact": "low",
+    "recomputed": {
+     "statistic": "Rejected-date offsets; printed ratios and counts",
+     "reported": "\"a few decades\"; 100x; 1000x; 2 of 17; 43.7%",
+     "recomputed": "102, 302 and 372 radiocarbon years; 10x; 100x; 3 of 17; 42.7%. Published date reproduces as 1660 ± 21 BCE",
+     "method": "Weighted mean, chi-square and combined calibration on IntCal20; arithmetic on printed values",
+     "recipe": "import numpy as np\nfrom scipy.stats import chi2\n# IntCal20 (Reimer et al. 2020), every calendar year 3350-3850 cal BP: 14C age, then sigma\nmu=np.array('3102 3103 3104 3105 3107 3108 3110 3112 3114 3116 3118 3121 3123 3126 3128 3131 3133 3136 3139 3141 3143 3146 3148 3150 3152 3154 3155 3157 3159 3160 3162 3164 3165 3167 3168 3169 3171 3172 3174 3176 3177 3179 3181 3182 3184 3186 3188 3190 3192 3193 3195 3197 3199 3201 3202 3204 3205 3207 3208 3210 3211 3212 3213 3214 3214 3215 3215 3215 3215 3214 3214 3213 3212 3210 3209 3207 3204 3202 3200 3197 3195 3193 3191 3189 3188 3187 3187 3187 3188 3189 3191 3194 3197 3200 3203 3207 3211 3215 3219 3223 3227 3231 3236 3240 3244 3249 3253 3257 3261 3263 3264 3264 3264 3263 3264 3266 3268 3271 3275 3279 3281 3282 3282 3279 3275 3270 3267 3266 3267 3271 3276 3282 3287 3291 3294 3296 3297 3299 3301 3303 3305 3307 3309 3311 3314 3316 3318 3321 3322 3323 3322 3321 3319 3317 3314 3311 3310 3310 3311 3314 3316 3318 3320 3321 3322 3322 3323 3324 3325 3325 3325 3324 3323 3321 3318 3316 3314 3313 3313 3313 3312 3312 3312 3311 3310 3309 3308 3308 3309 3309 3308 3307 3305 3302 3301 3301 3303 3305 3308 3310 3311 3312 3313 3312 3311 3311 3311 3312 3314 3317 3320 3323 3326 3329 3333 3336 3339 3342 3344 3347 3350 3354 3357 3361 3364 3367 3370 3372 3373 3374 3375 3376 3377 3377 3378 3379 3380 3380 3381 3381 3381 3382 3384 3386 3389 3391 3393 3393 3392 3390 3388 3385 3382 3380 3378 3377 3376 3376 3375 3374 3373 3373 3373 3373 3374 3375 3377 3378 3379 3380 3381 3381 3381 3381 3382 3382 3382 3382 3382 3383 3383 3383 3384 3385 3386 3388 3390 3393 3397 3401 3405 3409 3413 3417 3420 3422 3425 3428 3431 3433 3436 3438 3439 3439 3439 3438 3437 3435 3433 3430 3428 3425 3421 3418 3415 3411 3408 3405 3402 3400 3398 3396 3395 3394 3393 3393 3393 3393 3394 3395 3397 3399 3401 3404 3407 3410 3414 3418 3422 3427 3431 3435 3440 3444 3448 3452 3456 3459 3461 3464 3465 3466 3467 3467 3467 3466 3465 3465 3464 3463 3462 3462 3462 3462 3463 3464 3465 3468 3470 3473 3476 3479 3483 3486 3490 3493 3496 3500 3503 3505 3508 3509 3511 3512 3512 3513 3512 3512 3511 3510 3509 3508 3506 3504 3503 3501 3499 3497 3495 3494 3492 3491 3489 3488 3487 3486 3486 3485 3485 3485 3485 3485 3486 3487 3488 3489 3490 3492 3494 3496 3499 3502 3504 3507 3510 3513 3515 3517 3519 3521 3523 3524 3524 3524 3523 3522 3520 3517 3514 3511 3508 3504 3500 3496 3492 3489 3485 3481 3478 3475 3472 3470 3468 3466 3465 3464 3463 3463 3463 3463 3463 3464 3465 3467 3469 3471 3473 3475 3478 3481 3484 3488 3491 3495 3498 3502 3506 3509 3513 3517 3521 3524 3528 3531 3534 3538 3541 3544 3547 3549 3552 3554 3557 3559 3561 3562 3564 3566 3567 3568 3569'.split(),float)\nsg=np.array('17 17 17 18 18 18 18 18 18 18 17 17 17 17 17 17 17 18 18 19 19 19 19 19 19 19 18 18 17 17 16 16 16 16 16 16 17 17 17 17 17 17 17 17 16 16 15 15 15 15 15 15 15 16 16 16 17 17 17 17 17 17 17 17 17 16 17 17 17 17 18 18 18 18 17 17 16 16 16 16 16 16 16 16 15 15 15 15 15 15 15 15 14 14 14 14 13 13 13 12 12 12 12 12 12 12 12 12 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 13 13 13 13 13 13 13 13 13 13 13 13 13 13 14 14 14 15 15 16 16 16 16 17 17 17 17 17 17 18 18 19 19 20 20 20 20 19 19 19 18 18 17 17 17 17 18 18 18 19 19 19 19 18 18 18 18 17 17 17 18 18 18 18 19 19 19 18 18 18 17 17 17 17 17 17 17 17 18 18 18 18 18 18 17 17 17 16 16 16 16 16 16 17 17 17 18 18 18 18 17 17 17 17 16 16 16 16 16 16 17 17 18 18 18 18 18 18 18 18 17 17 17 16 16 16 16 17 17 17 18 18 18 19 19 19 18 18 18 18 18 18 18 18 19 19 19 20 20 20 20 20 19 19 19 18 18 18 18 18 18 19 19 19 19 19 19 19 18 18 18 18 18 18 18 18 19 19 19 19 19 19 19 18 18 17 17 17 16 16 16 17 17 18 18 18 19 19 19 19 18 18 18 17 17 17 17 17 17 17 18 18 19 19 19 20 20'.split(),float)\nbce=np.arange(3350,3851)-1949\ndef cal(a,s):\n    v=s*s+sg**2; p=np.exp(-.5*(a-mu)**2/v)/np.sqrt(v); return p/p.sum()\ndef combine(d):   # OxCal 'Combine': product of the individual calibrated likelihoods\n    q=np.sum([np.log(cal(a,s)+1e-300) for a,s in d],0); q=np.exp(q-q.max()); q/=q.sum()\n    m=(q*bce).sum(); return q,m,np.sqrt((q*(bce-m)**2).sum())\ndef agree(a,s,q): p=cal(a,s); return 100*(p*q).sum()/(p*p).sum()\ndef pooled(d):    # weighted mean 14C age, chi-square T, 5% critical value\n    a=np.array(d,float); w=a[:,1]**-2; m=(a[:,0]*w).sum()/w.sum(); return m,(((a[:,0]-m)/a[:,1])**2).sum(),chi2.ppf(.95,len(a)-1)\ndef gap(p,q):    # P older than Q: median, 2.5% and 97.5% points, in years\n    k=np.arange(-(len(p)-1),len(p)); c=np.convolve(p,q[::-1]).cumsum(); return tuple(int(k[c.searchsorted(x)]) for x in (.5,.025,.975))\ndef single(d):   # calibrate the pooled mean 14C age instead\n    s=np.array(d,float)[:,1]; q=cal(pooled(d)[0],(s**-2).sum()**-.5); return q,(q*bce).sum()\n\n# SI Table S2 (p. 9), every date +-30\nacc=[3420]*2+[3410]+[3400]*3+[3390]*4+[3380]*2+[3370]*5+[3350]*2+[3330]; old=[3480,3460,3430]; young=[3280,3080,3010]\nt=lambda x:[(a,30) for a in x]\nq,m,s=combine(t(acc)); print('published 20: %.0f +- %.0f BCE (paper 1661 +- 21)'%(m,s)); assert abs(m-1661)<4 and abs(s-21)<4\nw=pooled(t(acc))[0]; off=[round(w-y) for y in young]; print('too young by',off,'14C yr; too old by',[round(o-w) for o in old]); assert off==[102,302,372] or max(abs(np.array(off)-[102,302,372]))<=1\nfor n,d in (('all 26',acc+old+young),('drop 3 young only',acc+old),('published 20',acc)): print(n,'T=%.1f, 5%% critical %.1f'%pooled(t(d))[1:])\nprint('keeping the 3 old dates: %.0f +- %.0f BCE'%combine(t(acc+old))[1:])\nassert pooled(t(acc+old))[1]<pooled(t(acc+old))[2] and pooled(t(acc+old+young))[1]>250\nprint('917 km/h = %.0f m/s, 1200 km/h = %.0f m/s'%(917/3.6,1200/3.6)); assert round(917/3.6)==255 and round(1200/3.6)==333\nprint('16 km/s over 0.16 km/s =',round(16/.16)); assert round(16/.16)==100\nprint('1 per mm2 over 1 per 10 mm2 =',1/.1); assert 1/.1==10\nbg=(21.6+25.0+24.6+22.6)/4; print('palace LOI: SI 42.7, text 43.7; background %.1f'%bg)\nteh=['7']*16+['no']; tec=['no']*3+['Y','Y']+['no']*10+['Y','Y']; shared=sum(a=='7' and b=='Y' for a,b in zip(teh,tec)); print('Table 2: tectonic column shares',shared,'features with TeH; caption says 2'); assert shared==3\n"
+    }
+   }
+  }
+ ],
+ "assumptions": [
+  {
+   "category": "causal-design",
+   "premise": "A group of radiocarbon dates that agree marks a single event, and its date bears on the cause.",
+   "citation_status": "implied",
+   "verdict": "contested",
+   "load_bearing": true,
+   "evidence_summary": "OxCal Combine assumes one event. Agreement is compatible with one event or with several within some decades. A date says nothing about cause.",
+   "source": "Section 2; section 11"
+  },
+  {
+   "category": "assay-measurement",
+   "premise": "Glass-filled, sub-planar fractures in quartz are reliable evidence of impact or airburst shock.",
+   "citation_status": "cited-verified",
+   "verdict": "contested",
+   "load_bearing": true,
+   "evidence_summary": "The paper cites studies that support this, several with overlapping authors. Jaret and Harris say the features do not meet the accepted criteria. Only the presence of citations was checked, not their content.",
+   "source": "Section 6; critique2022"
+  },
+  {
+   "category": "comparator-validity",
+   "premise": "Because each alternative fails alone, an airburst is the only remaining explanation.",
+   "citation_status": "asserted-uncited",
+   "verdict": "unverified",
+   "load_bearing": true,
+   "evidence_summary": "Combined causes are said to be rejected but are not scored.",
+   "source": "Table 3; Conclusions"
+  }
+ ],
+ "leads": [
+  {
+   "target": "10.14293/ACI.2024.0005",
+   "lead_type": "source-data",
+   "description": "Silvia et al. 2024: directionality tables, new quartz microscopy and Autodyn settings reused here.",
+   "why": "Needed to check denominators and controls that this paper does not print.",
+   "strength": 5,
+   "status": "open"
+  },
+  {
+   "target": "10.14293/ACI.2025.0001",
+   "lead_type": "source-data",
+   "description": "Kletetschka et al. 2025: Tunguska quartz used as the comparison.",
+   "why": "Supports the claim that Tunguska and Tall el-Hammam grains match.",
+   "strength": 3,
+   "status": "open"
+  },
+  {
+   "target": "Bruins & van der Plicht 1995, Radiocarbon 37, 213-220",
+   "lead_type": "source-data",
+   "description": "Original Jericho grain and charcoal dates.",
+   "why": "To confirm the values and how the original authors read the grain dates.",
+   "strength": 4,
+   "status": "open"
+  }
+ ],
+ "needs_review": [
+  {
+   "reason": "Shocked quartz: disputed, not settled here. Jaret and Harris say the lamellae are not planar, pinch and swell, have irregular spacing, that orientation alone cannot separate shock from tectonic lamellae (all but two of twelve sets share common twin-plane orientations), and that etching and Dauphine twins are not diagnostic. The authors reply that they used standard methods and add TEM, EBSD and diffraction images from Silvia et al. The section on criticism does not address the twin-plane or etching points directly. In the paper's favour, shocked grains were reported only in the destruction layer: 7 crystallites in about 4,000 grains, with none in the other eight palace and temple samples of SI Table S3. Whether counting was done blind is not stated. Needs an independent quartz specialist with access to the grains."
+  },
+  {
+   "reason": "Metal nuggets: disputed. Jaret and Harris say Pt and Ir alone are not sufficient, and that the electron-microscope method (EDS) can overstate Pt by up to four times. The paper keeps the same measurements, calls them 'preliminary' and reports a check on two instruments. The criticism section covers quartz only, so I found no direct answer to the geochemical objection. The authors themselves consider the Pt-rich nuggets terrestrial; the extraterrestrial argument rests on eight measurements of Fe-rich splatter."
+  },
+  {
+   "reason": "Could ancient furnaces, slag or intense local fires make these melts? Jaret and Harris say zircon and refractory-mineral textures like these are known from ancient slags. The paper answers with an earlier study of biomass slag and its own tests of peat-fire glass, fly ash and copper slag, which had no melted high-temperature grains. That is a relevant reply but covers a small set of comparison materials."
+  },
+  {
+   "reason": "What a near-surface airburst can do is disputed. Boslough and Bruno say a Tunguska-sized burst cannot give such temperatures or winds at the ground. The authors cite larger, lower bursts, including Boslough's own work. The cited models were not available to check."
+  },
+  {
+   "reason": "Images: the 2022 correction said some 2021 figure panels 'have been manipulated to remove the features irrelevant to the scientific content'. This paper says its photographs were enlarged, cropped and globally adjusted and 'have not been otherwise altered'. We had no image sets to compare."
+  },
+  {
+   "reason": "Interests statement: a point the authors could clarify. This paper says 'The authors declare no competing interests.' The 2021 statement, as corrected in 2022, opens by saying that eight authors 'volunteer their time as cofounders and/or directors of the Comet Research Group (CRG)', a nonprofit that contributed funding. The Funding section here names the Comet Research Group, and the author list gives it as an affiliation, so the link is visible to readers. The two author lists are not identical, and journal policies on what to declare may differ."
+  },
+  {
+   "reason": "Dates outside the layer: section 2 says 'Radiocarbon dates below the destruction layer were appropriately younger or older and are not included here', then that 'we acquired datable carbon only from the clearly defined destruction layer'. The authors should say which is right and publish any other dates."
+  }
+ ],
+ "method": [
+  {
+   "name": "sources",
+   "detail": "Read the Expanded paper's main text and appendix, and its SI; the reference list was searched, not read in full. All body pages were viewed as contact sheets; Table 3, Figure 63 and SI Tables S3, S8 and S9 at larger size. Compared with the 2021 article, its SI, the 2022 and 2023 corrections, the retraction note and both published critiques."
+  },
+  {
+   "name": "retraction_search",
+   "detail": "Searched extracted text of all 87 pages for 'retract', 'withdr' and 'correction': one hit, reference [1] on p. 76."
+  },
+  {
+   "name": "si_comparison",
+   "detail": "The 2021 and 2025 SI files match on pages 2-20 in extracted text and in low-resolution page renders; only the title page differs."
+  },
+  {
+   "name": "radiocarbon",
+   "detail": "Recalibrated on the full annual IntCal20 curve. OxCal was not available. Both published ages reproduced within 3 years."
+  },
+  {
+   "name": "what_reconciled",
+   "detail": "Table 1 percentages, Table 3 totals, the breakdown of the 20 accepted dates by material, the 187/191 potsherd share, the photograph count (79), the modelled impact energies, and peaks in iron-rich spherules, meltglass, platinum and shocked quartz."
+  },
+  {
+   "name": "not_checked",
+   "detail": "Raw data, grains and images; mineral identifications; the hydrocode run; Silvia et al. 2024, Kletetschka et al. 2025 and other cited works. No opinion is offered on any link to religious texts. AI-assisted audit, not peer review."
+  }
+ ]
+}
